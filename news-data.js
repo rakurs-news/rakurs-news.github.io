@@ -1,4 +1,15 @@
 const news = [  
+  {
+    cat:'Армия',
+    title:'Разведчики срывают ротацию врага',
+    excerpt:'Разведка Сибирского объединения группировки войск «Центр» круглосуточно вскрывает переброски резервов противника в зоне СВО',
+    img:'',
+    video:'https://vkvideo.ru/video-242510096_456239028?list=3e92ca7025f96c80a2',
+    date:'30 ноября 2026, 14:59',
+    live:true,
+    author:'Юлия Семененкова',
+    link:'news/razvedchiki-sibirskogo-obedineniya-sryvayut-rotaciyu-protivnika.html'
+  },
 {
     cat:'Происшествия',
     title:'СК завёл дело после смерти младенцев',
