@@ -1,4 +1,16 @@
 const news = [  
+  {
+    cat:'В мире',
+    title:'Британия сожалеет об отсутствии ядерного оружия у Украины',
+    excerpt:'Британия сожалеет, что у Украины нет ядерного оружия — об этом заявил министр обороны Уэс Стритинг.',
+    img:'/img/Rakurs-News_20261130_231640.webp',
+    video:'',
+    date:'30 ноября 2026, 23:20',
+    live:true,
+    urgent:true,
+    author:'Алексей Резаев',
+    link:'news/britaniya-sozhaleet-ob-otsutstvii-yadernogo-oruzhiya-u-ukrainy.html'
+  },
 {
     cat:'Экономика',
     title:'Федеральный бюджет на 2027–2029 годы',
