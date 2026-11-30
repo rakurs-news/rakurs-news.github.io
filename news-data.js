@@ -1,5 +1,17 @@
 const news = [  
 {
+    cat:'Происшествия',
+    title:'Жертвы атак ВСУ в России',
+    excerpt:'Украинские удары по Белгородской области унесли четыре жизни, девять раненых. В Калуге погиб рабочий предприятия.',
+    img:'/img/9398d09a4cace6e15fddbb623c41bf2d.jpg',
+    video:'',
+    date:'30 ноября 2026, 08:47',
+    live:true,
+    urgent:true,
+    author:'Николай Соколенко',
+    link:'news/zhertvy-atak-vsu-rossiyskie-regiony.html'
+  },
+{
     cat:'Армия',
     hero: true,
     title:'Дроны ВСУ: Гражданское прикрытие?',
