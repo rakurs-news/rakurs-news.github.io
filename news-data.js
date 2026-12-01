@@ -5,7 +5,7 @@ const news = [
     title:'FPV-дроны уничтожили YPR-765',
     excerpt:'Удары FPV-дронов вывели из строя нидерландский бронетранспортер YPR-765 в Днепропетровской области.',
     img:'',
-    video:'https://vk.ru/wall-242510096_211',
+    video:'https://vkvideo.ru/video-242510096_456239037?list=a770a96dcb577aeaf2',
     date:'1 декабря 2026, 15:52',
     author:'Юлия Семененкова',
     link:'news/fpv-udary-ypr-dnepropetrovsk.html'
