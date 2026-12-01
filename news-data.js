@@ -1,4 +1,16 @@
 const news = [  
+  {
+    cat:'Армия',
+    title:'Мины под медикаментами: новая тактика ВСУ',
+    excerpt:'На Днепропетровском направлении ВСУ маскируют боеприпасы под лекарства.',
+    img:'/img/Rakurs-News_20261201_084226.webp',
+    video:'',
+    date:'1 декабря 2026, 08:46',
+    live:true,
+    urgent:true,
+    author:'Юлия Семененкова',
+    link:'news/miny-pod-medikamenty-dnepropetrovskoe-napravlenie.html'
+  },
 {
     cat:'Авто',
     title:'Неустойка по ОСАГО за просрочку выплаты',
