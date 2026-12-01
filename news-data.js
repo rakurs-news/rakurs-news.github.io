@@ -1,6 +1,17 @@
 const news = [  
   {
     cat:'Армия',
+    title:'Уничтожение пунктов управления БПЛА под Краматорском',
+    excerpt:'41 пункт управления БПЛА уничтожен на Донецком направлении.',
+    img:'/img/Rakurs-News_20261201_092638.webp',
+    video:'',
+    date:'1 декабря 2026, 09:28',
+    live:true,
+    author:'Юлия Семененкова',
+    link:'news/unichtozhenie-punktov-upravleniya-bpla-pod-kramatorskom.html'
+  },
+  {
+    cat:'Армия',
     title:'Мины под медикаментами: новая тактика ВСУ',
     excerpt:'На Днепропетровском направлении ВСУ маскируют боеприпасы под лекарства.',
     img:'/img/Rakurs-News_20261201_084226.webp',
