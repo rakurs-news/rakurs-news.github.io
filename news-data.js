@@ -1,5 +1,16 @@
 const news = [  
   {
+    cat:'В России',
+    title:'Пенсионерка убила дочь и внука в Волгоградской области',
+    excerpt:'70‑летняя женщина зарубила топором 51‑летнюю дочь и 9‑летнего внука, затем заявила об их пропаже.',
+    img:'',
+    video:'',
+    date:'2 декабря 2026, 19:13',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/pensionerka-ubila-doch-i-vnuka-v-volgogradskoy-oblasti.html'
+  },
+  {
     cat:'Армия',
     hero: true,
     title:'FPV-дроны уничтожили YPR-765',
