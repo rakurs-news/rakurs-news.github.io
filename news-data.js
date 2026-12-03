@@ -73,7 +73,7 @@ const news = [
   },
   {
     cat:'Армия',
-    hero: true,
+    hero: false,
     title:'FPV-дроны уничтожили YPR-765',
     excerpt:'Удары FPV-дронов вывели из строя нидерландский бронетранспортер',
     img:'',
