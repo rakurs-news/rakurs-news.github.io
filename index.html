@@ -1252,7 +1252,7 @@ const btnMore = document.getElementById('loadMoreBtn');
       }
       // ===== HERO =====
       function renderHero() {
-        const heroNews = (typeof news !== 'undefined') ? news.find(n => (typeof n.heroUntil === 'number' ? Date.now() < n.heroUntil : !!n.hero)) : null;
+        const heroNews = (typeof news !== 'undefined') ? news.find(n => n.hero) : null;
         if (!heroNews) {
           heroEl.style.display = 'none';
           return;
