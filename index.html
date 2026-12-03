@@ -51,8 +51,9 @@
   </script>
 
   <!-- Карусель главных новостей в выдаче.
-       ЗАМЕНИ url и name на реальные страницы статей,
-       обновляй при каждой новой публикации. -->
+       Содержимое между маркерами обновляет скрипт update-itemlist.js
+       автоматически при каждом коммите news-data.js. -->
+  <!-- ITEM-LIST-START -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,16 +93,12 @@
     ]
   }
   </script>
-<!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  ...текущий блок — сюда скрипт запишет новый...
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <!-- ITEM-LIST-END -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
     /* ===== Ракурс News — ленточный агентский стиль ===== */
     :root {
