@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/vsu-primenili-niderlandskie-rakety-po-skladam-v-donetske.html",
-      "name": "ВСУ применили нидерландские ракеты по складам в Донецке"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/novorozhdennoy-slomali-cherep-broshennym-s-ruki-telefonom.html",
-      "name": "Новорождённой сломали череп брошенным с руки телефоном"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/vsu-atakovali-lnr-dva-pogibshih-pyat-ranenyh.html",
-      "name": "ВСУ атаковали ЛНР: два погибших, пять раненых"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/protiv-eks‑mera-saratova-vozbuzhdeno-delo.html",
-      "name": "Против экс‑мэра Саратова возбуждено дело"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/pogib-byvshiy-futbolist-sbornoy-brazilii-palinya.html",
-      "name": "Погиб бывший футболист сборной Бразилии Палинья"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1334,7 +1334,7 @@ const btnMore = document.getElementById('loadMoreBtn');
         if (heroPlayer) {
           mediaBlock = '<div class="hero-video">' + heroPlayer + '</div>';
         } else if (heroNews.img) {
-          mediaBlock = `<img src="${heroNews.img}" alt="${heroNews.title}" loading="eager">`;
+          mediaBlock = `<img src="${heroNews.img}" alt="${esc(heroNews.title)}" loading="eager">`;
         } else if (hasVideo) {
           mediaBlock = '<div class="hero-video-stub"><span class="play-ico"></span></div>';
         }
@@ -1348,15 +1348,15 @@ const btnMore = document.getElementById('loadMoreBtn');
                 <div class="hero-shade"></div>
               <div class="hero-top">
                 <span class="hero-plaque">Главное</span>
-                <div class="hero-cat">${heroNews.cat || ''}</div>
+                <div class="hero-cat">${esc(heroNews.cat || '')}</div>
               </div>
               <div class="hero-overlay">
-                <h2>${heroNews.title}</h2>
+                <h2>${esc(heroNews.title)}</h2>
               </div>
             </div>
-            <div class="hero-sub">${heroNews.excerpt || ''}</div>
+            <div class="hero-sub">${esc(heroNews.excerpt || '')}</div>
             <div class="hero-meta">
-              <span>${heroNews.date || ''}</span>
+              <span>${esc(heroNews.date || '')}</span>
             </div>
           </a>`;
       }
@@ -1368,14 +1368,14 @@ const btnMore = document.getElementById('loadMoreBtn');
       const MONTHS = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
       const SHORT = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
       const p2 = x => String(x).padStart(2, '0');
-
+      const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       function parseDate(s) {
         if (!s) return null;
         const m = s.match(/(\d{1,2})\s+([а-яё]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})/i);
         if (!m) return null;
         const mon = MONTHS[m[2].toLowerCase()];
         if (mon === undefined) return null;
-        return new Date(+m[3], mon, +m[1], +m[4], +m[5]);
+        return new Date(`${m[3]}-${String(mon + 1).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}T${String(m[4]).padStart(2, '0')}:${m[5]}:00+03:00`);
       }
 
       function relTime(s) {
@@ -1421,29 +1421,30 @@ const btnMore = document.getElementById('loadMoreBtn');
           : '';
         const urgent = n.urgent ? '<span class="rn-urgent">Срочно</span>' : '';
         const badgeCls = CATCLS[n.cat] || '';
+        const cat = esc(n.cat), title = esc(n.title);
         let media = '';
         if (n.img) {
           media = `<div class="row-media">
-            <img src="${n.img}" alt="${n.title}" loading="lazy">
-            <span class="cat-badge ${badgeCls}">${n.cat}</span>
-            <div class="row-overlay"><h3>${n.title}</h3></div>
+            <img src="${n.img}" alt="${title}" loading="lazy">
+            <span class="cat-badge ${badgeCls}">${cat}</span>
+            <div class="row-overlay"><h3>${title}</h3></div>
           </div>`;
         } else if (n.video) {
           const player = videoBlock(n.video);
           media = `<div class="row-media">
             ${player ? player : '<div class="row-video-stub"><span class="row-play"></span></div>'}
-            <span class="cat-badge ${badgeCls}">${n.cat}</span>
-            <div class="row-overlay"><h3>${n.title}</h3></div>
+            <span class="cat-badge ${badgeCls}">${cat}</span>
+            <div class="row-overlay"><h3>${title}</h3></div>
           </div>`;
         } else {
-          media = `<span class="cat-badge cat-badge--text ${badgeCls}">${n.cat}</span>
-            <h3 class="row-title-plain">${n.title}</h3>`;
+          media = `<span class="cat-badge cat-badge--text ${badgeCls}">${cat}</span>
+            <h3 class="row-title-plain">${title}</h3>`;
         }
         return `
           <a class="row" href="${n.link}">
             ${media}
-            <span class="row-date">${urgent}${live}${n.date || ''}</span>
-            <p class="row-excerpt">${n.excerpt || ''}</p>
+            <span class="row-date">${urgent}${live}${esc(n.date)}</span>
+            <p class="row-excerpt">${esc(n.excerpt || '')}</p>
           </a>`;
       }
       
@@ -1483,19 +1484,21 @@ const btnMore = document.getElementById('loadMoreBtn');
       function renderTicker() {
         if (typeof news === 'undefined' || !news.length) return;
         const items = news.slice(0, 6).map(n =>
-          `<a class="ticker-item" href="${n.link}">${n.title}</a>`).join('');
-        const label = '<span class="ticker-label">Главное</span>';
-        // дублируем блок для бесшовной прокрутки
-        tickerTrack.innerHTML = label + items + items;
+          `<a class="ticker-item" href="${n.link}">${esc(n.title)}</a>`).join('');
+        // дублируем блок для бесшовной прокрутки: обе половины должны быть одинаковыми
+const half = '<span class="ticker-label">Главное</span>' + items;
+tickerTrack.innerHTML = half + half;
       }
 
       // ===== ЧАСЫ В ШАПКЕ =====
       function tickClock() {
-        const d = new Date();
-        const p = x => String(x).padStart(2, '0');
-        document.getElementById('clock').textContent =
-          p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' МСК';
-      }
+  const t = new Intl.DateTimeFormat('ru-RU', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false, timeZone: 'Europe/Moscow'
+  }).format(new Date());
+  document.getElementById('clock').textContent = t + ' МСК';
+}
+      
       tickClock();
       setInterval(tickClock, 1000);
 
@@ -1741,12 +1744,14 @@ const btnMore = document.getElementById('loadMoreBtn');
     var since = last > 0 ? last : new Date().setHours(0, 0, 0, 0);
 
     var M = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
+    var p2 = function (x) { return String(x).padStart(2, '0'); };
     function parseRuDate(s) {
       var m = (s || '').match(/(\d{1,2})\s+([а-яё]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})/i);
       if (!m) return null;
       var mon = M[m[2].toLowerCase()];
       if (mon === undefined) return null;
-      return new Date(+m[3], mon, +m[1], +m[4], +m[5]);
+      return new Date(`${m[3]}-${p2(mon + 1)}-${p2(m[1])}T${p2(m[4])}:${m[5]}:00+03:00`);
+
     }
     function isFresh(n) {
       var d = parseRuDate(n.date);
