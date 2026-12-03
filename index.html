@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Ракурс News">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ракурс News — главные новости дня и часа">
-  <meta property="og:description" content="Последние новости России и мира: политика, экономика, армия, происшествия. Обновление ленты в реальном времени.">
+  <meta property="og:description" content="Последние новости России и мира: политика, экономика, армия, происшествия. Свежие новости дня онлайн.">
   <meta property="og:url" content="https://rakurs-news.github.io/">
   <meta property="og:image" content="https://rakurs-news.github.io/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/vsu-primenili-niderlandskie-rakety-po-skladam-v-donetske.html",
-      "name": "ВСУ применили нидерландские ракеты по складам в Донецке"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/novorozhdennoy-slomali-cherep-broshennym-s-ruki-telefonom.html",
-      "name": "Новорождённой сломали череп брошенным с руки телефоном"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/vsu-atakovali-lnr-dva-pogibshih-pyat-ranenyh.html",
-      "name": "ВСУ атаковали ЛНР: два погибших, пять раненых"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/protiv-eks‑mera-saratova-vozbuzhdeno-delo.html",
-      "name": "Против экс‑мэра Саратова возбуждено дело"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/pogib-byvshiy-futbolist-sbornoy-brazilii-palinya.html",
-      "name": "Погиб бывший футболист сборной Бразилии Палинья"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1605,6 +1605,9 @@ tickerTrack.innerHTML = half + half;
 
     btn.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
     input.addEventListener('input', () => search(input.value));
+    // поддержка ?q= из адресной строки
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { open(); input.value = q; search(q); }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.addEventListener('click', e => {
       if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) close();
