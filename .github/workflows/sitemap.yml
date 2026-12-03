@@ -1,4 +1,4 @@
-name: Update sitemap
+name: Update sitemap and ItemList
 on:
   push:
   workflow_dispatch:
@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate sitemap + archive
+      - name: Generate sitemap + archive + ItemList
         run: |
           python3 - <<'PY'
-          import os, re, datetime
+          import os, re, json, datetime
 
           today = datetime.date.today().isoformat()
           base = "https://rakurs-news.github.io/"
@@ -35,7 +35,6 @@ jobs:
               return "%s-%02d-%02d" % (m.group(3), MONTHS[m.group(2).lower()], int(m.group(1)))
 
           def unesc(s):
-              # jsEsc в админке экранирует \' и \n — разворачиваем обратно
               return (s or "").replace("\\'", "'").replace('\\"', '"').replace("\\n", " ")
 
           def esc(s):
@@ -54,6 +53,36 @@ jobs:
                   to_iso(dm.group(1)) if dm else "",
                   unesc(tm.group(1)) if tm else "",
               )
+
+          # ---- ItemList: 5 свежих статей в разметку главной ----
+          top = sorted(articles.items(), key=lambda kv: kv[1][0], reverse=True)[:5]
+          itemlist = {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              "name": "Главные новости Ракурс News",
+              "itemListElement": [
+                  {
+                      "@type": "ListItem",
+                      "position": i + 1,
+                      "url": base + fn,
+                      "name": t,
+                  }
+                  for i, (fn, (d, t)) in enumerate(top)
+              ],
+          }
+          block = ('<!-- ITEM-LIST-START -->\n'
+                   '<script type="application/ld+json">\n'
+                   + json.dumps(itemlist, ensure_ascii=False, indent=2)
+                   + '\n</script>\n'
+                   '<!-- ITEM-LIST-END -->')
+
+          html = open("index.html", encoding="utf-8").read()
+          rx = re.compile(r"<!-- ITEM-LIST-START -->[\s\S]*?<!-- ITEM-LIST-END -->")
+          if rx.search(html):
+              html = rx.sub(lambda m: block, html)
+          else:
+              print("ВНИМАНИЕ: маркеры ITEM-LIST не найдены в index.html — вставь их вокруг блока ItemList")
+          open("index.html", "w", encoding="utf-8").write(html)
 
           # ---- статичный архив: все статьи ссылками (свежие сверху) ----
           archive_items = "\n".join(
@@ -120,10 +149,11 @@ jobs:
           open("sitemap.xml", "w", encoding="utf-8").write("\n".join(lines))
 
           print("Статей:", len(articles))
+          print("ItemList:", len(top), "новостей")
           PY
       - name: Commit if changed
         run: |
           git config user.name "sitemap-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add sitemap.xml karta-novostey.html
-          git diff --cached --quiet || (git commit -m "auto: update sitemap and archive" && git push)
+          git add sitemap.xml karta-novostey.html index.html
+          git diff --cached --quiet || (git commit -m "auto: update sitemap, archive and ItemList" && git push)
