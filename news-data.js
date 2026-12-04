@@ -8,7 +8,7 @@ const news = [
     date:'4 декабря 2026, 11:36',
     live:true,
     urgent:true,
-    author:'Николай Соколенко',
+    author:'Дмитрий Мусиенко',
     link:'news/pozhar-unes-zhizni-chetyreh-detey-v-ryazanskoy-oblasti.html'
   },
 {
