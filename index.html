@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/podrostok-zarezal-mat-v-volgogradskoy-oblasti.html",
-      "name": "Подросток зарезал мать в Волгоградской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/aferisty-obmanuli-zhitelya-podmoskovya.html",
-      "name": "Аферисты обманули жителя Подмосковья"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/pozhar-v-zelenokumske-pogib-dvuhletniy-malchik.html",
-      "name": "Пожар в Зеленокумске: погиб двухлетний мальчик"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/pozhar-unes-zhizni-chetyreh-detey-v-ryazanskoy-oblasti.html",
-      "name": "Пожар унёс жизни четырёх детей в Рязанской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/geroev-rodnye-glaza-portrety-boytsov-v-chite.html",
-      "name": "«Героев родные глаза»: портреты бойцов в Чите"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,6 +181,14 @@
     }
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item { color: var(--text-dim); }
+    .ticker-item:hover { color: var(--text); }
+        .ticker-sep {
+      width: 2px;
+      height: 13px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
     .ticker-label {
       background: var(--accent);
       color: #fff;
@@ -189,14 +197,6 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       padding: 3px 8px;
-    }
-    .ticker-item { color: var(--text-dim); }
-    .ticker-item:hover { color: var(--text); }
-        .ticker-sep {
-      width: 2px;
-      height: 13px;
-      background: var(--accent);
-      flex-shrink: 0;
     }
 
     /* ===== НАВИГАЦИЯ ===== */
@@ -287,15 +287,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 6px 14px;
-    }
-    .hero-cat {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-shadow: 0 1px 6px rgba(0,0,0,.8);
     }
     .hero-overlay h2 {
       font-family: var(--serif);
@@ -1319,7 +1310,6 @@ const btnMore = document.getElementById('loadMoreBtn');
                 <div class="hero-shade"></div>
               <div class="hero-top">
                 <span class="hero-plaque">Главное</span>
-                <div class="hero-cat">${esc(heroNews.cat || '')}</div>
               </div>
               <div class="hero-overlay">
                 <h2>${esc(heroNews.title)}</h2>
@@ -1332,8 +1322,6 @@ const btnMore = document.getElementById('loadMoreBtn');
           </a>`;
       }
       // ===== ВРЕМЯ: разбор даты и относительное время =====
-      const CATCLS = { 'В России':'c-ru', 'В мире':'c-world', 'Экономика':'c-econ', 'Спорт':'c-sport', 'Культура':'c-cult', 'Армия':'c-army', 'Происшествия':'c-incident', 'Общество':'c-society', 'Наука':'c-science', 'Технологии':'c-tech', 'Шоу-бизнес':'c-show', 'Авто':'c-auto', 'Здоровье':'c-health' };
-
       const MONTHS = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
       const SHORT = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
       const p2 = x => String(x).padStart(2, '0');
@@ -1389,25 +1377,21 @@ const btnMore = document.getElementById('loadMoreBtn');
           ? '<span class="live-badge"><span class="live-dot"></span>LIVE</span>'
           : '';
         const urgent = n.urgent ? '<span class="rn-urgent">Срочно</span>' : '';
-        const badgeCls = CATCLS[n.cat] || '';
-        const cat = esc(n.cat), title = esc(n.title);
+        const title = esc(n.title);
         let media = '';
         if (n.img) {
           media = `<div class="row-media">
             <img src="${n.img}" alt="${title}" loading="lazy">
-            <span class="cat-badge ${badgeCls}">${cat}</span>
             <div class="row-overlay"><h3>${title}</h3></div>
           </div>`;
         } else if (n.video) {
           const player = videoBlock(n.video);
           media = `<div class="row-media">
             ${player ? player : '<div class="row-video-stub"><span class="row-play"></span></div>'}
-            <span class="cat-badge ${badgeCls}">${cat}</span>
             <div class="row-overlay"><h3>${title}</h3></div>
           </div>`;
         } else {
-          media = `<span class="cat-badge cat-badge--text ${badgeCls}">${cat}</span>
-            <h3 class="row-title-plain">${title}</h3>`;
+          media = `<h3 class="row-title-plain">${title}</h3>`;
         }
         return `
           <a class="row" href="${n.link}">
