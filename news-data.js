@@ -1,14 +1,14 @@
 const news = [  
   {
-    cat:'В России',
+    cat:'Происшествия',
     title:'Пожар унёс жизни четырёх детей в Рязанской области',
     excerpt:'Трагедия в Рыбновском районе: огонь ночью забрал жизни детей и взрослых',
     img:'',
     video:'',
-    date:'4 декабря 2026, 11:31',
+    date:'4 декабря 2026, 11:36',
     live:true,
     urgent:true,
-    author:'Дмитрий Мусиенко',
+    author:'Николай Соколенко',
     link:'news/pozhar-unes-zhizni-chetyreh-detey-v-ryazanskoy-oblasti.html'
   },
 {
