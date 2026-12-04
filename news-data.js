@@ -1,4 +1,16 @@
 const news = [  
+  {
+    cat:'В России',
+    title:'Пожар унёс жизни четырёх детей в Рязанской области',
+    excerpt:'Трагедия в Рыбновском районе: огонь ночью забрал жизни детей и взрослых',
+    img:'',
+    video:'',
+    date:'4 декабря 2026, 11:31',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/pozhar-unes-zhizni-chetyreh-detey-v-ryazanskoy-oblasti.html'
+  },
 {
     cat:'Культура',
     title:'«Героев родные глаза»: портреты бойцов в Чите',
