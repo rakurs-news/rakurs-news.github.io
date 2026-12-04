@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/tulichanin-s-razryvom-selezenki-i-pochki-popal-v-dtp-v-tailande.html",
-      "name": "Туличанин с разрывом селезёнки и почки попал в ДТП в Таиланде"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/podrostok-zarezal-mat-v-volgogradskoy-oblasti.html",
-      "name": "Подросток зарезал мать в Волгоградской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/aferisty-obmanuli-zhitelya-podmoskovya.html",
-      "name": "Аферисты обманули жителя Подмосковья"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/pozhar-v-zelenokumske-pogib-dvuhletniy-malchik.html",
-      "name": "Пожар в Зеленокумске: погиб двухлетний мальчик"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/pozhar-unes-zhizni-chetyreh-detey-v-ryazanskoy-oblasti.html",
-      "name": "Пожар унёс жизни четырёх детей в Рязанской области"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -980,6 +980,43 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/* ===== РАЗВЕРНУТЬ НА ГЛАВНОЙ ===== */
+.row-expand-wrap {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
+.row-expand {
+  display: inline-block;
+  background: var(--bg-raised);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 26px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.row-expand:hover { border-color: var(--accent); background: var(--accent-soft); }
+.row-expanded {
+  display: none;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--bg);
+}
+.row-expanded.open { display: block; }
+.row-expanded iframe {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  border: 0;
+  background: var(--bg);
+}
 
 .feed-title::before {
   content: '';
@@ -1398,6 +1435,8 @@ const btnMore = document.getElementById('loadMoreBtn');
             ${media}
             <span class="row-date">${urgent}${live}${esc(n.date)}</span>
             <p class="row-excerpt">${esc(n.excerpt || '')}</p>
+            <span class="row-expand-wrap"><button class="row-expand" type="button">Развернуть 🔻</button></span>
+            <div class="row-expanded"></div>
           </a>`;
       }
       
@@ -1459,7 +1498,20 @@ tickerTrack.innerHTML = half + half;
       renderTicker();
       setCat('all');
             btnMore.addEventListener('click', loadMore);
-
+// ===== РАЗВЕРНУТЬ: статья прямо на главной, клик мимо кнопки ведёт на статью =====
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.row-expand');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.row');
+        const box = card.querySelector('.row-expanded');
+        const open = box.classList.toggle('open');
+        btn.textContent = open ? 'Свернуть 🔺' : 'Развернуть 🔻';
+        if (open && !box.querySelector('iframe')) {
+          box.innerHTML = '<iframe loading="lazy" src="' + card.getAttribute('href') + '"></iframe>';
+        }
+      });
       // Обновляем время в ленте раз в минуту
       setInterval(() => {
         document.querySelectorAll('#newsGrid .row').forEach(row => {
