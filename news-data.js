@@ -11,6 +11,16 @@ const news = [
     author:'Юлия Семененкова',
     link:'news/razvedchik-s-pozyvnym-panda-rasskazal-o-nochnom-boe.html'
   },
+    {
+    cat:'Общество',
+    title:'Смерть посредством донорства: изъятие органов до гибели',
+    excerpt:'В США врачи обсуждают схему «death by donation» — забор органов у пациентов до наступления смерти при добровольной эвтаназии.',
+    img:'/img/20261204_081258.webp',
+    video:'',
+    date:'4 декабря 2026, 08:12',
+    author:'Ирина Мусиенко',
+    link:'news/smert-posredstvom-donorstva-izyatie-organov-do-gibeli.html'
+  },
 {
     cat:'Происшествия',
     title:'Турист из Казани ослеп после вина на Бали',
