@@ -1,4 +1,17 @@
 const news = [  
+{
+    cat:'Происшествия',
+    region:'Кемеровская область — Кузбасс',
+    title:'Ребёнок утонул, провалившись под лёд в Новокузнецке',
+    excerpt:'Трагедия случилась 4 декабря на реке Абе: мальчик погиб, второго ребёнка успели спасти.',
+    img:'/img/20261205_123131.webp',
+    video:'',
+    date:'5 декабря 2026, 12:22',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/rebenok-utonul-provalivshis-pod-led-v-novokuznetske.html'
+  },
   {
     cat:'Происшествия',
     region:'',
