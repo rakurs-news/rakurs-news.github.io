@@ -10,7 +10,7 @@ const news = [
     live:true,
     urgent:true,
     author:'Дмитрий Мусиенко',
-    link:'news/tri-cheloveka-pogibli-v-lnr-iz‑za-atak-vsu.html'
+    link:'news/tri-cheloveka-pogibli-v-lnr-iz-za-atak-vsu'
   },
   {
     cat:'Происшествия',
