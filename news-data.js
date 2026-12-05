@@ -1,4 +1,16 @@
 const news = [  
+  {
+    cat:'Происшествия',
+    region:'Запорожская область',
+    title:'Энергодар под ударом: повреждены дом и топливная генерация',
+    excerpt:'Атаки дронов в Запорожской области: выбитые стекла, поврежденная кровля, удар по инфраструктуре',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'5 декабря 2026, 21:39',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/energodar-pod-udarom-povrezhdeny-dom-i-toplivnaya-generatsiya.html'
+  },
 {
     cat:'Происшествия',
     region:'Санкт-Петербург',
