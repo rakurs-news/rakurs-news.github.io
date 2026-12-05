@@ -6,11 +6,11 @@ const news = [
     excerpt:'На переезде станции Автово маневровый локомотив врезался в выехавший на пути грузовик. Пострадавших нет, расписание поездов не нарушено.',
     img:'/img/20261205_210617.webp',
     video:'',
-    date:'5 декабря 2026, 21:07',
+    date:'5 декабря 2026, 21:13',
     live:true,
     urgent:true,
     author:'Юлия Семененкова',
-    link:'news/article.html'
+    link:'news/gruzovik-stolknulsya-s-lokomotivom-v-peterburge.html'
   },
   {
     cat:'Происшествия',
