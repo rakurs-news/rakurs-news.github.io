@@ -1,4 +1,17 @@
 const news = [  
+{
+    cat:'Происшествия',
+    region:'Курская область',
+    title:'БПЛА атаковали Курск: пять пострадавших',
+    excerpt:'Дроны ВСУ атаковали Курск накануне, ранения получили пять человек, среди них шестилетний ребёнок. Двое пострадавших госпитализированы.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'5 декабря 2026, 09:32',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/bpla-atakovali-kursk-pyat-postradavshih.html'
+  },
   {
     cat:'Происшествия',
     hero: true,
