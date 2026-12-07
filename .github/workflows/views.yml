@@ -21,6 +21,7 @@ jobs:
           git config user.name "views-bot"
           git config user.email "views-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do
+            echo "Попытка №$i"
             git fetch origin main
             git reset --hard origin/main
             python3 update_views.py
@@ -31,10 +32,12 @@ jobs:
             fi
             git commit -m "views update"
             if git push; then
-              echo "Pushed"
+              echo "Pushed successfully"
               exit 0
+            else
+              echo "Push failed, retrying"
+              sleep 15
             fi
-            echo "Push rejected, retrying"
-            sleep 15
           done
+          echo "Все попытки завершены неудачно"
           exit 1
