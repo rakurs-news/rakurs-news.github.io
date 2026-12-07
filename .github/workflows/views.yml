@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write  # Разрешаем запись в репозиторий
 
 jobs:
   update:
@@ -20,24 +20,38 @@ jobs:
         run: |
           git config user.name "views-bot"
           git config user.email "views-bot@users.noreply.github.com"
+
+          echo "Начинаем обновление views.json"
+
           for i in 1 2 3 4 5; do
             echo "Попытка №$i"
+
+            # Обновляем и сбрасываем до последней версии
             git fetch origin main
             git reset --hard origin/main
+
             python3 update_views.py
+
+            # Добавляем обновлённый файл
             git add views.json
+
             if git diff --cached --quiet; then
-              echo "No changes"
+              echo "Изменения отсутствуют, пропускаем"
               exit 0
             fi
+
+            # Коммитим изменения
             git commit -m "views update"
+
+            # Пытаемся пушить изменения
             if git push; then
-              echo "Pushed successfully"
+              echo "Успешно отправлено в репозиторий"
               exit 0
             else
-              echo "Push failed, retrying"
+              echo "Ошибка при пуше, попытка №$i завершена неудачно"
               sleep 15
             fi
           done
+
           echo "Все попытки завершены неудачно"
           exit 1
