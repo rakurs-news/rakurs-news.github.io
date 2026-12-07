@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/v-yakutii-izyali-veypy-na-bolshuyu-summu.html",
-      "name": "В Якутии изъяли вейпы на 3 млн рублей"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/podzhog-zapravok-v-peterburge-zaderzhan-podrostok.html",
-      "name": "Поджог заправок в Петербурге: задержан подросток"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/devochka-pogibla-v-dtp.html",
-      "name": "Девочка погибла в аварии в Хабаровске"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/kriminalnogo-avtoriteta-zaochno-prigovorili-k-dvadcati-godam-v-voronezhe.html",
-      "name": "Криминального авторитета заочно приговорили к 20 годам в Воронеже"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/rezervuary-s-atsetonom-goryat-na-zavode-pod-bogorodskom.html",
-      "name": "Резервуары с ацетоном горят на заводе под Богородском"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1278,6 +1278,19 @@
     clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
     vertical-align: middle;
   }
+  .meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8a8f98;
+  font-size: 12px;
+}
 </style>
   <script src="news-data.js"></script>
   <script>
@@ -1340,6 +1353,7 @@ const btnMore = document.getElementById('loadMoreBtn');
             </div> 
             <div class="hero-meta">
               <span>${esc(heroNews.date || '')}</span>
+              <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${heroNews.link || ''}"></span></span>
             </div>
           </a>`;
       }
@@ -1450,6 +1464,7 @@ const btnMore = document.getElementById('loadMoreBtn');
             ${media}
             <h3 class="row-title-plain">${title}</h3>
             <span class="row-date">${urgent}${live}${esc(n.date)}</span>
+            <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${n.link}"></span></span>
           </a>`;
 
       }
@@ -1471,6 +1486,7 @@ const btnMore = document.getElementById('loadMoreBtn');
         shown += chunk.length;
         feedCount.textContent = shown + ' из ' + pool.length;
         btnMore.classList.toggle('hidden', shown >= pool.length);
+        showViews();
       }
 
       // ===== СМЕНА КАТЕГОРИИ =====
@@ -1511,6 +1527,7 @@ tickerTrack.innerHTML = half + half;
       renderHero();
       renderTicker();
       setCat('all');
+      showViews();
             btnMore.addEventListener('click', loadMore);
 
       // Обновляем время в ленте раз в минуту
@@ -1743,7 +1760,6 @@ tickerTrack.innerHTML = half + half;
 })();
 </script>
 <script>
-<script>
 // ===== ФИШКА: НОВОЕ (v4) — плашка живёт 3 часа с публикации =====
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
@@ -1895,6 +1911,24 @@ tickerTrack.innerHTML = half + half;
     try { localStorage.setItem(KEY, String(now)); } catch (e) {}
   });
 })();
+</script>
+<script>
+const VIEWS_API = 'https://tallywire.cronpulse.workers.dev';
+const VIEWS_NS = 'rakurs-news';
+const viewsKey = s => encodeURIComponent(String(s || '').split('/').pop().replace(/\.html$/, ''));
+
+async function showViews() {
+  document.querySelectorAll('.views-num').forEach(async function (el) {
+    if (el.textContent) return;
+    const k = viewsKey(el.getAttribute('data-id'));
+    if (!k) return;
+    try {
+      const r = await fetch(VIEWS_API + '/get/' + VIEWS_NS + '/article-' + k);
+      const d = await r.json();
+      if (d.value > 0) el.textContent = d.value;
+    } catch (e) {}
+  });
+}
 </script>
 </body>
 </html>
