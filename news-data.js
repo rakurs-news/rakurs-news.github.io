@@ -1,4 +1,17 @@
 const news = [  
+  {
+    cat:'Происшествия',
+    region:'Ленинградская область',
+    title:'Пропавшего в Приозерске юношу нашли погибшим',
+    excerpt:'23-летний мужчина исчез 29 ноября после ссоры с другом. Через восемь дней поисковики отряда «Лиза Алерт» сообщили о трагическом итоге.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'07 декабря 2026, 13:27',
+    live:true,
+    urgent:true,
+    author:'Юлия Семененкова',
+    link:'news/propavshego-v-priozerske-yunoshu-nashli-pogibshim.html'
+  },
 {
     cat:'Происшествия',
     hero:true,
