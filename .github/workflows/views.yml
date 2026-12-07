@@ -31,8 +31,8 @@ jobs:
             fi
             git commit -m "views update"
             if git push; then
-              echo "Update failed after 5 attempts"
-              exit 1
+              echo "Pushed"
+              exit 0
             fi
             echo "Push rejected, retrying"
             sleep 15
