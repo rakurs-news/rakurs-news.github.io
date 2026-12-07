@@ -14,12 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Update views.json via Metrika API
+      - name: Commit views.json
         env:
           METRIKA_TOKEN: ${{ secrets.METRIKA_TOKEN }}
-        run: python3 update_views.py
-
-      - name: Commit views.json
         run: |
           git config user.name "views-bot"
           git config user.email "views-bot@users.noreply.github.com"
@@ -34,8 +31,8 @@ jobs:
             fi
             git commit -m "views update"
             if git push; then
-              echo "Pushed"
-              exit 0
+              echo "Update failed after 5 attempts"
+              exit 1
             fi
             echo "Push rejected, retrying"
             sleep 15
