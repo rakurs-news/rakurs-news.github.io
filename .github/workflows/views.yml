@@ -21,7 +21,7 @@ jobs:
             --data-urlencode "id=114055466" \
             --data-urlencode "metrics=ym:pv:pageviews" \
             --data-urlencode "dimensions=ym:pv:URL" \
-            --data-urlencode "filters=ym:pv:URL@''/news/''" \
+            --data-urlencode 'filters=ym:pv:URL@'/news/''" \
             --data-urlencode "date1=2025-01-01" \
             --data-urlencode "date2=today" \
             --data-urlencode "limit=10000" \
