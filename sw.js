@@ -1,14 +1,16 @@
 const OFFLINE_URL = 'offline.html';
-const PRECACHE = ['offline.html'];
+const SHELL_CACHE = 'rn-shell-v2';   // версия поднята, чтобы воркер точно обновился
+const PAGE_CACHE = 'rn-pages-v1';    // здесь живут сохранённые страницы (главная, статьи)
+const DATA_CACHE = 'rn-data-v1';     // здесь — js, стили, картинки
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('rn-shell-v1').then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL_CACHE).then(c => c.add(OFFLINE_URL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== 'rn-shell-v1').map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== SHELL_CACHE && k !== PAGE_CACHE && k !== DATA_CACHE).map(k => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -16,20 +18,30 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
 
-  // переходы по страницам: сначала сеть, при обрыве — офлайн-страница
+  // переходы по страницам: сеть → сохранённая копия → офлайн-карточка
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).catch(() => caches.match(OFFLINE_URL))
+      fetch(req).then(resp => {
+        if (resp && resp.ok && req.method === 'GET') {
+          const copy = resp.clone();
+          caches.open(PAGE_CACHE).then(c => c.put(req, copy));
+        }
+        return resp;
+      }).catch(() =>
+        caches.match(req).then(hit => hit || caches.match(OFFLINE_URL))
+      )
     );
     return;
   }
 
-  // news-data.js и картинки: сеть, а при обрыве — последняя сохранённая копия
+  // js, стили, картинки: сеть, при обрыве — последняя сохранённая копия
   if (req.destination === 'script' || req.destination === 'image' || req.destination === 'style') {
     e.respondWith(
       fetch(req).then(resp => {
-        const copy = resp.clone();
-        caches.open('rn-data-v1').then(c => c.put(req, copy));
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(DATA_CACHE).then(c => c.put(req, copy));
+        }
         return resp;
       }).catch(() => caches.match(req))
     );
