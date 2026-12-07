@@ -1,0 +1,58 @@
+name: Update views
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch views from Metrika
+        run: |
+          curl -s -G "https://api-metrika.yandex.net/stat/v1/data" \
+            -H "Authorization: OAuth ${{ secrets.METRIKA_TOKEN }}" \
+            --data-urlencode "id=114055466" \
+            --data-urlencode "metrics=ym:pv:pageviews" \
+            --data-urlencode "dimensions=ym:pv:URL" \
+            --data-urlencode "filters=ym:pv:URL='/news/*'" \
+            --data-urlencode "date1=2025-01-01" \
+            --data-urlencode "date2=today" \
+            --data-urlencode "limit=10000" \
+            -o raw.json
+
+          python3 - <<'EOF'
+          import json
+
+          data = json.load(open('raw.json'))
+
+          if data.get('errors'):
+              raise SystemExit('Metrika API error: ' + json.dumps(data['errors'], ensure_ascii=False))
+
+          out = {}
+          for row in data.get('data', []):
+              url = row['dimensions'][0]['name']
+              # из полного URL вида https://site.ru/news/xxx.html достаём путь /news/xxx.html
+              if '//' in url:
+                  path = '/' + url.split('//', 1)[-1].split('/', 1)[-1]
+              else:
+                  path = url if url.startswith('/') else '/' + url
+              out[path] = out.get(path, 0) + int(row['metrics'][0])
+
+          json.dump(out, open('views.json', 'w'), ensure_ascii=False, indent=1)
+          print('Pages:', len(out))
+          EOF
+
+      - name: Commit views.json
+        run: |
+          git config user.name "views-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add views.json
+          git diff --cached --quiet || git commit -m "views update"
+          git push
