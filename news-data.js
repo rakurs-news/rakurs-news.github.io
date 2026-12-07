@@ -1,6 +1,19 @@
 const news = [  
   {
     cat:'Происшествия',
+    region:'Красноярский край',
+    title:'Наезд на остановке: двое в больнице',
+    excerpt:'Nissan влетел в остановку общественного транспорта и сбил двух пешеходов в Красноярске',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'07 декабря 2026, 08:53',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/naezd-na-ostanovke-dvoe-v-bolnitse.html'
+  },
+  {
+    cat:'Происшествия',
     hero:true,
     region:'Оренбургская область',
     title:'Пожар в Орске: в горевшем доме нашли двух погибших',
