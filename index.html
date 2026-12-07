@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/podzhog-zapravok-v-peterburge-zaderzhan-podrostok.html",
-      "name": "Поджог заправок в Петербурге: задержан подросток"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/devochka-pogibla-v-dtp.html",
-      "name": "Девочка погибла в аварии в Хабаровске"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/kriminalnogo-avtoriteta-zaochno-prigovorili-k-dvadcati-godam-v-voronezhe.html",
-      "name": "Криминального авторитета заочно приговорили к 20 годам в Воронеже"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/rezervuary-s-atsetonom-goryat-na-zavode-pod-bogorodskom.html",
-      "name": "Резервуары с ацетоном горят на заводе под Богородском"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/kusok-potolka-upal-na-rebenka-v-pervouralske.html",
-      "name": "Кусок потолка упал на ребёнка в Первоуральске"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1743,21 +1743,82 @@ tickerTrack.innerHTML = half + half;
 })();
 </script>
 <script>
-// ===== ФИШКА: НОВОЕ С ПОСЛЕДНЕГО ВИЗИТА (v3) =====
+<script>
+// ===== ФИШКА: НОВОЕ (v4) — плашка живёт 3 часа с публикации =====
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
-    var KEY = 'rnLastVisit';
-    var now = Date.now();
-    var last = 0;
-    try { last = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
-    // есть память — отсчёт от прошлого визита; нет памяти — с начала суток
-        var since = last > 0 ? last : (function () {
-      var p = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(new Date());
-      var g = function (t) { return p.find(function (x) { return x.type === t; }).value; };
-      return new Date(g('year') + '-' + g('month') + '-' + g('day') + 'T00:00:00+03:00').getTime();
-    })();
+    var NEW_HOURS = 3;
 
+    var M = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
+    var p2 = function (x) { return String(x).padStart(2, '0'); };
+    function parseRuDate(s) {
+      var m = (s || '').match(/(\d{1,2})\s+([а-яё]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})/i);
+      if (!m) return null;
+      var mon = M[m[2].toLowerCase()];
+      if (mon === undefined) return null;
+      return new Date(m[3] + '-' + p2(mon + 1) + '-' + p2(m[1]) + 'T' + p2(m[4]) + ':' + m[5] + ':00+03:00');
+    }
+    function isFresh(n) {
+      var d = parseRuDate(n.date);
+      return !!d && (Date.now() - d.getTime()) < NEW_HOURS * 60 * 60 * 1000;
+    }
+    function plural(n) {
+      var a = n % 10, b = n % 100;
+      if (a === 1 && b !== 11) return 'новый материал';
+      if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'новых материала';
+      return 'новых материалов';
+    }
 
+    var bar = null;
+    function updateBar() {
+      var cnt = document.querySelectorAll('#newsGrid .new-badge, .hero-card .hero-plaque--new').length;
+      var feedHead = document.querySelector('.feed-head');
+      if (!feedHead) return;
+      if (cnt > 0) {
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.className = 'missed-bar';
+          feedHead.parentNode.insertBefore(bar, feedHead.nextSibling);
+        }
+        bar.innerHTML = '<span>Пока вас не было —</span> <b>' + cnt + '</b> <span>' + plural(cnt) + '</span>';
+      }
+    }
+
+    function applyBadges() {
+      document.querySelectorAll('#newsGrid .row').forEach(function (row) {
+        if (row.querySelector('.new-badge')) return;
+        var n = (typeof news !== 'undefined') && news.find(function (x) { return x.link === row.getAttribute('href'); });
+        if (!n || !isFresh(n)) return;
+        var media = row.querySelector('.row-media');
+        if (media) {
+          var b = document.createElement('span');
+          b.className = 'new-badge';
+          b.textContent = 'Новое';
+          media.appendChild(b);
+        }
+      });
+      var heroCard = document.querySelector('.hero-card');
+      if (heroCard && !heroCard.querySelector('.hero-plaque--new')) {
+        var hn = (typeof news !== 'undefined') && news.find(function (x) { return isHero(x); });
+        if (hn && isFresh(hn)) {
+          var ht = heroCard.querySelector('.hero-top');
+          if (ht) {
+            var hb = document.createElement('span');
+            hb.className = 'hero-plaque hero-plaque--new';
+            hb.textContent = 'Новое';
+            ht.insertBefore(hb, ht.firstChild);
+          }
+        }
+      }
+      updateBar();
+    }
+
+    var grid = document.getElementById('newsGrid');
+    if (grid) new MutationObserver(applyBadges).observe(grid, { childList: true });
+    applyBadges();
+  });
+})();
+</script>
     var M = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
     var p2 = function (x) { return String(x).padStart(2, '0'); };
     function parseRuDate(s) {
