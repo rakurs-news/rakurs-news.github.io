@@ -2,14 +2,12 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
-# Токен берём из секрета репозитория
 TOKEN = os.environ.get("METRIKA_TOKEN", "")
 if not TOKEN:
     raise SystemExit("METRIKA_TOKEN is empty: set the secret METRIKA_TOKEN in repo settings")
 
-# Одинарные кавычки для фильтра собираем через chr(39),
-# чтобы в файле не было ни одного символа апострофа
 Q = chr(39)
 FILTER = "ym:pv:URL=@" + Q + "/news/" + Q
 
@@ -42,9 +40,26 @@ if data.get("errors"):
     raise SystemExit("Metrika API error: " + json.dumps(data["errors"], ensure_ascii=False))
 
 out = {}
+
+# Сначала берём ВСЕ страницы из sitemap — с нулями.
+# Так новые статьи появляются в списке сразу после публикации.
+try:
+    SITE = "https://rakurs-news.github.io"
+    sm = urllib.request.urlopen(SITE + "/sitemap.xml", timeout=30).read()
+    root = ET.fromstring(sm)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    for loc in root.findall(".//s:loc", ns):
+        u = (loc.text or "").strip()
+        if "/news/" in u:
+            path = "/" + u.split("//", 1)[-1].split("/", 1)[-1]
+            out.setdefault(path, 0)
+    print("Sitemap pages:", len(out))
+except Exception as e:
+    print("Sitemap warning (продолжаем без него):", e)
+
+# Поверх — реальные просмотры из Метрики
 for row in data.get("data", []):
     u = row["dimensions"][0]["name"]
-    # из полного адреса вида https://site.ru/news/xxx.html достаём путь /news/xxx.html
     if "//" in u:
         path = "/" + u.split("//", 1)[-1].split("/", 1)[-1]
     else:
