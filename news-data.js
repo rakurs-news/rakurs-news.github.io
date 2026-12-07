@@ -7,11 +7,11 @@ const news = [
     excerpt:'Водитель Honda Fit без прав и с историей пьяной езды устроила столкновение на проспекте 60-летия Октября — погибла 15-летняя пассажирка.',
     img:'/img/no-photo.jpg',
     video:'',
-    date:'07 декабря 2026, 03:20',
+    date:'07 декабря 2026, 03:43',
     live:true,
     urgent:true,
     author:'Дмитрий Мусиенко',
-    link:'news/article.html'
+    link:'news/devochka-pogibla-v-dtp.html'
   },
   {
     cat:'Происшествия',
