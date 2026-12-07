@@ -1,4 +1,17 @@
 const news = [  
+  {
+    cat:'Происшествия',
+    region:'',
+    title:'Под Белгородом погибли два человека',
+    excerpt:'Организована процессуальная проверка',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'07 декабря 2026, 12:18',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/pod-belgorodom-pogibli-dva-cheloveka.html'
+  },
 {
     cat:'Происшествия',
     hero:true,
