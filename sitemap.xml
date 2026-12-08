@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rakurs-news.github.io/</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://rakurs-news.github.io/karta-novostey.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://rakurs-news.github.io/proisshestviya.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://rakurs-news.github.io/tags.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://rakurs-news.github.io/zapreshchennye-organizacii-v-rossii.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rakurs-news.github.io/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rakurs-news.github.io/karta-novostey.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rakurs-news.github.io/proisshestviya.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rakurs-news.github.io/tags.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rakurs-news.github.io/zapreshchennye-organizacii-v-rossii.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://rakurs-news.github.io/news/adg-protiv-postavok-raket-taurus-ukraine.html</loc><lastmod>2026-11-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/adriano-galliani-pretenduet-na-post-prezidenta-figc.html</loc><lastmod>2026-11-05</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/aferisty-obmanuli-zhitelya-podmoskovya.html</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -46,7 +46,7 @@
   <url><loc>https://rakurs-news.github.io/news/chehiya-ministr-o-rossijskih-hokkeistkah.html</loc><lastmod>2026-11-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/cherepovetskiy-perevodchik-deneg-terroristam-poluchil-let.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/chernoe-more-porazhen-suhogruz-s-vooruzheniem.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rakurs-news.github.io/news/chernogoriya-albaniya-nato-i-informacionnye-kampanii.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rakurs-news.github.io/news/chernogoriya-albaniya-nato-i-informacionnye-kampanii.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/cheshskaya-armiya-problemy-i-plany.html</loc><lastmod>2026-11-03</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/chinovniki-v-shahtah-trebovali-oplatit-remont-merii-delo.html</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/delo-muzha-blinovskoj-prekrascheno.html</loc><lastmod>2026-11-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -211,8 +211,8 @@
   <url><loc>https://rakurs-news.github.io/news/syn-izbil-mat-v-peterburge-iz-za-shumnyh-gostey.html</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/telo-rossiyanina-nashli-v-otele-pattayi.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/tramp-gryenlandiya-sdelka-veka.html</loc><lastmod>2026-10-25</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rakurs-news.github.io/news/tri-cheloveka-pogibli-v-lnr-iz-za-atak-vsu.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://rakurs-news.github.io/news/tri-cheloveka-pogibli-v-lnr-iz.html</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rakurs-news.github.io/news/tri-cheloveka-pogibli-v-lnr-iz-za-atak-vsu.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rakurs-news.github.io/news/tri-cheloveka-pogibli-v-lnr-iz.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/troe-detey-i-otets-pogibli-v-pozhare-v-kovalevke.html</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/trump-putin-si-peregovory-po-yadernomu-razoruzheniyu.html</loc><lastmod>2026-11-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://rakurs-news.github.io/news/tulichanin-s-razryvom-selezenki-i-pochki-popal-v-dtp-v-tailande.html</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
