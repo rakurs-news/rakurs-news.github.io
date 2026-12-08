@@ -8,9 +8,9 @@ Disallow: /tmp/
 Disallow: /dist/
 Disallow: /drafts/
 Disallow: /backups/
-Disallow: *.map$
-Disallow: *.log$
-Disallow: *.bak$
+Disallow: /*.map$
+Disallow: /*.log$
+Disallow: /*.bak$
 
 # Числовые параметры URL — копии страниц, не для индекса
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&from&clid&ym_debug
