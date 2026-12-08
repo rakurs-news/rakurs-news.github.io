@@ -1,4 +1,16 @@
 const news = [  
+{
+    cat:'Происшествия',
+    region:'',
+    title:'Более 20 боевиков с оружием штурмовали больницу в Боливии',
+    excerpt:'Банда пыталась освободить наркобарона «Пабло Эскобара из Гояса». В Сети появились кадры нападения.',
+    img:'/img/20261208_162729.webp',
+    video:'',
+    date:'08 декабря 2026, 16:28',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/bolee-dvadcati-boevikov-s-oruzhiem-shturmovali-bolnitsu-v-bolivii.html'
+  },
   {
     cat:'Происшествия',
     region:'Кемеровская область — Кузбасс',
