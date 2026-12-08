@@ -1,4 +1,4 @@
-# Обновление каждые 10 минут по расписанию
+# Обновление каждые 10 минут (план Б: самозапуск вместо cron)
 name: Update views
 
 on:
@@ -8,6 +8,11 @@ on:
 
 permissions:
   contents: write  # Разрешаем запись в репозиторий
+  actions: write   # Разрешаем запускать workflow через API
+
+concurrency:
+  group: update-views
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -56,3 +61,13 @@ jobs:
 
           echo "Все попытки завершены неудачно"
           exit 1
+
+      - name: Планируем следующий запуск
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Ожидаем 10 минут перед следующим запуском..."
+          sleep 600
+          gh workflow run views.yml --repo rakurs-news/rakurs-news.github.io
+          echo "Следующий запуск запланирован"
