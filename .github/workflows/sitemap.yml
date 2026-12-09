@@ -23,7 +23,7 @@ jobs:
               "admin.html", "posts-admin.html",
           }
 
-          # ---- читаем news-data.js: даты, заголовки, ссылки статей ----
+          # ---- читаем news-data.js: даты, заголовки, ссылки, регионы ----
           MONTHS = {'января':1,'февраля':2,'марта':3,'апреля':4,'мая':5,'июня':6,
                     'июля':7,'августа':8,'сентября':9,'октября':10,'ноября':11,'декабря':12}
           raw = open("news-data.js", encoding="utf-8").read()
@@ -41,7 +41,7 @@ jobs:
               return (s or "").replace("&", "&amp;").replace("<", "&lt;") \
                               .replace(">", "&gt;").replace('"', "&quot;")
 
-          # статьи: link -> (lastmod, title)
+          # статьи: link -> (lastmod, title, region)
           articles = {}
           for obj in re.findall(r"\{([^{}]+)\}", raw):
               lm = re.search(r"link:\s*'news/([^']+\.html)'", obj)
@@ -49,9 +49,11 @@ jobs:
                   continue
               dm = re.search(r"date:\s*'((?:[^'\\]|\\.)*)'", obj)
               tm = re.search(r"title:\s*'((?:[^'\\]|\\.)*)'", obj)
+              rm = re.search(r"region:\s*'((?:[^'\\]|\\.)*)'", obj)
               articles["news/" + lm.group(1)] = (
                   to_iso(dm.group(1)) if dm else "",
                   unesc(tm.group(1)) if tm else "",
+                  unesc(rm.group(1)) if rm else "",
               )
 
           # ---- ItemList: 5 свежих статей в разметку главной ----
@@ -67,7 +69,7 @@ jobs:
                       "url": base + fn,
                       "name": t,
                   }
-                  for i, (fn, (d, t)) in enumerate(top)
+                  for i, (fn, (d, t, r)) in enumerate(top)
               ],
           }
           block = ('<!-- ITEM-LIST-START -->\n'
@@ -84,11 +86,11 @@ jobs:
               print("ВНИМАНИЕ: маркеры ITEM-LIST не найдены в index.html — вставь их вокруг блока ItemList")
           open("index.html", "w", encoding="utf-8").write(html)
 
-          # ---- статичный архив: все статьи ссылками (свежие сверху) ----
+          # ---- архив с фильтром по регионам: каждая строка несёт data-region ----
           archive_items = "\n".join(
-              '    <li><span class="dt">%s</span> <a href="%s%s">%s</a></li>'
-              % (esc(d), base, esc(fn), esc(t))
-              for fn, (d, t) in sorted(articles.items(), key=lambda kv: kv[1][0], reverse=True)
+              '    <li data-region="%s"><span class="dt">%s</span><a href="%s%s">%s</a></li>'
+              % (esc(r), esc(d), base, esc(fn), esc(t))
+              for fn, (d, t, r) in sorted(articles.items(), key=lambda kv: kv[1][0], reverse=True)
           )
           archive = """<!DOCTYPE html>
           <html lang="ru">
@@ -96,7 +98,7 @@ jobs:
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>Архив всех новостей — Ракурс News</title>
-            <meta name="description" content="Полный архив новостей Ракурс News: все публикации по датам.">
+            <meta name="description" content="Полный архив новостей Ракурс News: все публикации по датам и регионам.">
             <meta name="robots" content="index, follow">
             <link rel="canonical" href="%skarta-novostey.html">
             <link rel="icon" href="/img/logo.png">
@@ -109,15 +111,76 @@ jobs:
               a { color:#fff; text-decoration:none; font-weight:700; }
               a:hover { color:#d63a2f; }
               a.back { color:#d63a2f; font-size:14px; }
+              .region-filter { margin:16px 0 6px; }
+              .region-filter label { display:block; font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#8f929c; margin-bottom:6px; }
+              #regionSelect { width:100%%; background:#1d2027; border:1px solid #2c3038; border-left:3px solid #d63a2f; border-radius:4px; padding:10px 12px; color:#e6e7ea; font-size:15px; outline:none; color-scheme:dark; }
+              #regionSelect:focus { border-color:#d63a2f; }
+              .archive-counter { color:#8f929c; font-family:monospace; font-size:12px; }
             </style>
           </head>
           <body>
             <h1>Архив новостей — Ракурс News</h1>
             <p><a class="back" href="%s">&larr; На главную</a></p>
-            <p>Всего материалов: %d</p>
-            <ul>
+
+            <div class="region-filter">
+              <label for="regionSelect">Фильтр по региону</label>
+              <select id="regionSelect"><option value="">Все регионы</option></select>
+            </div>
+
+            <p class="archive-counter">Всего материалов: %d · <span id="shown"></span></p>
+
+            <ul id="newsList">
           %s
             </ul>
+
+            <script>
+            (function () {
+              var sel = document.getElementById('regionSelect');
+              var shown = document.getElementById('shown');
+              var h1 = document.querySelector('h1');
+              var lis = Array.prototype.slice.call(document.querySelectorAll('#newsList li'));
+
+              function esc(s) {
+                return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+              }
+
+              var regions = [];
+              lis.forEach(function (li) {
+                var r = li.getAttribute('data-region');
+                if (r && regions.indexOf(r) === -1) regions.push(r);
+              });
+              regions.sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+              sel.innerHTML = '<option value="">Все регионы</option>' + regions.map(function (r) {
+                return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+              }).join('');
+
+              function apply(filter) {
+                var n = 0;
+                lis.forEach(function (li) {
+                  var ok = !filter || li.getAttribute('data-region') === filter;
+                  li.style.display = ok ? '' : 'none';
+                  if (ok) n++;
+                });
+                shown.textContent = 'показано: ' + n;
+                sel.value = regions.indexOf(filter) !== -1 ? filter : '';
+                h1.textContent = filter ? 'Новости: ' + filter : 'Архив новостей — Ракурс News';
+                document.title = filter ? ('Новости: ' + filter + ' — Ракурс News') : 'Архив всех новостей — Ракурс News';
+              }
+
+              var initial = new URLSearchParams(location.search).get('region') || '';
+              apply(initial);
+
+              sel.addEventListener('change', function () {
+                var v = sel.value;
+                location.href = v ? location.pathname + '?region=' + encodeURIComponent(v) : location.pathname;
+              });
+
+              // на случай возврата назад по истории браузера
+              window.addEventListener('pageshow', function () {
+                apply(new URLSearchParams(location.search).get('region') || '');
+              });
+            })();
+            </script>
           </body>
           </html>""" % (base, base, len(articles), archive_items)
           open("karta-novostey.html", "w", encoding="utf-8").write(archive)
@@ -148,7 +211,8 @@ jobs:
           lines.append("</urlset>")
           open("sitemap.xml", "w", encoding="utf-8").write("\n".join(lines))
 
-          print("Статей:", len(articles))
+          no_region = sum(1 for v in articles.values() if not v[2])
+          print("Статей:", len(articles), "| без региона:", no_region)
           print("ItemList:", len(top), "новостей")
           PY
       - name: Commit if changed
