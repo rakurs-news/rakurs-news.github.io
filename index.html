@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/dvoe-rybakov-provalilis-pod-led-kamy.html",
-      "name": "Двое рыбаков провалились под лёд Камы"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/terroristicheskaya-yacheyka-zaderzhana-v-rostovskoy-oblasti.html",
-      "name": "Террористическая ячейка задержана в Ростовской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/mat-sozhgla-novorozhdennogo-syna-v-pechi.html",
-      "name": "Мать сожгла новорожденного сына в печи"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/voronezhskiy-agent-gur-gotovil-ugon-vertolet.html",
-      "name": "Воронежский агент ГУР готовил угон Ми-8"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/migrant-ubil-voennuyu-perevodschicu.html",
-      "name": "Убийца военной переводчицы из Новой Москвы отправлен в колонию"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -656,8 +656,8 @@
 @media (min-width: 901px) {
   .feed {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     border-top: none;
   }
   .row {
@@ -681,10 +681,14 @@
     border-left: none;
     border-bottom: 1px solid var(--line);
   }
-  .row-img img {
+.row-img img {
   height: auto;
   aspect-ratio: 3 / 2;
 }
+}   /* ← ВОТ ЭТУ СКобку добавить: конец блока @media (min-width: 901px) */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .feed { grid-template-columns: repeat(2, 1fr); }
 }
 
 .hero-card {
@@ -1182,8 +1186,8 @@
 
 <!-- ===== РАЗДЕЛ: ЗАПРЕЩЁННЫЕ ОРГАНИЗАЦИИ ===== -->
 <style>
-  .banned-section {
-    max-width: 1160px;
+
+    max-width: 1440;
     margin: 0 auto 48px;
     padding: 0 16px;
   }
@@ -1303,7 +1307,7 @@
       const sentinel = document.getElementById('sentinel');
       const tickerTrack = document.getElementById('tickerTrack');
 const btnMore = document.getElementById('loadMoreBtn');
-      const PAGE_SIZE = 10;
+      const PAGE_SIZE = 12;
       let currentCat = 'all';
       let pool = [];
       let shown = 0;
