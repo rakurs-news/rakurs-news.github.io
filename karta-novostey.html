@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Архив всех новостей — Ракурс News</title>
-  <meta name="description" content="Полный архив новостей Ракурс News: все публикации по датам и регионам.">
+  <meta name="description" content="Полный архив новостей Ракурс News: все публикации по датам.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rakurs-news.github.io/karta-novostey.html">
   <link rel="icon" href="/img/logo.png">
@@ -17,40 +17,13 @@
     a { color:#fff; text-decoration:none; font-weight:700; }
     a:hover { color:#d63a2f; }
     a.back { color:#d63a2f; font-size:14px; }
-
-    /* ===== ФИЛЬТР ПО РЕГИОНУ ===== */
-    .region-filter { margin:18px 0 6px; }
-    .region-filter label { display:block; font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#8f929c; margin-bottom:6px; }
-    #regionSelect {
-      width:100%; background:#1d2027; border:1px solid #2c3038; border-left:3px solid #d63a2f;
-      border-radius:4px; padding:10px 12px; color:#e6e7ea; font-family:Arial,sans-serif;
-      font-size:15px; outline:none; color-scheme:dark;
-    }
-    #regionSelect:focus { border-color:#d63a2f; }
-    .archive-counter { color:#8f929c; font-family:monospace; font-size:12px; }
-    #resetFilter { display:none; }
-    #noRegionNote { display:none; color:#8f929c; font-size:14px; background:#1d2027; border-left:3px solid #d63a2f; padding:12px 14px; margin:14px 0; }
-    @media (max-width:640px) {
-      h1 { font-size:21px; }
-      li a { font-size:14px; }
-    }
   </style>
 </head>
 <body>
-  <h1 id="archiveTitle">Архив новостей — Ракурс News</h1>
-  <p><a class="back" href="https://rakurs-news.github.io/">&larr; На главную</a>
-     <a class="back" id="resetFilter" href="#">&times; Показать все регионы</a></p>
-
-  <!-- Фильтр по региону: вручную или через ?region= из плашек -->
-  <div class="region-filter">
-    <label for="regionSelect">Фильтр по региону</label>
-    <select id="regionSelect"><option value="">Все регионы</option></select>
-  </div>
-
-  <p class="archive-counter" id="counter">Загрузка…</p>
-  <p id="noRegionNote">По этому региону материалов пока нет — либо у старых статей регион не указан.</p>
-
-  <ul id="archiveList">
+  <h1>Архив новостей — Ракурс News</h1>
+  <p><a class="back" href="https://rakurs-news.github.io/">&larr; На главную</a></p>
+  <p>Всего материалов: 243</p>
+  <ul>
     <li><span class="dt">2026-12-09</span> <a href="https://rakurs-news.github.io/news/bpla-povredili-doma-na-kubani.html">Дроны повредили 12 домов в Динском районе</a></li>
     <li><span class="dt">2026-12-09</span> <a href="https://rakurs-news.github.io/news/pelmeni-edva-ne-ubila-kubsnca.html">Пельмени едва не убили 69-летнего кубанца</a></li>
     <li><span class="dt">2026-12-09</span> <a href="https://rakurs-news.github.io/news/terroristicheskaya-yacheyka-zaderzhana-v-rostovskoy-oblasti.html">Террористическая ячейка задержана в Ростовской области</a></li>
@@ -199,7 +172,7 @@
     <li><span class="dt">2026-11-08</span> <a href="https://rakurs-news.github.io/news/podmoskove-zhiloy-kompleks-dlya-voennosluzhaschih.html">Новый дом для защитников страны: Сбер открыл жилой комплекс в Подмосковье</a></li>
     <li><span class="dt">2026-11-08</span> <a href="https://rakurs-news.github.io/news/boevye-deistviya-harkov.html">Наступление под Харьковом: стягивают резервы Киева</a></li>
     <li><span class="dt">2026-11-08</span> <a href="https://rakurs-news.github.io/news/fura-razorvana-v-dtp-na-urale.html">На Урале фуру разорвало в массовом ДТП</a></li>
-    <li><span class="dt">2026-11-08</span> <a href="https://rakurs-news.github.io/news/kolesnyy-molot-malva-udaril-po-pozitsiyam-vsu.html">‎Колесный молот "Севера": как расчет САУ "Мальва" выжигает позиции противника. ‎</a></li>
+    <li><span class="dt">2026-11-08</span> <a href="https://rakurs-news.github.io/news/kolesnyy-molot-malva-udaril-po-pozitsiyam-vsu.html">‎Колесный молот &quot;Севера&quot;: как расчет САУ &quot;Мальва&quot; выжигает позиции противника. ‎</a></li>
     <li><span class="dt">2026-11-07</span> <a href="https://rakurs-news.github.io/news/rossiyanin-vymanil-16-mln-u-lyubovnic-i-pogib-na-svo.html">Любовницы остались с долгами: мужчина выманил 16 млн и погиб на СВО</a></li>
     <li><span class="dt">2026-11-07</span> <a href="https://rakurs-news.github.io/news/zelenskiy-otverg-klyuchevoe-uslovie-moskvy.html">Зеленский отверг ключевое условие Москвы: что это значит для переговоров</a></li>
     <li><span class="dt">2026-11-07</span> <a href="https://rakurs-news.github.io/news/lidiya-fedoseeva-shukshina-ushla-iz-zhizni.html">Ушла из жизни Лидия Федосеева‑Шукшина</a></li>
@@ -295,86 +268,5 @@
     <li><span class="dt">2026-10-24</span> <a href="https://rakurs-news.github.io/news/starlink-kak-sputnikovyy-internet-stal-instrumentom-vneshney-politiki.html">Как Starlink стал рычагом внешней политики США</a></li>
     <li><span class="dt">2026-10-24</span> <a href="https://rakurs-news.github.io/news/slavyansk-kramatorsk-okruzhenie-pochti-zaversheno.html">Славянск и Краматорск: кольцо почти сомкнуто</a></li>
   </ul>
-
-  <script src="news-data.js"></script>
-  <script>
-  (function () {
-    var list = document.getElementById('archiveList');
-    var items = Array.prototype.slice.call(list.querySelectorAll('li'));
-    var h1 = document.getElementById('archiveTitle');
-    var counter = document.getElementById('counter');
-    var sel = document.getElementById('regionSelect');
-    var reset = document.getElementById('resetFilter');
-    var notFound = document.getElementById('noRegionNote');
-
-    // Карта: slug статьи -> регион из news-data.js.
-    // Старые карточки без поля region в карту не попадают —
-    // при активном фильтре они скрываются, это ожидаемое поведение.
-    var map = {};
-    if (typeof news !== 'undefined') {
-      news.forEach(function (n) {
-        if (!n.link || !n.region) return;
-        var slug = n.link.split('/').pop().replace(/\.html$/, '');
-        map[slug] = n.region;
-      });
-    }
-
-    // Выпадающий список: только регионы, по которым реально есть статьи
-    var regions = [];
-    Object.keys(map).forEach(function (s) {
-      if (regions.indexOf(map[s]) === -1) regions.push(map[s]);
-    });
-    regions.sort(function (a, b) { return a.localeCompare(b, 'ru'); });
-    sel.innerHTML = '<option value="">Все регионы</option>' + regions.map(function (r) {
-      return '<option value="' + r.replace(/"/g, '&quot;') + '">' + r + '</option>';
-    }).join('');
-
-    function slugOf(li) {
-      var a = li.querySelector('a');
-      if (!a) return '';
-      var href = a.getAttribute('href') || '';
-      return href.split('/').pop().replace(/\.html$/, '');
-    }
-
-    function apply(filter) {
-      var shown = 0;
-      items.forEach(function (li) {
-        var r = map[slugOf(li)];
-        var show = !filter || r === filter;
-        li.style.display = show ? '' : 'none';
-        if (show) shown++;
-      });
-      h1.textContent = filter ? 'Новости: ' + filter : 'Архив новостей — Ракурс News';
-      document.title = filter ? 'Новости: ' + filter + ' — Ракурс News' : 'Архив всех новостей — Ракурс News';
-      counter.textContent = filter
-        ? 'Показано материалов: ' + shown + ' (регион: ' + filter + ')'
-        : 'Показано материалов: ' + shown;
-      sel.value = (sel.value === filter) ? filter : (regions.indexOf(filter) !== -1 ? filter : '');
-      reset.style.display = filter ? 'inline' : 'none';
-      notFound.style.display = (filter && shown === 0) ? 'block' : 'none';
-    }
-
-    // Если пришли по ссылке с ?region= — фильтруем сразу
-    var initial = new URLSearchParams(location.search).get('region') || '';
-    if (initial) apply(initial);
-    else counter.textContent = 'Показано материалов: ' + items.length;
-
-    // Выбор региона в списке: меняем адрес, страница перезагружается с фильтром
-    sel.addEventListener('change', function () {
-      var v = sel.value;
-      if (v) {
-        location.href = location.pathname + '?region=' + encodeURIComponent(v);
-      } else {
-        location.href = location.pathname;
-      }
-    });
-
-    // «Показать все регионы» — снимаем фильтр
-    reset.addEventListener('click', function (e) {
-      e.preventDefault();
-      location.href = location.pathname;
-    });
-  })();
-  </script>
 </body>
 </html>
