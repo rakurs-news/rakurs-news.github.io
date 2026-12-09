@@ -1,4 +1,18 @@
-const news = [    {
+const news = [    
+{
+    cat:'Происшествия',
+    region:'Челябинская область',
+    title:'Мать сожгла новорожденного сына в печи',
+    excerpt:'Жительница Верхнеуральска приговорена к двум годам колонии-поселения за убийство младенца. Тело ребенка женщина пыталась скрыть в печи.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'09 декабря 2026, 09:58',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/mat-sozhgla-novorozhdennogo-syna-v-pechi.html'
+  },
+{
     cat:'Происшествия',
     hero:true,
     region:'Воронежская область',
