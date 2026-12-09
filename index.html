@@ -17,7 +17,7 @@
 
   <meta property="og:site_name" content="Ракурс News">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ракурс News — главные новости происшествий">
+  <meta property="og:title" content="Ракурс News — главные новости дня и часа">
   <meta property="og:description" content="Происшествия и криминал в России: ДТП, пожары, ЧП, уголовные дела и суды. Свежие новости дня онлайн.">
   <meta property="og:url" content="https://rakurs-news.github.io/">
   <meta property="og:image" content="https://rakurs-news.github.io/img/og-cover.jpg">
@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/dvoe-rybakov-provalilis-pod-led-kamy.html",
-      "name": "Двое рыбаков провалились под лёд Камы"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/terroristicheskaya-yacheyka-zaderzhana-v-rostovskoy-oblasti.html",
-      "name": "Террористическая ячейка задержана в Ростовской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/mat-sozhgla-novorozhdennogo-syna-v-pechi.html",
-      "name": "Мать сожгла новорожденного сына в печи"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/voronezhskiy-agent-gur-gotovil-ugon-vertolet.html",
-      "name": "Воронежский агент ГУР готовил угон Ми-8"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/migrant-ubil-voennuyu-perevodschicu.html",
-      "name": "Убийца военной переводчицы из Новой Москвы отправлен в колонию"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@
       --bg-raised: #22262e;
       --text: #e6e7ea;
       --text-dim: #8f929c;
-      --accent: #d63a2f;          /* красный агентский */
+      --accent: #d63a2f;
       --accent-soft: rgba(214, 58, 47, 0.12);
       --line: #2c3038;
       --serif: 'PT Sans Narrow', Arial, sans-serif;
@@ -183,7 +183,7 @@
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-item { color: var(--text-dim); }
     .ticker-item:hover { color: var(--text); }
-        .ticker-sep {
+    .ticker-sep {
       width: 2px;
       height: 13px;
       background: var(--accent);
@@ -198,36 +198,6 @@
       letter-spacing: 0.1em;
       padding: 3px 8px;
     }
-
-    /* ===== НАВИГАЦИЯ ===== */
-    .nav-bar {
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 16px;
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav a {
-  padding: 12px 18px;
-  font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  border-right: 1px solid var(--line);
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-    .nav a:first-child { border-left: 1px solid var(--line); }
-    .nav a:hover { color: var(--text); background: var(--bg-row); }
-    .nav a.active { color: #fff; background: var(--accent); }
 
     /* ===== КОНТЕНТ ===== */
     .main {
@@ -247,18 +217,17 @@
       position: relative;
       overflow: hidden;
     }
-        .hero-media:has(img) { min-height: 0; }
+    .hero-media:has(img) { min-height: 0; }
     .hero-media:not(:has(img)) {
       min-height: 180px;
       background: linear-gradient(135deg, #22262e 0%, #17191e 100%);
     }
-
     .hero-media img {
-  width: 100%;
-  height: 460px;
-  object-fit: cover;
-  object-position: 50% 15%;
-}
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: 50% 15%;
+    }
     .hero-shade {
       position: absolute;
       inset: 0;
@@ -296,7 +265,7 @@
       color: #fff;
       margin: 0;
     }
-          .hero-sub {
+    .hero-sub {
       padding: 16px 28px 0;
       color: var(--text);
       font-size: 15px;
@@ -424,7 +393,7 @@
       transition: transform 0.3s;
     }
     .row:hover .row-img img { transform: scale(1.05); }
-.row-video-stub {
+    .row-video-stub {
       width: 100%;
       aspect-ratio: 3 / 2;
       background: linear-gradient(135deg, #22262e 0%, #14161b 100%);
@@ -457,6 +426,27 @@
       font-size: 13px;
     }
 
+    /* ===== РАЗДЕЛИТЕЛИ ДНЕЙ В ЛЕНТЕ ===== */
+    .day-sep {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 4px 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .day-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
     /* ===== ПОДГРУЗКА ===== */
     .sentinel {
       padding: 28px 0;
@@ -479,6 +469,60 @@
       animation: spin 0.9s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== ЧИТАЮТ СЕЙЧАС ===== */
+    .most-read { margin-top: 44px; }
+    .most-read-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .most-read-title::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+    .most-read-list {
+      list-style: none;
+      counter-reset: mr;
+      border-top: 1px solid var(--line);
+    }
+    .most-read-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .most-read-list li::before {
+      counter-increment: mr;
+      content: counter(mr, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .most-read-list a {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.3;
+      color: #fff;
+    }
+    .most-read-list a:hover { color: var(--accent); }
+    .mr-views {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
 
     /* ===== ФУТЕР ===== */
     .footer {
@@ -503,6 +547,11 @@
       letter-spacing: 0.08em;
     }
     .footer-links a:hover { color: var(--accent); }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
 
     /* ===== ПОЛИТИКА В ФУТЕРЕ ===== */
     .footer-policy-divider {
@@ -522,32 +571,57 @@
     .footer-policy p:last-child { margin-bottom: 0; }
 
     /* ===== АДАПТИВ ===== */
-    /* ===== УЗКИЕ ОКНА И ДЕСКТОП-РЕЖИМ НА ТЕЛЕФОНЕ ===== */
-@media (min-width: 901px) and (max-width: 1100px) {
-  .feed { grid-template-columns: 1fr; }
-  .hero-media:not(:has(img)) { min-height: 280px; }
-  .hero-video-stub { min-height: 280px; padding-bottom: 46px; }
-  .hero-media img { height: 300px; }
-  .hero-overlay h2 { font-size: 26px; padding-right: 90px; }
-}
-@media (max-width: 900px) {
-  .row { grid-template-columns: 64px 1fr; }
-  .row-img { display: none; }
-}
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .feed { grid-template-columns: 1fr; }
+      .hero-media:not(:has(img)) { min-height: 280px; }
+      .hero-video-stub { min-height: 280px; padding-bottom: 46px; }
+      .hero-media img { height: 300px; }
+      .hero-overlay h2 { font-size: 26px; padding-right: 90px; }
+    }
+    @media (max-width: 900px) {
+      .row { grid-template-columns: 64px 1fr; }
+      .row-img { display: none; }
+    }
     @media (max-width: 640px) {
       .brand { font-size: 24px; }
       .logo img { max-height: 28px; }
       .header-clock { font-size: 11px; }
-            .hero-media img { height: auto; object-fit: unset; }
+      .hero-media img { height: auto; object-fit: unset; }
       .hero-overlay { padding: 16px; }
       .hero-overlay h2 { font-size: 22px; }
-            .hero-sub { padding: 14px 16px 0; }
+      .hero-sub { padding: 14px 16px 0; }
       .hero-meta { padding: 12px 16px; }
 
       .row { grid-template-columns: 1fr; gap: 8px; padding: 14px 2px; }
       .row-time { padding: 0; display: inline; }
       .row-body h3 { font-size: 17px; }
       .feed-title { font-size: 21px; }
+    }
+
+    /* ===== МОБИЛЬНАЯ СЕТКА: 2 КОЛОНКИ ===== */
+    @media (max-width: 640px) {
+      .feed {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-top: none;
+      }
+      .feed .row {
+        display: block;
+        border: 1px solid var(--line);
+        border-top-width: 3px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-row);
+        padding: 0 0 10px;
+        overflow: hidden;
+      }
+      .row-media { border-top-width: 0; }
+      .row-title-plain { font-size: 14px; margin-top: 8px; padding: 0 10px; }
+      .row-date { font-size: 10px; margin: 8px 10px 0; }
+      .feed .row .views { margin: 6px 10px 0; }
+      .feed .row .row-excerpt { display: none; }
+      .mr-views { display: none; }
+      .most-read-list a { font-size: 15px; }
     }
 
 /* ===== КУРСЫ ВАЛЮТ ЦБ ===== */
@@ -559,7 +633,7 @@
   border-bottom: 1px solid var(--line);
 }
 .rates-inner {
-  max-width: 1160px;   /* ← отступы по краям. Если основной контент 1240px — поставь 1240px */
+  max-width: 1160px;
   margin: 0 auto;
   padding: 8px 16px;
   display: flex;
@@ -650,6 +724,45 @@
 .to-top:hover {
   background: var(--accent);
   color: #fff;
+}
+
+/* ===== ЛЕНТА КАРТОЧКАМИ НА ПК ===== */
+@media (min-width: 901px) {
+  .feed {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    border-top: none;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    grid-template-areas: "img" "time" "body";
+    border: 1px solid var(--line);
+    background: var(--bg-row);
+    padding: 0;
+    overflow: hidden;
+  }
+  .row-time {
+    grid-area: time;
+    padding: 14px 16px 0;
+  }
+  .row-body {
+    grid-area: body;
+    padding: 4px 16px 16px;
+  }
+  .row-img {
+    grid-area: img;
+    border-left: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-img img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .feed { grid-template-columns: repeat(2, 1fr); }
 }
 
 .hero-card {
@@ -958,11 +1071,14 @@
 }
 .row-date .live-badge { margin-right: 10px; }
 .row-excerpt {
+  display: block;
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 1.45;
   max-width: 660px;
+  margin-top: 6px;
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -975,41 +1091,6 @@
   background: var(--accent);
   margin-right: 12px;
   vertical-align: middle;
-}
-
-/* ===== ЛЕНТА В 4 КОЛОНКИ НА ПК ===== */
-@media (min-width: 901px) {
-  .feed {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-  }
-  .feed .row {
-    display: block;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--bg-row);
-    overflow: hidden;
-  }
-  .feed .row:hover { background: var(--bg-row); }
-  .feed .row-media {
-    border-top: none;
-  }
-  .feed .row-title-plain {
-    padding: 0 14px;
-    font-size: 17px;
-  }
-  .feed .row-date {
-    padding: 0 14px;
-    margin: 10px 0 12px;
-    font-size: 11px;
-  }
-  .feed .row .views {
-    margin: 0 14px 14px;
-  }
 }
 
 /* ===== ВИДЕО В ЛЕНТЕ: ПЕРВЫЙ КАДР ИЗ РОЛИКА ===== */
@@ -1163,6 +1244,7 @@
       <span class="ticker-label">Главное</span>
     </div>
   </div>
+
   <main class="main">
 
     <!-- HERO: главная новость дня (блок hero из news-data.js) -->
@@ -1178,6 +1260,12 @@
     <div class="load-more-wrap">
       <button class="load-more" id="loadMoreBtn" type="button">Ещё новости</button>
     </div>
+
+    <!-- ЧИТАЮТ СЕЙЧАС: топ-5 по данным views.json -->
+    <section class="most-read" id="mostRead" style="display:none">
+      <h2 class="most-read-title">Читают сейчас</h2>
+      <ol class="most-read-list" id="mostReadList"></ol>
+    </section>
   </main>
 
 <!-- ===== РАЗДЕЛ: ЗАПРЕЩЁННЫЕ ОРГАНИЗАЦИИ ===== -->
@@ -1235,12 +1323,22 @@
     transition: background 0.15s;
   }
   .banned-btn:hover { background: #b52f26; }
+  /* центрирование только на ПК */
+  @media (min-width: 901px) {
+    .banned-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      justify-items: center;
+      text-align: center;
+    }
+    .banned-text { margin: 0 auto; }
+    .banned-btn { margin-top: 8px; }
+  }
   @media (max-width: 640px) {
     .banned-card { grid-template-columns: 1fr; padding: 20px; }
     .banned-title { font-size: 20px; }
   }
 </style>
-
 <section class="banned-section">
   <div class="banned-card">
     <div>
@@ -1255,10 +1353,14 @@
 </section>
 
   <!-- ФУТЕР -->
-  <div class="footer-links">
-  <a href="zapreshchennye-organizacii-v-rossii.html">Запрещённые организации</a>
-  <a href="karta-novostey.html">Архив новостей</a>
-</div>
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="zapreshchennye-organizacii-v-rossii.html">Запрещённые организации</a>
+      <a href="karta-novostey.html">Архив новостей</a>
+      <a href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener">Telegram</a>
+      <a href="rss.xml">RSS</a>
+    </div>
+    <div class="footer-copy">© 2026 Ракурс News · 16+ · Новости происшествий и криминала России</div>
   </footer>
 
 <button class="to-top" id="toTop" aria-label="Наверх">&#8593;</button>
@@ -1302,11 +1404,12 @@
       const feedCount = document.getElementById('feedCount');
       const sentinel = document.getElementById('sentinel');
       const tickerTrack = document.getElementById('tickerTrack');
-const btnMore = document.getElementById('loadMoreBtn');
-      const PAGE_SIZE = 10;
+      const btnMore = document.getElementById('loadMoreBtn');
+      const PAGE_SIZE = 12;
       let currentCat = 'all';
       let pool = [];
       let shown = 0;
+      let lastDay = null; // для разделителей дней
 
 // Плеер ВК: ссылка vk.com/vk.ru/vkvideo.ru или готовый код iframe
       function videoBlock(v) {
@@ -1350,7 +1453,8 @@ const btnMore = document.getElementById('loadMoreBtn');
               <div class="hero-overlay">
                 <h2>${esc(heroNews.title)}</h2>
               </div>
-            </div> 
+            </div>
+            ${heroNews.excerpt ? `<div class="hero-sub">${esc(heroNews.excerpt)}</div>` : ''}
             <div class="hero-meta">
               <span>${esc(heroNews.date || '')}</span>
               <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${heroNews.link || ''}"></span></span>
@@ -1384,7 +1488,7 @@ const btnMore = document.getElementById('loadMoreBtn');
         return s; // старше суток — оставляем дату как есть
       }
 
-            // Части даты/времени по Москве, независимо от пояса читателя
+      // Части даты/времени по Москве, независимо от пояса читателя
       function moscowParts(d) {
         const parts = new Intl.DateTimeFormat('ru-RU', {
           timeZone: 'Europe/Moscow',
@@ -1410,8 +1514,25 @@ const btnMore = document.getElementById('loadMoreBtn');
         return { main: mp.hh + ':' + mp.mm, sub: mp.day + ' ' + mp.mon };
       }
 
+      // ===== ГРУППИРОВКА ЛЕНТЫ ПО ДНЯМ =====
+      function dayKeyOf(d) {
+        const p = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric', year: 'numeric'
+        }).formatToParts(d);
+        const g = t => p.find(x => x.type === t).value;
+        return g('year') + '-' + g('month') + '-' + g('day');
+      }
+      function dayLabel(s) {
+        const d = parseDate(s);
+        if (!d) return null;
+        const key = dayKeyOf(d);
+        const now = new Date();
+        if (key === dayKeyOf(now)) return 'Сегодня';
+        if (key === dayKeyOf(new Date(now.getTime() - 86400000))) return 'Вчера';
+        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' });
+      }
 
-           // ===== АВТОСНЯТИЕ LIVE: бейдж живёт 3 часа с момента публикации =====
+      // ===== АВТОСНЯТИЕ LIVE: бейдж живёт 3 часа с момента публикации =====
       const LIVE_HOURS = 3;
       function isLive(n) {
         if (!n.live) return false;
@@ -1424,7 +1545,7 @@ const btnMore = document.getElementById('loadMoreBtn');
       function isUrgent(n) {
         if (!n.urgent) return false;
         const d = parseDate(n.date);
-        if (!d) return true; // дату разобрать не удалось — показываем как раньше
+        if (!d) return true;
         return (Date.now() - d.getTime()) < URGENT_HOURS * 60 * 60 * 1000;
       }
       // ===== АВТОСНЯТИЕ HERO: метка живёт 6 часов с момента публикации =====
@@ -1432,7 +1553,7 @@ const btnMore = document.getElementById('loadMoreBtn');
       function isHero(n) {
         if (!n.hero) return false;
         const d = parseDate(n.date);
-        if (!d) return true; // дату разобрать не удалось — показываем как раньше
+        if (!d) return true;
         return (Date.now() - d.getTime()) < HERO_HOURS * 60 * 60 * 1000;
       }
 
@@ -1444,7 +1565,9 @@ const btnMore = document.getElementById('loadMoreBtn');
         const urgent = isUrgent(n) ? '<span class="rn-urgent">Срочно</span>' : '';
         const regionBadge = n.region ? '<span class="region-badge">' + esc(n.region) + '</span>' : '';
         const title = esc(n.title);
-                let media = '';
+        const excerpt = n.excerpt
+          ? `<span class="row-excerpt">${esc(n.excerpt)}</span>` : '';
+        let media = '';
         if (n.img) {
           media = `<div class="row-media">
             ${regionBadge}
@@ -1463,12 +1586,12 @@ const btnMore = document.getElementById('loadMoreBtn');
           <a class="row" href="${n.link}">
             ${media}
             <h3 class="row-title-plain">${title}</h3>
+            ${excerpt}
             <span class="row-date">${urgent}${live}${esc(n.date)}</span>
             <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${n.link}"></span></span>
           </a>`;
-
       }
-      
+
       // ===== ПОРЦИЯ НОВОСТЕЙ =====
       function loadMore() {
         if (shown >= pool.length) {
@@ -1477,6 +1600,15 @@ const btnMore = document.getElementById('loadMoreBtn');
         }
         const chunk = pool.slice(shown, shown + PAGE_SIZE);
         chunk.forEach((n, i) => {
+          // разделитель дней: «Сегодня», «Вчера» или дата
+          const dl = dayLabel(n.date);
+          if (dl && dl !== lastDay) {
+            lastDay = dl;
+            const sep = document.createElement('div');
+            sep.className = 'day-sep';
+            sep.textContent = dl;
+            grid.appendChild(sep);
+          }
           const wrap = document.createElement('div');
           wrap.innerHTML = rowHTML(n);
           const row = wrap.firstElementChild;
@@ -1489,13 +1621,14 @@ const btnMore = document.getElementById('loadMoreBtn');
         showViews();
       }
 
-      // ===== СМЕНА КАТЕГОРИИ =====
+      // ===== СМЕНА КАТЕГОРИИ (заглушка: всегда все новости) =====
       function setCat(cat) {
         currentCat = cat;
         pool = news.filter(n => (cat === 'all' || n.cat === cat) && !isHero(n));
         grid.innerHTML = '';
         shown = 0;
-                btnMore.classList.remove('hidden');
+        lastDay = null;
+        btnMore.classList.remove('hidden');
 
         gridTitle.textContent = (cat === 'all') ? 'Лента происшествий' : cat;
         loadMore();
@@ -1508,19 +1641,19 @@ const btnMore = document.getElementById('loadMoreBtn');
         const items = news.slice(0, 6).map(n =>
           `<a class="ticker-item" href="${n.link}">${esc(n.title)}</a><span class="ticker-sep" aria-hidden="true"></span>`).join('');
         // дублируем блок для бесшовной прокрутки: обе половины должны быть одинаковыми
-const half = '<span class="ticker-label">Главное</span>' + items;
-tickerTrack.innerHTML = half + half;
+        const half = '<span class="ticker-label">Главное</span>' + items;
+        tickerTrack.innerHTML = half + half;
       }
 
       // ===== ЧАСЫ В ШАПКЕ =====
       function tickClock() {
-  const t = new Intl.DateTimeFormat('ru-RU', {
-    hour: '2-digit', minute: '2-digit', second: '2-digit',
-    hour12: false, timeZone: 'Europe/Moscow'
-  }).format(new Date());
-  document.getElementById('clock').textContent = t + ' МСК';
-}
-      
+        const t = new Intl.DateTimeFormat('ru-RU', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: false, timeZone: 'Europe/Moscow'
+        }).format(new Date());
+        document.getElementById('clock').textContent = t + ' МСК';
+      }
+
       tickClock();
       setInterval(tickClock, 1000);
 
@@ -1528,7 +1661,8 @@ tickerTrack.innerHTML = half + half;
       renderTicker();
       setCat('all');
       showViews();
-            btnMore.addEventListener('click', loadMore);
+      renderMostRead();
+      btnMore.addEventListener('click', loadMore);
 
       // Обновляем время в ленте раз в минуту
       setInterval(() => {
@@ -1543,6 +1677,29 @@ tickerTrack.innerHTML = half + half;
         });
       }, 60000);
     });
+
+  // ===== ЧИТАЮТ СЕЙЧАС: топ-5 из views.json =====
+  async function renderMostRead() {
+    const wrap = document.getElementById('mostRead');
+    const list = document.getElementById('mostReadList');
+    if (!wrap || !list || typeof news === 'undefined') return;
+    try {
+      const r = await fetch('/views.json?ts=' + Date.now());
+      const v = await r.json();
+      const scored = news.map(n => {
+        const k = String(n.link || '').split('/').pop().replace(/\.html$/, '');
+        const c = parseInt(v['/news/' + k + '.html'], 10) || 0;
+        return { n, c };
+      }).filter(x => x.c > 0).sort((a, b) => b.c - a.c).slice(0, 5);
+      if (!scored.length) return;
+      list.innerHTML = scored.map(x => `
+        <li>
+          <a href="${x.n.link}">${esc(x.n.title)}</a>
+          <span class="mr-views">${x.c}</span>
+        </li>`).join('');
+      wrap.style.display = '';
+    } catch (e) {}
+  }
 
   // ===== КУРСЫ ВАЛЮТ ЦБ РФ (cbr-xml-daily.ru) =====
   (function () {
@@ -1572,8 +1729,7 @@ tickerTrack.innerHTML = half + half;
           mk('CNY', 'Юань');
         const d = new Date(data.Date);
         document.querySelector('.rates-label').textContent =
-                    'Курсы ЦБ РФ · ' + d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
-
+          'Курсы ЦБ РФ · ' + d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
       })
       .catch(() => block.classList.add('hidden'));
   })();
@@ -1734,7 +1890,7 @@ tickerTrack.innerHTML = half + half;
   </span>
   <div class="tgSub-text">
     <b>Ракурс News в Telegram</b>
-    <span>Главные новости происшествий России</span>
+    <span>Главные новости — раньше всех в вашем телефоне</span>
   </div>
   <a class="tgSub-btn" href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener">Подписаться</a>
   <button class="tgSub-close" type="button" aria-label="Закрыть">&times;</button>
