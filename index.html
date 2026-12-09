@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/dvoe-rybakov-provalilis-pod-led-kamy.html",
-      "name": "Двое рыбаков провалились под лёд Камы"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/terroristicheskaya-yacheyka-zaderzhana-v-rostovskoy-oblasti.html",
-      "name": "Террористическая ячейка задержана в Ростовской области"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/mat-sozhgla-novorozhdennogo-syna-v-pechi.html",
-      "name": "Мать сожгла новорожденного сына в печи"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/voronezhskiy-agent-gur-gotovil-ugon-vertolet.html",
-      "name": "Воронежский агент ГУР готовил угон Ми-8"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/migrant-ubil-voennuyu-perevodschicu.html",
-      "name": "Убийца военной переводчицы из Новой Москвы отправлен в колонию"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -614,7 +614,6 @@
         overflow: hidden;
       }
       .row-media { border-top-width: 0; }
-      /* компактная плашка региона: одна строка, не перекрывает полкартинки */
       .row-media .region-badge {
         font-size: 8px;
         padding: 4px 7px;
@@ -624,7 +623,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      /* заголовок: максимум 3 строки */
       .row-title-plain {
         font-size: 15px;
         line-height: 1.25;
@@ -635,7 +633,6 @@
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
-      /* дата: мелко, без капса, одна строка */
       .row-date {
         font-size: 11px;
         letter-spacing: .03em;
@@ -647,7 +644,6 @@
       .row-date .rn-urgent { font-size: 9px; padding: 2px 7px; }
       .feed .row .views { margin: 5px 10px 0; font-size: 11px; }
       .feed .row .row-excerpt { display: none; }
-      /* «Читают сейчас» компактнее */
       .most-read-list a { font-size: 15px; }
       .mr-views { display: none; }
     }
@@ -754,7 +750,7 @@
   color: #fff;
 }
 
-/* ===== ЛЕНТА КАРТОЧКАМИ НА ПК: ВСЕГДА 4 КОЛОНКИ ===== */
+/* ===== ЛЕНТА КАРТОЧКАМИ НА ПК: 2 КОЛОНКИ С 901px ===== */
 @media (min-width: 901px) {
   .feed {
     display: grid;
@@ -762,13 +758,6 @@
     gap: 16px;
     border-top: none;
   }
-  /* 4 колонки — только на широких экранах, от 1101px */
-@media (min-width: 1101px) {
-  .feed {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
   .row {
     grid-template-columns: 1fr;
     grid-template-areas: "img" "time" "body";
@@ -793,6 +782,13 @@
   .row-img img {
     height: auto;
     aspect-ratio: 3 / 2;
+  }
+}
+
+/* 4 колонки — только на широких экранах, от 1101px */
+@media (min-width: 1101px) {
+  .feed {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -877,7 +873,7 @@
   .header-right { gap: 8px; }
   .search-btn { width: 34px; height: 34px; }
 }
-/* ===== ПЛАШКА РЕГИОНА НА КАРТИНКЕ ===== */
+/* ===== ПЛАШКА РЕГИОНА НА КАРТИНКЕ (кликабельная) ===== */
 .region-badge {
   display: inline-block;
   background: var(--accent);
@@ -889,7 +885,10 @@
   text-transform: uppercase;
   padding: 7px 14px;
   margin-bottom: 6px;
+  cursor: pointer;
+  transition: background .15s;
 }
+.region-badge:hover { background: #b52f26; }
 .row-media .region-badge {
   position: absolute;
   top: 0;
@@ -1354,7 +1353,6 @@
     transition: background 0.15s;
   }
   .banned-btn:hover { background: #b52f26; }
-  /* центрирование только на ПК */
   @media (min-width: 901px) {
     .banned-card {
       grid-template-columns: 1fr;
@@ -1538,10 +1536,8 @@
         const rel = relTime(s);
         const mp = moscowParts(d);
         if (rel !== s) {
-          // свежая новость: «5 мин назад», а под ней точное время по Москве
           return { main: rel, sub: mp.hh + ':' + mp.mm };
         }
-        // старше суток: точное время, а под ним короткая дата
         return { main: mp.hh + ':' + mp.mm, sub: mp.day + ' ' + mp.mon };
       }
 
@@ -1602,7 +1598,10 @@
           ? '<span class="live-badge"><span class="live-dot"></span>LIVE</span>'
           : '';
         const urgent = isUrgent(n) ? '<span class="rn-urgent">Срочно</span>' : '';
-        const regionBadge = n.region ? '<span class="region-badge">' + esc(n.region) + '</span>' : '';
+        // плашка региона кликабельна: клик ведёт на карту новостей с фильтром
+        const regionBadge = n.region
+          ? '<span class="region-badge" data-region="' + esc(n.region) + '" title="Все новости региона: ' + esc(n.region) + '">' + esc(n.region) + '</span>'
+          : '';
         const title = esc(n.title);
         const excerpt = n.excerpt
           ? `<span class="row-excerpt">${esc(n.excerpt)}</span>` : '';
@@ -1630,6 +1629,15 @@
             <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${n.link}"></span></span>
           </a>`;
       }
+
+      // ===== КЛИК ПО ПЛАШКЕ РЕГИОНА: перейти к новостям региона =====
+      grid.addEventListener('click', e => {
+        const badge = e.target.closest('.region-badge');
+        if (!badge || !badge.dataset.region) return;
+        e.preventDefault();
+        e.stopPropagation();
+        location.href = 'karta-novostey.html?region=' + encodeURIComponent(badge.dataset.region);
+      });
 
       // ===== ПОРЦИЯ НОВОСТЕЙ =====
       function loadMore() {
