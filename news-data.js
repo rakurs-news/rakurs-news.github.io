@@ -1,4 +1,17 @@
-const news = [    
+const news = [
+  {
+    cat:'Происшествия',
+    region:'Ростовская область',
+    title:'Террористическая ячейка задержана в Ростовской области',
+    excerpt:'Троих из Средней Азии задержали в ростовской области за организацию террористической ячейки.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'09 декабря 2026, 10:13',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/terroristicheskaya-yacheyka-zaderzhana-v-rostovskoy-oblasti.html'
+  },
 {
     cat:'Происшествия',
     region:'Челябинская область',
