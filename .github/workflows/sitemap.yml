@@ -116,6 +116,7 @@ jobs:
               #regionSelect { width:100%%; background:#1d2027; border:1px solid #2c3038; border-left:3px solid #d63a2f; border-radius:4px; padding:10px 12px; color:#e6e7ea; font-size:15px; outline:none; color-scheme:dark; }
               #regionSelect:focus { border-color:#d63a2f; }
               .archive-counter { color:#8f929c; font-family:monospace; font-size:12px; }
+              #emptyNote { display:none; color:#8f929c; font-size:14px; background:#1d2027; border-left:3px solid #d63a2f; padding:12px 14px; margin:14px 0; }
             </style>
           </head>
           <body>
@@ -128,6 +129,7 @@ jobs:
             </div>
 
             <p class="archive-counter">Всего материалов: %d · <span id="shown"></span></p>
+            <p id="emptyNote">По этому региону материалов пока нет — они появятся здесь, как только вы опубликуете первую новость этого региона.</p>
 
             <ul id="newsList">
           %s
@@ -138,20 +140,62 @@ jobs:
               var sel = document.getElementById('regionSelect');
               var shown = document.getElementById('shown');
               var h1 = document.querySelector('h1');
+              var emptyNote = document.getElementById('emptyNote');
               var lis = Array.prototype.slice.call(document.querySelectorAll('#newsList li'));
+
+              // Полный справочник регионов — как в админке
+              var REGIONS = [
+                'Москва','Санкт-Петербург','Севастополь',
+                'Республика Адыгея','Республика Алтай','Республика Башкортостан','Республика Бурятия',
+                'Республика Дагестан','Донецкая Народная Республика','Республика Ингушетия',
+                'Кабардино-Балкарская Республика','Республика Калмыкия','Карачаево-Черкесская Республика',
+                'Республика Карелия','Республика Коми','Республика Крым',
+                'Луганская Народная Республика','Республика Марий Эл','Республика Мордовия',
+                'Республика Саха (Якутия)','Республика Северная Осетия — Алания','Республика Татарстан',
+                'Республика Тыва','Удмуртская Республика','Республика Хакасия','Чеченская Республика',
+                'Чувашская Республика',
+                'Алтайский край','Забайкальский край','Камчатский край','Краснодарский край',
+                'Красноярский край','Пермский край','Приморский край','Ставропольский край','Хабаровский край',
+                'Амурская область','Архангельская область','Астраханская область','Белгородская область',
+                'Брянская область','Владимирская область','Волгоградская область','Вологодская область',
+                'Воронежская область','Запорожская область','Ивановская область','Иркутская область',
+                'Калининградская область','Калужская область','Кемеровская область — Кузбасс',
+                'Кировская область','Костромская область','Курганская область','Курская область',
+                'Ленинградская область','Липецкая область','Магаданская область','Московская область',
+                'Мурманская область','Нижегородская область','Новгородская область','Новосибирская область',
+                'Омская область','Оренбургская область','Орловская область','Пензенская область',
+                'Псковская область','Ростовская область','Рязанская область','Самарская область',
+                'Саратовская область','Сахалинская область','Свердловская область','Смоленская область',
+                'Тамбовская область','Тверская область','Томская область','Тульская область',
+                'Тюменская область','Ульяновская область','Херсонская область','Челябинская область',
+                'Ярославская область',
+                'Еврейская автономная область','Ненецкий автономный округ',
+                'Ханты-Мансийский автономный округ — Югра','Чукотский автономный округ',
+                'Ямало-Ненецкий автономный округ'
+              ];
 
               function esc(s) {
                 return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
               }
 
-              var regions = [];
+              // Сколько статей у каждого региона
+              var counts = {};
               lis.forEach(function (li) {
                 var r = li.getAttribute('data-region');
-                if (r && regions.indexOf(r) === -1) regions.push(r);
+                if (r) counts[r] = (counts[r] || 0) + 1;
               });
-              regions.sort(function (a, b) { return a.localeCompare(b, 'ru'); });
-              sel.innerHTML = '<option value="">Все регионы</option>' + regions.map(function (r) {
-                return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+
+              // Регионы из статей, которых нет в справочнике (опечатки, старые данные),
+              // добавляем в конец списка, чтобы они не потерялись
+              var extra = [];
+              Object.keys(counts).forEach(function (r) {
+                if (REGIONS.indexOf(r) === -1) extra.push(r);
+              });
+              extra.sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+              var all = REGIONS.concat(extra);
+
+              sel.innerHTML = '<option value="">Все регионы</option>' + all.map(function (r) {
+                return '<option value="' + esc(r) + '">' + esc(r) + (counts[r] ? ' — ' + counts[r] : '') + '</option>';
               }).join('');
 
               function apply(filter) {
@@ -162,7 +206,8 @@ jobs:
                   if (ok) n++;
                 });
                 shown.textContent = 'показано: ' + n;
-                sel.value = regions.indexOf(filter) !== -1 ? filter : '';
+                emptyNote.style.display = (filter && n === 0) ? 'block' : 'none';
+                sel.value = all.indexOf(filter) !== -1 ? filter : '';
                 h1.textContent = filter ? 'Новости: ' + filter : 'Архив новостей — Ракурс News';
                 document.title = filter ? ('Новости: ' + filter + ' — Ракурс News') : 'Архив всех новостей — Ракурс News';
               }
