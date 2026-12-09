@@ -652,41 +652,6 @@
   color: #fff;
 }
 
-/* ===== ЛЕНТА КАРТОЧКАМИ НА ПК ===== */
-@media (min-width: 901px) {
-  .feed {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    border-top: none;
-  }
-  .row {
-    grid-template-columns: 1fr;
-    grid-template-areas: "img" "time" "body";
-    border: 1px solid var(--line);
-    background: var(--bg-row);
-    padding: 0;
-    overflow: hidden;
-  }
-  .row-time {
-    grid-area: time;
-    padding: 14px 16px 0;
-  }
-  .row-body {
-    grid-area: body;
-    padding: 4px 16px 16px;
-  }
-  .row-img {
-    grid-area: img;
-    border-left: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .row-img img {
-  height: auto;
-  aspect-ratio: 3 / 2;
-}
-}
-
 .hero-card {
   display: contents;
 }
@@ -1010,6 +975,41 @@
   background: var(--accent);
   margin-right: 12px;
   vertical-align: middle;
+}
+
+/* ===== ЛЕНТА В 4 КОЛОНКИ НА ПК ===== */
+@media (min-width: 901px) {
+  .feed {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .feed .row {
+    display: block;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-row);
+    overflow: hidden;
+  }
+  .feed .row:hover { background: var(--bg-row); }
+  .feed .row-media {
+    border-top: none;
+  }
+  .feed .row-title-plain {
+    padding: 0 14px;
+    font-size: 17px;
+  }
+  .feed .row-date {
+    padding: 0 14px;
+    margin: 10px 0 12px;
+    font-size: 11px;
+  }
+  .feed .row .views {
+    margin: 0 14px 14px;
+  }
 }
 
 /* ===== ВИДЕО В ЛЕНТЕ: ПЕРВЫЙ КАДР ИЗ РОЛИКА ===== */
@@ -1832,83 +1832,6 @@ tickerTrack.innerHTML = half + half;
     var grid = document.getElementById('newsGrid');
     if (grid) new MutationObserver(applyBadges).observe(grid, { childList: true });
     applyBadges();
-  });
-})();
-</script>
-<script>
-    var M = { 'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11 };
-    var p2 = function (x) { return String(x).padStart(2, '0'); };
-    function parseRuDate(s) {
-      var m = (s || '').match(/(\d{1,2})\s+([а-яё]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})/i);
-      if (!m) return null;
-      var mon = M[m[2].toLowerCase()];
-      if (mon === undefined) return null;
-      return new Date(`${m[3]}-${p2(mon + 1)}-${p2(m[1])}T${p2(m[4])}:${m[5]}:00+03:00`);
-
-    }
-    function isFresh(n) {
-      var d = parseRuDate(n.date);
-      return !!d && d.getTime() > since;
-    }
-    function plural(n) {
-      var a = n % 10, b = n % 100;
-      if (a === 1 && b !== 11) return 'новый материал';
-      if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'новых материала';
-      return 'новых материалов';
-    }
-
-    var bar = null;
-    function updateBar() {
-      var cnt = document.querySelectorAll('#newsGrid .new-badge, .hero-card .hero-plaque--new').length;
-      var feedHead = document.querySelector('.feed-head');
-      if (!feedHead) return;
-      if (cnt > 0) {
-        if (!bar) {
-          bar = document.createElement('div');
-          bar.className = 'missed-bar';
-          feedHead.parentNode.insertBefore(bar, feedHead.nextSibling);
-        }
-        bar.innerHTML = '<span>Пока вас не было —</span> <b>' + cnt + '</b> <span>' + plural(cnt) + '</span>';
-      }
-    }
-
-    function applyBadges() {
-      // бейдж на карточках ленты
-      document.querySelectorAll('#newsGrid .row').forEach(function (row) {
-        if (row.querySelector('.new-badge')) return;
-        var n = (typeof news !== 'undefined') && news.find(function (x) { return x.link === row.getAttribute('href'); });
-        if (!n || !isFresh(n)) return;
-        var media = row.querySelector('.row-media');
-        if (media) {
-          var b = document.createElement('span');
-          b.className = 'new-badge';
-          b.textContent = 'Новое';
-          media.appendChild(b);
-        }
-      });
-      // бейдж на hero
-      var heroCard = document.querySelector('.hero-card');
-      if (heroCard && !heroCard.querySelector('.hero-plaque--new')) {
-        var hn = (typeof news !== 'undefined') && news.find(function (x) { return isHero(x); });
-        if (hn && isFresh(hn)) {
-          var ht = heroCard.querySelector('.hero-top');
-          if (ht) {
-            var hb = document.createElement('span');
-            hb.className = 'hero-plaque hero-plaque--new';
-            hb.textContent = 'Новое';
-            ht.insertBefore(hb, ht.firstChild);
-          }
-        }
-      }
-      updateBar();
-    }
-
-    var grid = document.getElementById('newsGrid');
-    if (grid) new MutationObserver(applyBadges).observe(grid, { childList: true });
-    applyBadges();
-
-    // запоминаем этот визит — следующий сравнится с ним
-    try { localStorage.setItem(KEY, String(now)); } catch (e) {}
   });
 })();
 </script>
