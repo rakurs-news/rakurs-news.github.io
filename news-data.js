@@ -1,6 +1,19 @@
 const news = [
     {
     cat:'Происшествия',
+    region:'',
+    title:'Пациент умер в очереди на ЭКГ в поликлинике Екатеринбурга',
+    excerpt:'Мужчина с тяжёлым заболеванием скончался перед плановым обследованием: медики пытались реанимировать его прямо в поликлинике.',
+    img:'/img/LSA09955-68.jpg',
+    video:'',
+    date:'10 декабря 2026, 13:21',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/patsient-umer-v-ocheredi-na-ekg-v-poliklinike-ekaterinburga.html'
+  },
+    {
+    cat:'Происшествия',
     hero:true,
     region:'',
     title:'Мать уронила младенца с балкона, показывая ему снег',
