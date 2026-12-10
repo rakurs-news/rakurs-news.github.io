@@ -1,4 +1,18 @@
 const news = [  
+  {
+    cat:'Происшествия',
+    hero:true,
+    region:'',
+    title:'Кубанец получил 20 лет строгого режима за убийство беременной сожительницы',
+    excerpt:'Житель станицы Каневской задушил 18-летнюю беременную девушку в ссоре: суд назначил 20 лет колонии и 5 млн рублей компенсации.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'11 декабря 2026, 02:38',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/kubanets-poluchil-dvadcat-let-strogogo-rezhima-za-ubiystvo-beremennoy-sozhitelnitsy.html'
+  },
 {
     cat:'Происшествия',
     region:'Тверская область',
