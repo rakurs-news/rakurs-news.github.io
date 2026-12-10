@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/tri-postradavshih-i-pogibshiy-v-dtp-na-trasse-ussuri.html",
-      "name": "Три пострадавших и погибший в ДТП на трассе «Уссури»"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/muzhchina-ubil-zhenu-butylkoy-i-sam-sdalsya-politsii.html",
-      "name": "Мужчина убил жену бутылкой и сам сдался полиции"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/patsient-zastrelil-stomatologa-v-klinike-hirosimy.html",
-      "name": "Пациент застрелил стоматолога в клинике Хиросимы"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/moshenniki-maskiruyutsya-pod-deda-moroza-pered-novym-godom.html",
-      "name": "Мошенники маскируются под Деда Мороза перед Новым годом"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/podrostok-v-ekaterinburge-otpravlen-pod-strazhu-za-interes-k-teraktam.html",
-      "name": "Подросток в Екатеринбурге отправлен под стражу за интерес к терактам"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 <script>
 (function () {
   try {
@@ -173,20 +173,27 @@
     }
 
     /* ===== БЕГУЩАЯ СТРОКА ===== */
-    .ticker {
+        .ticker {
+      max-width: 1128px;
+      margin: 0 auto;
       border-bottom: 1px solid var(--line);
       background: var(--bg-row);
-      overflow: hidden;
       white-space: nowrap;
       font-size: 13px;
     }
-    .ticker-track {
+
+        .ticker-inner {
+      overflow: hidden;
+    }
+
+        .ticker-track {
       display: inline-flex;
       align-items: center;
       gap: 20px;
-      padding: 9px 0 9px 16px;
+      padding: 9px 0;
       animation: tick 60s linear infinite;
     }
+
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-item { color: var(--text-dim); }
@@ -1315,12 +1322,15 @@ html[data-theme="light"] .theme-btn .ico-sun { display: none; }
     </div>
   </div>
 
-  <!-- БЕГУЩАЯ СТРОКА -->
+    <!-- БЕГУЩАЯ СТРОКА -->
   <div class="ticker">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-label">Главное</span>
+    <div class="ticker-inner">
+      <div class="ticker-track" id="tickerTrack">
+        <span class="ticker-label">Главное</span>
+      </div>
     </div>
   </div>
+
 
   <main class="main">
 
