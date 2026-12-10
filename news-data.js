@@ -1,4 +1,18 @@
 const news = [
+{
+    cat:'Происшествия',
+    hero:true,
+    region:'Ростовская область',
+    title:'Восемь погибших при атаке ВСУ на Таганрог',
+    excerpt:'Ракетный удар по Таганрогу унес жизни восьми человек, 78 пострадавших обратились к медикам. В городе ввели режим ЧС.',
+    img:'/img/20261210_031859.webp',
+    video:'',
+    date:'10 декабря 2026, 03:15',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/vosem-pogibshih-pri-atake-vsu-na-taganrog.html'
+  },
   {
     cat:'Происшествия',
     hero:true,
