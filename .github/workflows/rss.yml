@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
     paths: ['news-data.js']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: rss
+  group: publish
   cancel-in-progress: true
 
 jobs:
@@ -28,5 +29,3 @@ jobs:
           git pull --rebase --autostash origin main
           git add rss.xml
           git diff --cached --quiet || (git commit -m "обновление rss.xml" && git push)
-
-
