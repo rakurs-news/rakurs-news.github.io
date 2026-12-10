@@ -5,8 +5,16 @@
     <link>https://rakurs-news.github.io/</link>
     <description>Происшествия и криминал в России: ДТП, пожары, ЧП, уголовные дела и суды. Свежие новости дня.</description>
     <language>ru</language>
-    <lastBuildDate>Thu, 10 Dec 2026 07:33:46 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:33:29 GMT</lastBuildDate>
     <atom:link href="https://rakurs-news.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Фиктивный брак с погибшим участником СВО раскрыли в Подмосковье</title>
+      <link>https://rakurs-news.github.io/news/fiktivnyy-brak-s-pogibshim-uchastnikom-svo-raskryli-v-podmoskove.html</link>
+      <guid isPermaLink="true">https://rakurs-news.github.io/news/fiktivnyy-brak-s-pogibshim-uchastnikom-svo-raskryli-v-podmoskove.html</guid>
+      <pubDate>Thu, 10 Dec 2026 06:40:00 GMT</pubDate>
+      <description>Житель региона женился на гражданке Таджикистана перед отправкой на фронт ради её выплат. После гибели военнослужащего прокуратура добилась признания брака недействительным.</description>
+      <category>Происшествия</category>
+    </item>
     <item>
       <title>Три пострадавших и погибший в ДТП на трассе «Уссури»</title>
       <link>https://rakurs-news.github.io/news/tri-postradavshih-i-pogibshiy-v-dtp-na-trasse-ussuri.html</link>
@@ -397,14 +405,6 @@
       <guid isPermaLink="true">https://rakurs-news.github.io/news/pensionerku-osudili-za-perevody-vsu.html</guid>
       <pubDate>Sat, 05 Dec 2026 17:36:00 GMT</pubDate>
       <description>Жительница Запорожской области перевела украинским военным 81 508 рублей через банковское приложение. Суд назначил колонию общего режима и штраф.</description>
-      <category>Происшествия</category>
-    </item>
-    <item>
-      <title>Мать и две дочери найдены мертвыми в колодце</title>
-      <link>https://rakurs-news.github.io/news/mat-i-dve-docheri-naydeny-mertvymi-v-kolodtse.html</link>
-      <guid isPermaLink="true">https://rakurs-news.github.io/news/mat-i-dve-docheri-naydeny-mertvymi-v-kolodtse.html</guid>
-      <pubDate>Sat, 05 Dec 2026 15:47:00 GMT</pubDate>
-      <description>В индийском штате Джаркханд погибли 27-летняя Рекха Деви и её дети — один и три года. Родственники говорят об убийстве из-за отсутствия сына в семье.</description>
       <category>Происшествия</category>
     </item>
   </channel>
