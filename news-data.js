@@ -1,4 +1,16 @@
 const news = [
+  {
+    cat:'Происшествия',
+    region:'Коми (Республика Коми)',
+    title:'Контрабанда леса на 14 миллионов: двое жителей Коми получили реальные сроки',
+    excerpt:'Жителей Коми осудили за контрабанду леса стоимостью более 14 миллионов рублей.',
+    img:'/img/20261210_185551.webp',
+    video:'',
+    date:'10 декабря 2026, 18:54',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/kontrabanda-lesa-na-millionov-dvoe-zhiteley-komi-poluchili-realnye-sroki.html'
+  },
         {
     cat:'Происшествия',
     region:'Москва',
