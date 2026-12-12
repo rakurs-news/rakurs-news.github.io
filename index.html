@@ -11,6 +11,7 @@
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://rakurs-news.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Ракурс News — RSS" href="https://rakurs-news.github.io/rss.xml">
   <link rel="icon" href="img/logo.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
@@ -53,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/arendator-ubil-hozyayku-kvartiry-v-peterburge.html",
-      "name": "Арендатор убил 53-летнюю хозяйку квартиры в Петербурге"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/seriya-vzryvov-na-oboronnom-zavode-v-serbii-udarnaya-volna-doshla-do-belgrada.html",
-      "name": "Серия взрывов на оборонном заводе в Сербии: ударная волна дошла до Белграда"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/ofitsiant-pogib-ot-udara-tokom-v-restorane-nizhnego-novgoroda.html",
-      "name": "Официант погиб от удара током в ресторане Нижнего Новгорода"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/v-nizhegorodskoy-oblasti-novorozhdennuyu-devochku-nashli-mertvoy-v-musornom-bake.html",
-      "name": "В Нижегородской области новорожденную девочку нашли мёртвой в мусорном баке"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/troe-pogibli-v-belgorodskoy-oblasti-pri-atake-vsu.html",
-      "name": "ВСУ атаковали Белгородскую область 149 раз за сутки: трое погибли, 18 ранены"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 <script>
 (function () {
   try {
@@ -172,27 +173,20 @@
     }
 
     /* ===== БЕГУЩАЯ СТРОКА ===== */
-        .ticker {
-      max-width: 1128px;
-      margin: 0 auto;
+    .ticker {
       border-bottom: 1px solid var(--line);
       background: var(--bg-row);
+      overflow: hidden;
       white-space: nowrap;
       font-size: 13px;
     }
-
-        .ticker-inner {
-      overflow: hidden;
-    }
-
-        .ticker-track {
+    .ticker-track {
       display: inline-flex;
       align-items: center;
       gap: 20px;
-      padding: 9px 0;
+      padding: 9px 0 9px 16px;
       animation: tick 60s linear infinite;
     }
-
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-item { color: var(--text-dim); }
@@ -1321,15 +1315,12 @@ html[data-theme="light"] .theme-btn .ico-sun { display: none; }
     </div>
   </div>
 
-    <!-- БЕГУЩАЯ СТРОКА -->
+  <!-- БЕГУЩАЯ СТРОКА -->
   <div class="ticker">
-    <div class="ticker-inner">
-      <div class="ticker-track" id="tickerTrack">
-        <span class="ticker-label">Главное</span>
-      </div>
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-label">Главное</span>
     </div>
   </div>
-
 
   <main class="main">
 
@@ -1443,6 +1434,7 @@ html[data-theme="light"] .theme-btn .ico-sun { display: none; }
       <a href="zapreshchennye-organizacii-v-rossii.html">Запрещённые организации</a>
       <a href="karta-novostey.html">Архив новостей</a>
       <a href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener">Telegram</a>
+      <a href="rss.xml">RSS</a>
     </div>
     <div class="footer-copy">© 2026 Ракурс News · 16+ · Новости происшествий и криминала России</div>
   </footer>
@@ -2122,6 +2114,57 @@ async function showViews() {
   } catch (e) {}
 }
 showViews();
+</script>
+<!-- Баннер согласия на куки -->
+<div id="rnCookieBar" style="display:none;">
+  <div class="rn-cookie">
+    <p class="rn-cookie__text">Мы используем куки: так сайт запоминает ваши настройки и считает посещения. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+    <button id="rnCookieOk" type="button">Ок</button>
+  </div>
+</div>
+<style>
+  #rnCookieBar {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 99998;
+  height: auto; max-height: none; display: block;
+}
+  .rn-cookie {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; gap: 10px;
+  width: 100%; height: auto; min-height: 0;
+  background: #1d2027; border: 1px solid #2c3038; border-left: 3px solid #d63a2f;
+  border-radius: 4px; padding: 12px 14px 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+  .rn-cookie__text { width: 100%; text-align: left; }
+  .rn-cookie__text {
+  margin: 0; width: 100%; text-align: left;
+  color: #e6e7ea; font-family: 'PT Sans', Arial, sans-serif;
+  font-size: 13px; line-height: 1.45;
+}
+  .rn-cookie button {
+  flex: 0 0 auto; width: auto; min-width: 110px; height: auto; margin: 0;
+  padding: 8px 26px; border: none; border-radius: 4px;
+  background: #d63a2f; color: #fff; font-family: 'PT Sans', Arial, sans-serif;
+  font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  cursor: pointer;
+}
+
+  .rn-cookie button:hover { background: #b52f26; }
+</style>
+<script>
+(function () {
+  var KEY = 'rnCookieOk';
+  var bar = document.getElementById('rnCookieBar');
+  if (!bar) return;
+  // Если пользователь уже нажал «Ок» — баннер не показываем вообще
+  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
+  // Небольшая задержка, чтобы плашка не выскочила до отрисовки страницы
+  setTimeout(function () { bar.style.display = 'block'; }, 800);
+  document.getElementById('rnCookieOk').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    bar.style.display = 'none';
+  });
+})();
 </script>
 </body>
 </html>
