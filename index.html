@@ -54,46 +54,46 @@
        Содержимое между маркерами обновляет скрипт update-itemlist.js
        автоматически при каждом коммите news-data.js. -->
   <!-- ITEM-LIST-START -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Главные новости Ракурс News",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "url": "https://rakurs-news.github.io/news/troe-molodyh-pogibli-v-stolknovenii-s-traktorom-v-bashkirii.html",
-      "name": "Трое молодых погибли в столкновении с трактором в Башкирии"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "url": "https://rakurs-news.github.io/news/arendator-ubil-hozyayku-kvartiry-v-peterburge.html",
-      "name": "Арендатор убил 53-летнюю хозяйку квартиры в Петербурге"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://rakurs-news.github.io/news/seriya-vzryvov-na-oboronnom-zavode-v-serbii-udarnaya-volna-doshla-do-belgrada.html",
-      "name": "Серия взрывов на оборонном заводе в Сербии: ударная волна дошла до Белграда"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://rakurs-news.github.io/news/ofitsiant-pogib-ot-udara-tokom-v-restorane-nizhnego-novgoroda.html",
-      "name": "Официант погиб от удара током в ресторане Нижнего Новгорода"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://rakurs-news.github.io/news/v-nizhegorodskoy-oblasti-novorozhdennuyu-devochku-nashli-mertvoy-v-musornom-bake.html",
-      "name": "В Нижегородской области новорожденную девочку нашли мёртвой в мусорном баке"
-    }
-  ]
-}
-</script>
-<!-- ITEM-LIST-END -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Главные новости Ракурс News",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-1.html",
+        "name": "Заголовок первой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-2.html",
+        "name": "Заголовок второй новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-3.html",
+        "name": "Заголовок третьей новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-4.html",
+        "name": "Заголовок четвёртой новости"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rakurs-news.github.io/АДРЕС-СТАТЬИ-5.html",
+        "name": "Заголовок пятой новости"
+      }
+    ]
+  }
+  </script>
+  <!-- ITEM-LIST-END -->
 <script>
 (function () {
   try {
@@ -349,11 +349,7 @@
       padding: 18px 4px;
       border-bottom: 1px solid var(--line);
       transition: background 0.15s;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: rowIn 0.4s ease forwards;
     }
-    @keyframes rowIn { to { opacity: 1; transform: translateY(0); } }
     .row:hover { background: var(--bg-row); }
     .row-time {
       font-family: var(--mono);
@@ -409,6 +405,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .row-play {
       position: absolute;
       right: 10px;
@@ -1720,7 +1717,7 @@ html[data-theme="light"] .theme-btn .ico-sun { display: none; }
           const wrap = document.createElement('div');
           wrap.innerHTML = rowHTML(n);
           const row = wrap.firstElementChild;
-          row.style.animationDelay = (i * 0.05) + 's';
+          row.style.animationDelay = (i * 0.02) + 's';
           grid.appendChild(row);
         });
         shown += chunk.length;
