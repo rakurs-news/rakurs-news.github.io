@@ -1,4 +1,17 @@
 const news = [  
+{
+    cat:'Происшествия',
+    region:'Нижегородская область',
+    title:'В Нижегородской области новорожденную девочку нашли мёртвой в мусорном баке',
+    excerpt:'Тело младенца обнаружили в контейнере у дома на улице Октябрьской в посёлке Уста: возбуждено дело об убийстве матерью новорождённого ребёнка',
+    img:'/img/20261212_100758.webp',
+    video:'',
+    date:'12 декабря 2026, 10:06',
+    live:true,
+    urgent:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/v-nizhegorodskoy-oblasti-novorozhdennuyu-devochku-nashli-mertvoy-v-musornom-bake.html'
+  },
   {
     cat:'Происшествия',
     hero:true,
