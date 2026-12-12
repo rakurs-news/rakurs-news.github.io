@@ -1,4 +1,15 @@
 const news = [  
+    {
+    cat:'Происшествия',
+    region:'Дагестан (Республика Дагестан)',
+    title:'Мужчина выбросил жену из окна в Дагестане — заведено дело об убийстве',
+    excerpt:'Житель Кизляра вытолкнул супругу из окна третьего этажа во время ссоры.',
+    img:'/img/f9799ef5ceb12fc27e6ae64850b54298056e1bb660d64992bf0886080fc14f45702b31.jpg',
+    video:'',
+    date:'12 декабря 2026, 19:13',
+    author:'Дмитрий Мусиенко',
+    link:'news/muzhchina-vybrosil-zhenu-iz-okna-v-dagestane-zavedeno-delo-ob-ubiystve.html'
+  },
   {
     cat:'Происшествия',
     region:'Московская область',
