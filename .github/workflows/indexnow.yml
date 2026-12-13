@@ -3,10 +3,7 @@ name: IndexNow ping (Yandex)
 on:
   push:
     branches: [main]
-    paths:
-      - 'news/**'
-      - '*.html'
-      - 'news-data.js'
+  workflow_dispatch:
 
 jobs:
   ping-yandex:
