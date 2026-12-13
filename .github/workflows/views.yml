@@ -4,7 +4,7 @@ name: Update views
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '0 * * * *'   # раз в час вместо каждых 10 минут
 
 permissions:
   contents: write  # Разрешаем запись в репозиторий
@@ -67,7 +67,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Ожидаем 10 минут перед следующим запуском..."
-          sleep 600
+          echo "Ожидаем час перед следующим запуском..."
+          sleep 3600
           gh workflow run views.yml --repo rakurs-news/rakurs-news.github.io
           echo "Следующий запуск запланирован"
