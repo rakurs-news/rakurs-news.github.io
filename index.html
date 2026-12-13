@@ -124,14 +124,16 @@
 
     /* ===== ШАПКА 60px ===== */
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      height: 60px;
-      width: 100%;
-      background: var(--bg);
-      border-bottom: 3px solid var(--accent);
-    }
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: 120px;
+  width: 100%;
+  background:
+    linear-gradient(rgba(23,25,30,.55), rgba(23,25,30,.55)),
+    url('img/header-pc.webp') center / cover no-repeat;
+  border-bottom: 3px solid var(--accent);
+}
     .header-inner {
       max-width: 1160px;
       height: 100%;
@@ -653,7 +655,7 @@
 /* ===== КУРСЫ ВАЛЮТ ЦБ ===== */
 .rates-bar {
   position: sticky;
-  top: 60px;
+  top: 120px;
   z-index: 195;
   background: var(--bg-row);
   border-bottom: 1px solid var(--line);
@@ -815,7 +817,7 @@
 
 .search-panel {
   position: fixed;
-  top: 63px; left: 0; right: 0;
+  top: 123px; left: 0; right: 0;
   z-index: 210;
   background: var(--bg-row);
   border-bottom: 1px solid var(--line);
@@ -997,7 +999,7 @@
     /* ===== ВОЗРАСТНАЯ ВСПЛЫВАШКА ===== */
     .age-panel {
       position: fixed;
-      top: 63px;
+      top: 123px;
       left: 0; right: 0;
       z-index: 210;
       background: var(--bg-row);
@@ -1319,7 +1321,17 @@ html[data-theme="light"] .tgSub-text b { color: #14161b; }
   }
   #rnInstOk:hover { background: #b52f26; }
 
-
+@media (max-width: 640px) {
+  .header {
+    height: 60px;
+    background:
+      linear-gradient(rgba(23,25,30,.55), rgba(23,25,30,.55)),
+      url('img/header-mob.webp') center / cover no-repeat;
+  }
+  .rates-bar { top: 60px; }
+  .search-panel { top: 63px; }
+  .age-panel { top: 63px; }
+}
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
