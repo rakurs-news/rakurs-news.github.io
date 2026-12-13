@@ -38,5 +38,16 @@ jobs:
               echo "urls<<EOF"
               echo "$URLS"
               echo "EOF"
-            } >> "$GITHUB_OUTPUT
+            } >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Ping Yandex IndexNow
+        if: steps.changed.outputs.urls != ''
+        run: |
+          KEY="r7kx2m9q4wtb1hde9f3c8v6n"
+          JSON=$(echo "${{ steps.changed.outputs.urls }}" | sed 's/.*/"&"/' | paste -sd ',' -)
+          echo "Отправляем: ${{ steps.changed.outputs.urls }}"
+          curl -sS -X POST https://api.indexnow.org/IndexNow \
+            -H "Content-Type: application/json" \
+            -d "{\"host\":\"rakurs-news.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://rakurs-news.github.io/$KEY.txt\",\"urlList\":[$JSON]}" \
+            -w "\nIndexNow HTTP %{http_code}\n"
