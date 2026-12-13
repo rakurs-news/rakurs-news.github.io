@@ -1,4 +1,16 @@
 const news = [  
+  {
+    cat:'Происшествия',
+    region:'Алтайский край',
+    title:'УАЗ ушёл под лёд в Алтайском крае',
+    excerpt:'В селе Малетино машина выехала на тонкий лёд Оби. Двое парней погибли, следователи возбудили дело.',
+    img:'/img/Rakurs_News_20261213_162732.webp',
+    video:'',
+    date:'13 декабря 2026, 16:27',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/uaz-ushel-pod-led-v-altayskom-krae.html'
+  },
     {
     cat:'Происшествия',
     hero:true,
