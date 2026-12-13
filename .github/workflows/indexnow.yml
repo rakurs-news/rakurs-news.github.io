@@ -1,0 +1,52 @@
+name: IndexNow ping (Yandex)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news/**'
+      - '*.html'
+
+jobs:
+  ping-yandex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Ждём, пока GitHub Pages выложит новую версию сайта
+      - name: Wait for Pages deploy
+        run: sleep 90
+
+      - name: Find changed pages
+        id: changed
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            BEFORE="${{ github.sha }}~1"
+          fi
+          URLS=$(git diff --name-only "$BEFORE" "${{ github.sha }}" \
+                 -- 'news/*.html' '*.html' \
+                 | grep '\.html$' \
+                 | sed 's|^|https://rakurs-news.github.io/|')
+          if [ -z "$URLS" ]; then
+            echo "urls=" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "urls<<EOF"
+              echo "$URLS"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ping Yandex IndexNow
+        if: steps.changed.outputs.urls != ''
+        run: |
+          KEY="r7kx2m9q4wtb1hde9f3c8v6n"
+          JSON=$(echo "${{ steps.changed.outputs.urls }}" | sed 's/.*/"&"/' | paste -sd ',' -)
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" \
+            -X POST https://api.indexnow.org/IndexNow \
+            -H "Content-Type: application/json" \
+            -d "{\"host\":\"rakurs-news.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://rakurs-news.github.io/$KEY.txt\",\"urlList\":[$JSON]}"
