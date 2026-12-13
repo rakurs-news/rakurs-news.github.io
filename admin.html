@@ -122,12 +122,12 @@ textarea { resize: vertical; }
 <body>
 
 <h1>Статьи <em>редакции</em></h1>
-<p class="subtitle">Генератор SEO-статей · HTML + карточка · <button type="button" class="btn-mini" onclick="clearDraft()" style="margin-left:0">🗑 Очистить черновик</button></p>
-
+<p class="subtitle">Генератор SEO-статей · HTML + карточка</p>
+<button class="btn-copy" onclick="clearDraft()">Очистить черновик</button>
 <div class="form-group">
   <label>ИМЯ ФАЙЛА (SLUG) — ВПИШИ СВОЙ</label>
   <input type="text" id="filename" placeholder="fpv-drony-unichtozhili-ypr" oninput="updateAll()">
-  <button type="button" class="btn-mini" onclick="genSlug()">сгенерировать из заголовка</button>
+<button class="btn-copy" onclick="genSlug()">Сгенерировать slug из заголовка</button>
   <p class="hint">Поле независимое: пиши свой slug, заголовок его не перезапишет. Кнопка выше — генерирует из заголовка без цифр.</p>
   <p class="counter" id="slugWarning" style="display:none;"></p>
 </div>
@@ -434,7 +434,27 @@ img { display: block; max-width: 100%; height: auto; }
 .font-controls button:hover { border-color: var(--accent); }
 body.fs-1 .article-body, body.fs-1 .article-lead { font-size: 15px; }
 body.fs-3 .article-body, body.fs-3 .article-lead { font-size: 19px; }
-body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }`;
+body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
+
+/* ===== ПОДСКАЗКА О КНОПКАХ ШРИФТА ===== */
+.font-toast {
+  position: fixed; right: 74px; bottom: 84px; z-index: 300;
+  background: var(--bg-raised); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 10px 34px 10px 14px; color: var(--text);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,.45);
+  transform: translateX(120%); opacity: 0;
+  transition: transform .4s ease, opacity .4s ease;
+}
+.font-toast.show { transform: translateX(0); opacity: 1; }
+.font-toast__close {
+  position: absolute; top: 2px; right: 4px; width: 24px; height: 24px;
+  border: none; background: none; color: var(--text-dim);
+  font-size: 17px; line-height: 22px; cursor: pointer; padding: 0;
+}
+.font-toast__close:hover { color: var(--accent); }`;
 // Скрипты статьи: «Читайте также» по региону + связка статей в тексте + размер шрифта
 const RELATED_JS = `
     document.addEventListener('DOMContentLoaded', function () {
@@ -551,6 +571,23 @@ const RELATED_JS = `
         if (i < CLS.length - 1) { i++; apply(); try { localStorage.setItem(KEY, String(i)); } catch (e) {} }
       });
       apply();
+    })();
+  `;
+  // Подсказка о кнопках шрифта: показывается один раз, прячется через 3 секунды
+// Подсказка о кнопках шрифта: показывается один раз, прячется по крестику
+const FONT_TOAST_JS = `
+    (function () {
+      var KEY = 'rnFontToastSeen';
+      var seen = false;
+      try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (seen) return;
+      var toast = document.getElementById('fontToast');
+      if (!toast) return;
+      setTimeout(function () { toast.classList.add('show'); }, 600);
+      document.getElementById('fontToastClose').addEventListener('click', function () {
+        toast.classList.remove('show');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      });
     })();
   `;
 
@@ -1069,6 +1106,7 @@ function buildPreview() {
   const doc = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">'
     + '<style>' + ARTICLE_CSS + '</style></head><body>'
     + '<div class="font-controls"><button id="fsUp" type="button" aria-label="Увеличить шрифт">A+</button><button id="fsDown" type="button" aria-label="Уменьшить шрифт">A−</button></div>'
+    + '<div class="font-toast" id="fontToast"><button class="font-toast__close" id="fontToastClose" type="button" aria-label="Закрыть">×</button>Изменить размер шрифта</div>'
     + '<div class="breadcrumbs"><a>Главная</a><span>/</span><span>' + esc(cat) + '</span>'
     + (regionName ? '<span class="region-badge">' + esc(regionName) + '</span>' : '')
     + '</div>'
@@ -1083,7 +1121,7 @@ function buildPreview() {
     + '<div class="article-body">' + contentHtml + '</div>'
     + '</article>'
     + '<footer class="footer">© 2026 Ракурс News</footer>'
-    + '<script>(function(){var KEY="rnFontSize";var CLS=["fs-1","","fs-3","fs-4"];var i=1;try{var s=parseInt(localStorage.getItem(KEY),10);if(s>=0&&s<=3)i=s;}catch(e){}function apply(){CLS.forEach(function(c){if(c)document.body.classList.remove(c);});if(CLS[i])document.body.classList.add(CLS[i]);}var d=document.getElementById("fsDown"),u=document.getElementById("fsUp");if(d)d.addEventListener("click",function(){if(i>0){i--;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});if(u)u.addEventListener("click",function(){if(i<CLS.length-1){i++;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});apply();})();' + CL_SCRIPT
+    + '<script>(function(){var KEY="rnFontSize";var CLS=["fs-1","","fs-3","fs-4"];var i=1;try{var s=parseInt(localStorage.getItem(KEY),10);if(s>=0&&s<=3)i=s;}catch(e){}function apply(){CLS.forEach(function(c){if(c)document.body.classList.remove(c);});if(CLS[i])document.body.classList.add(CLS[i]);}var d=document.getElementById("fsDown"),u=document.getElementById("fsUp");if(d)d.addEventListener("click",function(){if(i>0){i--;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});if(u)u.addEventListener("click",function(){if(i<CLS.length-1){i++;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});apply();})();' + FONT_TOAST_JS + '\n' + CL_SCRIPT
     + '</body></html>';
   const f = document.getElementById('previewFrame');
   f.onload = function () {
@@ -1209,6 +1247,7 @@ function updateOutput() {
     + '    <button id="fsUp" type="button" aria-label="Увеличить шрифт">A+</button>\n'
     + '    <button id="fsDown" type="button" aria-label="Уменьшить шрифт">A−</button>\n'
     + '  </div>\n'
+    + '  <div class="font-toast" id="fontToast"><button class="font-toast__close" id="fontToastClose" type="button" aria-label="Закрыть">×</button>Изменить размер шрифта</div>\n'
     + '  <div class="breadcrumbs">\n'
     + '    <a href="' + baseUrl + '">Главная</a>\n'
     + '    <span>/</span>\n'
@@ -1337,6 +1376,7 @@ function updateOutput() {
     // Регион статьи вшивается в скрипт при генерации: «Читайте также»
     // сначала подбирает новости того же региона, затем добирает остальными.
     + RELATED_JS.split('__RN_REGION__').join(jsEsc(regionName)) + '\n'
+    + FONT_TOAST_JS + '\n'
     + '  ' + CL_SCRIPT + '\n'
     + '  <script>\n'
     + '    (function(){function t(){var el=document.querySelector(".header-clock");\n'
