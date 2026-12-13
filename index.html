@@ -1239,6 +1239,87 @@ html[data-theme="light"] .search-panel,
 html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
 html[data-theme="light"] #tgSub { background: #fff; border-color: #d8dbe1; }
 html[data-theme="light"] .tgSub-text b { color: #14161b; }
+#rnInstallOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.72);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .rn-inst {
+    width: min(400px, 100%);
+    background: #1d2027;
+    border: 1px solid #2c3038;
+    border-left: 3px solid #d63a2f;
+    border-radius: 6px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 16px 44px rgba(0,0,0,.6);
+    animation: instIn .25s ease;
+  }
+  @keyframes instIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .rn-inst-title {
+    font-family: 'PT Sans', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    color: #e6e7ea;
+    margin-bottom: 16px;
+  }
+  .rn-inst-site {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .rn-inst-site img {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .rn-inst-name { font-weight: 700; font-size: 15px; color: #e6e7ea; }
+  .rn-inst-url { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8f929c; margin-top: 2px; word-break: break-all; }
+  .rn-inst-hint {
+    display: none;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #8f929c;
+    border-top: 1px solid #2c3038;
+    padding-top: 10px;
+    margin-bottom: 12px;
+  }
+  .rn-inst-hint.show { display: block; }
+  .rn-inst-btns { display: flex; gap: 10px; }
+  .rn-inst-btns button {
+    flex: 1;
+    padding: 12px 0;
+    border-radius: 4px;
+    font-family: 'PT Sans', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+  }
+  #rnInstCancel {
+    background: transparent;
+    border: 1px solid #2c3038;
+    color: #8f929c;
+  }
+  #rnInstCancel:hover { color: #e6e7ea; border-color: #4a4f5a; }
+  #rnInstOk {
+    background: #d63a2f;
+    border: 1px solid #d63a2f;
+    color: #fff;
+  }
+  #rnInstOk:hover { background: #b52f26; }
+
+
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1297,6 +1378,24 @@ html[data-theme="light"] .tgSub-text b { color: #14161b; }
       <p>Сайт содержит материалы, предназначенные для лиц старше 16 лет. Продолжая пользоваться сайтом, вы подтверждаете, что достигли этого возраста.</p>
     </div>
   </div>
+  <!-- ===== ДИАЛОГ: ДОБАВИТЬ ЯРЛЫК НА РАБОЧИЙ СТОЛ ===== -->
+<div id="rnInstallOverlay">
+  <div class="rn-inst">
+    <div class="rn-inst-title">Добавить на рабочий стол ярлык для этого веб-сайта?</div>
+    <div class="rn-inst-site">
+      <img src="img/logo.png" alt="Ракурс News">
+      <div>
+        <div class="rn-inst-name">Ракурс News</div>
+        <div class="rn-inst-url">https://rakurs-news.github.io/</div>
+      </div>
+    </div>
+    <div class="rn-inst-hint" id="rnInstHint">Ваш браузер не умеет ставить ярлык автоматически. Добавьте сайт через меню браузера: пункт «Добавить на главный экран».</div>
+    <div class="rn-inst-btns">
+      <button id="rnInstCancel" type="button">Отмена</button>
+      <button id="rnInstOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
 <!-- КУРСЫ ВАЛЮТ ЦБ РФ (закреплённый) -->
   <div class="rates-bar" id="ratesBlock">
     <div class="rates-inner">
@@ -2150,6 +2249,72 @@ showViews();
   document.getElementById('rnCookieOk').addEventListener('click', function () {
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     bar.style.display = 'none';
+  });
+})();
+</script>
+<script>
+(function () {
+  var overlay = document.getElementById('rnInstallOverlay');
+  var hint = document.getElementById('rnInstHint');
+  var okBtn = document.getElementById('rnInstOk');
+  var cancelBtn = document.getElementById('rnInstCancel');
+  if (!overlay || !okBtn || !cancelBtn) return;
+
+  // Память: после «ОК» не показывать 30 дней, после «Отмена» — 3 дня
+  var KEY = 'rnInstallAnswered';
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) {
+      var parts = saved.split(':');
+      var days = Number(parts[0]) * 24 * 60 * 60 * 1000;
+      if (Date.now() - Number(parts[1]) < days) return;
+    }
+  } catch (e) {}
+
+  // Системное окно установки браузера, если оно доступно (Android/Chrome)
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function remember(days) {
+    try { localStorage.setItem(KEY, days + ':' + Date.now()); } catch (e) {}
+  }
+  function open() {
+    overlay.style.display = 'flex';
+  }
+  function close() {
+    overlay.style.display = 'none';
+  }
+
+  setTimeout(open, 1500);
+
+  var hintShown = false;
+  okBtn.addEventListener('click', function () {
+    if (!hintShown && deferredPrompt) {
+      deferredPrompt.prompt();          // открывает системное окно браузера
+      deferredPrompt = null;
+      remember(30);
+      close();
+    } else if (!hintShown) {
+      hintShown = true;                 // подсказка вместо системного окна
+      hint.classList.add('show');
+      okBtn.textContent = 'Понятно';
+    } else {
+      remember(3);
+      close();
+    }
+  });
+  cancelBtn.addEventListener('click', function () {
+    remember(3);
+    close();
+  });
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) {
+      remember(3);
+      close();
+    }
   });
 })();
 </script>
