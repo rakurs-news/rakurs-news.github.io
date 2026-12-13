@@ -6,6 +6,7 @@ on:
     paths:
       - 'news/**'
       - '*.html'
+      - 'news-data.js'
 
 jobs:
   ping-yandex:
@@ -31,6 +32,12 @@ jobs:
                  -- 'news/*.html' '*.html' \
                  | grep '\.html$' \
                  | sed 's|^|https://rakurs-news.github.io/|')
+          NEWLINKS=$(git diff "$BEFORE" "${{ github.sha }}" -- news-data.js \
+                 | grep '^+' \
+                 | grep -oE "link:'[^']+'" \
+                 | sed "s/link:'//;s/'$//" \
+                 | sed 's|^|https://rakurs-news.github.io/|')
+          URLS=$(printf '%s\n%s\n' "$URLS" "$NEWLINKS" | sort -u | grep -v '^$' || true)
           if [ -z "$URLS" ]; then
             echo "urls=" >> "$GITHUB_OUTPUT"
           else
