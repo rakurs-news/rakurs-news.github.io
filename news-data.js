@@ -1,16 +1,4 @@
 const news = [  
-      {
-    cat:'Убийство',
-    region:'Тульская область',
-    title:'Тульский рецидивист зарезал знакомую и напал на свидетеля',
-    excerpt:'В Тульской области судимый мужчина убил 43-летнюю знакомую и покусал на жизнь очевидца расправы. Возбуждено уголовное дело.',
-    img:'/img/no-photo.jpg',
-    video:'',
-    date:'14 декабря 2026, 16:08',
-    live:true,
-    author:'Редакция Ракурс News',
-    link:'news/tulskiy-retsidivist-zarezal-znakomuyu-i-napal-na-svidetelya.html'
-  },
     {
     cat:'Криминал',
     hero:true,
