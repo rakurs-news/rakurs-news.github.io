@@ -139,10 +139,13 @@ textarea { resize: vertical; }
 </div>
 
 <div class="form-group">
-  <label>КАТЕГОРИЯ</label>
-  <select id="cat" onchange="updateAll()">
-    <option value="Происшествия">Происшествия</option>
-  </select>
+  <label>КАТЕГОРИЯ — ТИП ПРОИСШЕСТВИЯ</label>
+  <div class="region-wrap">
+    <input type="text" id="catSearch" placeholder="Начните вводить: ДТП, пожар…" autocomplete="off">
+    <div class="region-list" id="catList"></div>
+    <select id="cat" hidden onchange="updateAll()"></select>
+  </div>
+  <p class="hint">Плашка на карточке и фильтр на главной работают по этому названию.</p>
 </div>
 
 <!-- РЕГИОН: поле выбора области с умным поиском -->
@@ -840,7 +843,75 @@ regionSearch.addEventListener('blur', () => {
     }
   }, 150);
 });
+// КАТЕГОРИИ: значения совпадают с ?cat= в меню на главной, алфавитный порядок
+const CATS = [
+  'Бытовые ЧП',
+  'Взрыв газа',
+  'ДТП',
+  'Железная дорога',
+  'Криминал',
+  'Крушение поезда',
+  'Мошенничество',
+  'Наводнения',
+  'На воде',
+  'Обстрел/дроны (БПЛА)',
+  'Пожар',
+  'Пропал человек',
+  'Природные ЧП',
+  'Убийство'
+];
+const catSelect = document.getElementById('cat');
+catSelect.innerHTML = '<option value="" hidden selected></option>' + CATS.map(c => '<option>' + c + '</option>').join('');
 
+
+const catSearch = document.getElementById('catSearch');
+const catList = document.getElementById('catList');
+
+function catShowList(query) {
+  const q = (query || '').trim().toLowerCase();
+  const matches = CATS.filter(c => !q || c.toLowerCase().includes(q));
+  catList.innerHTML = '';
+  if (!matches.length) {
+    catList.innerHTML = '<div class="region-item none">Ничего не найдено</div>';
+  } else {
+    matches.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'region-item';
+      div.textContent = c;
+      div.onclick = () => catPick(c);
+      catList.appendChild(div);
+    });
+  }
+  catList.classList.add('open');
+}
+
+function catPick(c) {
+  catSelect.value = c;
+  catSearch.value = c;
+  catList.classList.remove('open');
+  catSearch.blur();
+  updateAll();
+}
+
+function catSyncInput() {
+  catSearch.value = catSelect.value || '';
+}
+
+catSearch.addEventListener('input', () => catShowList(catSearch.value));
+catSearch.addEventListener('focus', () => catShowList(catSearch.value));
+
+catSearch.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const first = catList.querySelector('.region-item:not(.none)');
+    if (first) catPick(first.textContent);
+  }
+  if (e.key === 'Escape') { catList.classList.remove('open'); catSearch.blur(); }
+});
+
+catSearch.addEventListener('blur', () => {
+  setTimeout(() => catList.classList.remove('open'), 150);
+});
 function mdToHtml(md) {
   if (!md) return '';
   let lines = md.split('\n');
@@ -1060,7 +1131,8 @@ function loadDraft() {
   if (!d) return;
   document.getElementById('filename').value = sessionStorage.getItem('rn_slug') || '';
   document.getElementById('title').value = d.title || '';
-  if (d.cat) document.getElementById('cat').value = d.cat;
+    // категория из черновика не восстанавливаем — поле всегда пустое до выбора
+
   if (d.region) document.getElementById('region').value = d.region;
   document.getElementById('img').value = d.img || '';
   document.getElementById('video').value = d.video || '';
@@ -1587,6 +1659,7 @@ function confirmImage() {
 // Запуск: восстанавливаем черновик, ставим дату один раз, генерируем всё
 if (!document.getElementById('date').value) setDefaultDate();
 loadDraft();
+catSyncInput();
 updateAll();
 </script>
 </body>
