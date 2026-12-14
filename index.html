@@ -2048,6 +2048,36 @@ btn.addEventListener('click', () => {
 window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 })();
+
+// Колесо мыши скроллит панель рубрик горизонтально (только ПК)
+(function () {
+  var row = document.querySelector('.rn-cats-row');
+  if (!row) return;
+
+  // Работаем только на устройствах с мышью
+  var isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  row.addEventListener('wheel', function (e) {
+    if (!isDesktop.matches) return;
+
+    var max = row.scrollWidth - row.clientWidth;
+    if (max <= 0) return; // прокручивать нечего
+
+    // Прокрутка по горизонтали: сначала deltaY, затем deltaX (Shift + колесо)
+    var delta = e.deltaY || e.deltaX;
+    if (!delta) return;
+
+    var atStart = row.scrollLeft <= 0 && delta < 0;
+    var atEnd = row.scrollLeft >= max && delta > 0;
+
+    // На краях панели отпускаем скролл на страницу, чтобы не «залипал»
+    if (atStart || atEnd) return;
+
+    e.preventDefault();
+    row.scrollLeft += delta;
+  }, { passive: false });
+})();
+
 // ===== ПОИСК ПО САЙТУ =====
 (function () {
 const btn = document.getElementById('searchBtn');
