@@ -1906,10 +1906,17 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
         showViews();
       }
 
-      // ===== СМЕНА КАТЕГОРИИ (заглушка: всегда все новости) =====
+      // ===== СМЕНА КАТЕГОРИИ =====
       function setCat(cat) {
         currentCat = cat;
-        pool = news.filter(n => (cat === 'all' || n.cat === cat) && !isHero(n));
+        const norm = s => (s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+        // базовый фильтр: точное совпадение (без учёта регистра и «ё»)
+        pool = news.filter(n => cat === 'all' || norm(n.cat) === norm(cat));
+        // если ничего не нашли — пробуем частичное совпадение
+        if (cat !== 'all' && pool.length === 0) {
+          pool = news.filter(n =>
+            norm(n.cat).includes(norm(cat)) || norm(cat).includes(norm(n.cat)));
+        }
         grid.innerHTML = '';
         shown = 0;
         lastDay = null;
