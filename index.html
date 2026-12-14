@@ -46,7 +46,6 @@
     "@type": "NewsMediaOrganization",
     "name": "Ракурс News",
     "url": "https://rakurs-news.github.io/",
-    "sameAs": ["https://t.me/rakurs_news_russia"]
   }
   </script>
 
@@ -1240,8 +1239,6 @@ html[data-theme="light"] .row-video-stub,
 html[data-theme="light"] .hero-video-stub { background: linear-gradient(135deg,#eaecf0 0%,#f4f5f7 100%); }
 html[data-theme="light"] .search-panel,
 html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
-html[data-theme="light"] #tgSub { background: #fff; border-color: #d8dbe1; }
-html[data-theme="light"] .tgSub-text b { color: #14161b; }
 #rnInstallOverlay {
     display: none;
     position: fixed;
@@ -1532,7 +1529,6 @@ html[data-theme="light"] .tgSub-text b { color: #14161b; }
     <div class="footer-links">
       <a href="zapreshchennye-organizacii-v-rossii.html">Запрещённые организации</a>
       <a href="karta-novostey.html">Архив новостей</a>
-      <a href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener">Telegram</a>
       <a href="rss.xml">RSS</a>
     </div>
     <div class="footer-copy">© 2026 Ракурс News · 16+ · Новости происшествий и криминала России</div>
@@ -2007,118 +2003,6 @@ html[data-theme="light"] .tgSub-text b { color: #14161b; }
     });
   })();
   </script>
-<!-- ===== ВСПЛЫВАЮЩЕЕ ОКНО: ПОДПИСКА В TELEGRAM ===== -->
-<style>
-  #tgSub {
-    position: fixed;
-    left: 50%;
-    bottom: 20px;
-    z-index: 500;
-    width: min(460px, calc(100% - 32px));
-    background: #22262e;
-    border: 1px solid #2c3038;
-    border-left: 3px solid #d63a2f;
-    border-radius: 4px;
-    padding: 16px 44px 16px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.5);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 16px);
-    animation: tgShow .4s ease 5s forwards;
-  }
-  @keyframes tgShow {
-    to { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-  }
-  #tgSub.hide { opacity: 0 !important; visibility: hidden !important; transition: opacity .3s, visibility .3s; }
-  .tgSub-icon {
-    flex-shrink: 0;
-    width: 42px; height: 42px;
-    border-radius: 10px;
-    background: #d63a2f;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tgSub-icon svg { width: 24px; height: 24px; fill: #fff; }
-  .tgSub-text { min-width: 0; }
-  .tgSub-text b {
-    display: block;
-    font-family: 'PT Serif', Georgia, serif;
-    font-size: 16px; color: #fff; line-height: 1.25;
-  }
-  .tgSub-text span {
-    display: block;
-    font-size: 13px; color: #8f929c; line-height: 1.35;
-    margin-top: 2px;
-  }
-  .tgSub-btn {
-    flex-shrink: 0;
-    margin-left: auto;
-    background: #d63a2f;
-    color: #fff;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 10px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .tgSub-btn:hover { opacity: .85; }
-  .tgSub-close {
-    position: absolute;
-    top: 8px; right: 8px;
-    width: 28px; height: 28px;
-    background: none;
-    border: none;
-    color: #8f929c;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    border-radius: 50%;
-  }
-  .tgSub-close:hover { color: #fff; background: rgba(255,255,255,.08); }
-  @media (max-width: 520px) {
-    #tgSub { padding: 14px 40px 14px 12px; gap: 10px; }
-    .tgSub-icon { width: 36px; height: 36px; }
-    .tgSub-icon svg { width: 20px; height: 20px; }
-    .tgSub-btn { padding: 9px 12px; font-size: 13px; }
-    .tgSub-text b { font-size: 14px; }
-    .tgSub-text span { font-size: 12px; }
-  }
-</style>
-
-<div id="tgSub" role="dialog" aria-label="Подписка в Telegram">
-  <span class="tgSub-icon">
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.4L2.7 10.1c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.8.6 1.9.2 2.1-.8l1.9-14.6zM8.5 13.1l9.4-5.9c.2-.1.4.2.2.3l-7.6 7-.3 3-1.7-4.4z"/></svg>
-  </span>
-  <div class="tgSub-text">
-    <b>Ракурс News в Telegram</b>
-    <span>Новости происшествий в вашем телефоне</span>
-  </div>
-  <a class="tgSub-btn" href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener">Подписаться</a>
-  <button class="tgSub-close" type="button" aria-label="Закрыть">&times;</button>
-</div>
-
-<script>
-(function () {
-  var box = document.getElementById('tgSub');
-  if (!box) return;
-  var KEY = 'tgSubClosed';
-  try {
-    var closed = localStorage.getItem(KEY);
-    if (closed && Date.now() - Number(closed) < 60 * 60 * 1000) {
-      box.style.display = 'none';
-      return;
-    }
-  } catch (e) {}
-  function close() {
-    box.classList.add('hide');
-    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-  }
-  box.querySelector('.tgSub-close').addEventListener('click', close);
-})();
-</script>
 <script>
 // ===== ФИШКА: НОВОЕ (v4) — плашка живёт 3 часа с публикации =====
 (function () {
