@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка статей — Ракурс News</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #17191e; --bg-row: #1d2027; --bg-raised: #22262e;
+  --text: #e6e7ea; --text-dim: #8f929c;
+  --accent: #d63a2f; --line: #2c3038;
+  --serif: 'PT Sans Narrow', Arial, sans-serif;
+  --sans: 'PT Sans', Arial, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); padding: 16px; max-width: 720px; margin: 0 auto; line-height: 1.5; }
+h1 { font-family: var(--serif); font-size: 24px; color: #fff; margin-bottom: 4px; }
+h1 em { font-style: normal; color: var(--accent); }
+.subtitle { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); margin-bottom: 20px; }
+.btn-mini {
+  background: var(--accent); color: #fff; border: 1px solid var(--accent);
+  border-radius: 3px; padding: 2px 10px; font-family: var(--mono); font-size: 11px;
+  cursor: pointer; margin-left: 6px; text-transform: uppercase; letter-spacing: .05em;
+}
+.btn-mini:hover { background: #b52f26; border-color: #b52f26; color: #fff; }
+.form-group { margin-bottom: 14px; }
+label { display: block; margin: 16px 0 6px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
+input, select, textarea {
+  width: 100%; background: var(--bg-row); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 4px; padding: 10px 12px;
+  color: var(--text); font-family: var(--sans); font-size: 16px; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; }
+#content { height: 220px; }
+.counter { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+.counter.ok { color: #4caf7d; }
+.counter.over { color: var(--accent); font-weight: 700; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.toolbar button {
+  background: var(--bg-raised); color: var(--text); border: 1px solid var(--line);
+  border-radius: 4px; padding: 8px 14px; font-family: var(--sans); font-size: 14px; cursor: pointer;
+}
+.toolbar button:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hint { color: var(--text-dim); font-size: 12px; margin-top: 5px; }
+.hint b { color: var(--accent); }
+.readtime {
+  background: var(--bg-row); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 4px; padding: 10px 14px; color: var(--accent);
+  font-family: var(--mono); font-size: 13px; font-weight: 700; margin-bottom: 6px;
+}
+.rn-check { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-family: var(--mono); font-size: 12px; color: var(--text); cursor: pointer; }
+.rn-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.section-title {
+  font-family: var(--serif); font-size: 19px; color: #fff;
+  margin-top: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.section-title span { color: var(--accent); }
+.code-block {
+  background: #101216; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 4px; padding: 12px; font-family: var(--mono); font-size: 12px;
+  color: #9ee493; white-space: pre-wrap; word-break: break-all;
+  max-height: 300px; overflow-y: auto; margin: 10px 0 8px;
+}
+.btn-copy {
+  width: 100%; padding: 12px; background: var(--accent); color: #fff;
+  border: none; border-radius: 4px; font-weight: 700; font-family: var(--sans);
+  font-size: 14px; text-transform: uppercase; letter-spacing: .06em; cursor: pointer;
+}
+.btn-copy:hover { background: #b52f26; }
+.btn-copy.alt { background: var(--bg-raised); color: var(--text); border: 1px solid var(--line); }
+.btn-copy.alt:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn-copy { flex: 1; }
+.preview-frame { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 4px; background: #17191e; margin: 10px 0 8px; }
+.modal-bg {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center;
+}
+.modal {
+  background: var(--bg-raised); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 4px; padding: 20px; max-width: 90%; width: 400px;
+}
+.modal h3 { font-family: var(--serif); color: #fff; margin: 0 0 12px 0; }
+.modal input { margin-bottom: 10px; }
+.modal-actions { display: flex; gap: 8px; }
+.modal-actions button {
+  flex: 1; padding: 10px; border: none; border-radius: 4px; cursor: pointer;
+  font-family: var(--sans); font-size: 14px; font-weight: 700;
+}
+.btn-ok { background: var(--accent); color: #fff; }
+.btn-cancel { background: var(--bg-row); border: 1px solid var(--line) !important; color: var(--text-dim); }
+/* ===== РЕГИОН: умный поиск по списку ===== */
+.region-wrap { position: relative; }
+.region-list {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+  background: var(--bg-row); border: 1px solid var(--line); border-top: none;
+  border-radius: 0 0 4px 4px; max-height: 240px; overflow-y: auto; display: none;
+}
+.region-list.open { display: block; }
+.region-item { padding: 8px 12px; cursor: pointer; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--line); }
+.region-item:last-child { border-bottom: none; }
+.region-item:hover { background: var(--bg-raised); color: var(--accent); }
+.region-item.none { color: var(--text-dim); cursor: default; }
+.region-item.none:hover { background: none; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<h1>Статьи <em>редакции</em></h1>
+<p class="subtitle">Генератор SEO-статей · HTML + карточка · <button type="button" class="btn-mini" onclick="clearDraft()" style="margin-left:0">🗑 Очистить черновик</button></p>
+
+<div class="form-group">
+  <label>ИМЯ ФАЙЛА (SLUG) — ВПИШИ СВОЙ</label>
+  <input type="text" id="filename" placeholder="fpv-drony-unichtozhili-ypr" oninput="updateAll()">
+  <button type="button" class="btn-mini" onclick="genSlug()">сгенерировать из заголовка</button>
+  <p class="hint">Поле независимое: пиши свой slug, заголовок его не перезапишет. Кнопка выше — генерирует из заголовка без цифр.</p>
+  <p class="counter" id="slugWarning" style="display:none;"></p>
+</div>
+
+<div class="form-group">
+  <label>ЗАГОЛОВОК СТАТЬИ</label>
+  <input type="text" id="title" placeholder="Заголовок" oninput="updateAll()">
+  <div class="counter" id="c_title"></div>
+</div>
+
+<div class="form-group">
+  <label>ТИП ПРОИСШЕСТВИЯ</label>
+  <select id="cat" onchange="updateAll()">
+    <option value="Происшествия">Происшествия</option>
+    <option value="Бытовые ЧП">Бытовые ЧП</option>
+    <option value="Взрыв газа">Взрыв газа</option>
+    <option value="ДТП">ДТП</option>
+    <option value="Железная дорога">Железная дорога</option>
+    <option value="Криминал">Криминал</option>
+    <option value="Крушение поезда">Крушение поезда</option>
+    <option value="Мошенничество">Мошенничество</option>
+    <option value="Наводнения">Наводнения</option>
+    <option value="На воде">На воде</option>
+    <option value="Обстрел/дроны (БПЛА)">Обстрел/дроны (БПЛА)</option>
+    <option value="Пожар">Пожар</option>
+    <option value="Пропал человек">Пропал человек</option>
+    <option value="Природные ЧП">Природные ЧП</option>
+    <option value="Убийство">Убийство</option>
+  </select>
+</div>
+
+<!-- РЕГИОН: поле выбора области с умным поиском -->
+<div class="form-group">
+  <label>ОБЛАСТЬ — ОБЯЗАТЕЛЬНО</label>
+  <div class="region-wrap">
+    <input type="text" id="regionSearch" placeholder="Область/регион" autocomplete="off">
+    <div class="region-list" id="regionList"></div>
+    <!-- Скрытый select хранит итоговое значение — на него завязан весь остальной код -->
+    <select id="region" hidden onchange="updateAll()"></select>
+  </div>
+  <p class="hint">Начните вводить название — список отфильтруется. Стереть текст — область снимется.</p>
+</div>
+
+<div class="form-group">
+  <label>ГЛАВНОЕ ФОТО СТАТЬИ</label>
+  <input type="text" id="img" placeholder="Вставить ссылку фото" oninput="updateAll()">
+  <p class="hint">Путь к фото. <b>img/photo.jpg</b>. Оставь пустым — обложки не будет.</p>
+</div>
+
+<div class="form-group">
+  <label>ВИДЕО ИЗ ВКОНТАКТЕ (НЕОБЯЗАТЕЛЬНО)</label>
+  <input type="text" id="video" placeholder="Ссылка или код видео ВК" oninput="updateAll()">
+  <p class="hint">Ссылка <b>vk.com/video-...</b> или готовый код встраивания из ВК. Пусто — плеера не будет.</p>
+</div>
+
+<div class="form-group">
+  <label>ОПИСАНИЕ</label>
+  <textarea id="excerpt" rows="3" placeholder="Подзаголовок" oninput="updateAll()"></textarea>
+  <div class="counter" id="c_excerpt"></div>
+  <label class="rn-check"><input type="checkbox" id="liveFlag" oninput="updateAll()"> ● Пометить как LIVE</label>
+  <label class="rn-check"><input type="checkbox" id="urgentFlag" oninput="updateAll()"> 🚨 Пометить как «Срочно»</label>
+  <label class="rn-check"><input type="checkbox" id="heroFlag" oninput="updateAll()"> ⭐ Пометить как HERO</label>
+</div>
+
+<div class="form-group">
+  <label>ТЕКСТ СТАТЬИ (ПОДДЕРЖИВАЕТСЯ MARKDOWN)</label>
+  <div class="toolbar">
+    <button onclick="wrapText('**','**')" type="button"><b>Ж</b> жирный</button>
+    <button onclick="wrapText('*','*')" type="button"><i>К</i> курсив</button>
+    <button onclick="wrapText('__','__')" type="button"><u>Ч</u> подчёркнутый</button>
+    <button onclick="wrapText('~~','~~')" type="button"><s>З</s> зачёркнутый</button>
+    <button onclick="wrapText('==','==')" type="button" title="Выделить текст маркером">🖍 маркер</button>
+    <button onclick="addLink()" type="button">🔗 ссылка</button>
+    <button onclick="addPrefix('## ')" type="button">## заголовок</button>
+    <button onclick="addPrefix('### ')" type="button">### подзаголовок</button>
+    <button onclick="addPrefix('- ')" type="button">• список</button>
+    <button onclick="addPrefix('1. ')" type="button">1. нумерованный</button>
+    <button onclick="addPrefix('> ')" type="button">❝ цитата</button>
+    <button onclick="wrapText('`','`')" type="button" title="Моноширинный код в строке">` код`</button>
+    <button onclick="insertImage()" type="button">🖼 фото в тексте</button>
+    <button onclick="addPrefix('---')" type="button" title="Разделительная линия">— линия</button>
+    <button onclick="clearFormat()" type="button" title="Убрать форматирование в выделенном тексте">🧹 очистить</button>
+  </div>
+  <textarea id="content" placeholder="ТЕКСТ СТАТЬИ" oninput="updateAll()"></textarea>
+  <p class="hint">Подсказка: <b>**жирный**</b>, <b>*курсив*</b>, <b>__подчёркнутый__</b>, <b>~~зачёркнутый~~</b>, <b>==маркер==</b>, <b>`код`</b>, <b>[текст](ссылка)</b>, <b>![подпись](фото)</b>. Пустая строка — новый абзац.</p>
+</div>
+
+<div class="form-group" style="display:none;">
+  <label>Дата публикации</label>
+  <input type="text" id="date" oninput="updateAll()">
+</div>
+<div class="readtime" id="readtime">⏱ 1 мин чтения</div>
+
+<div class="section-title">Предпросмотр · <span>что увидит читатель</span></div>
+<button class="btn-copy alt" style="width:auto" onclick="togglePreview(this)">Показать предпросмотр</button>
+<iframe id="previewFrame" class="preview-frame" hidden></iframe>
+
+<div class="section-title">Шаг 1 · <span>Получить HTML статьи</span></div>
+<p class="hint">Имя файла на GitHub: <b id="fileLabel">news/article.html</b><button type="button" class="btn-mini" onclick="copyFilename(this)">копировать</button></p>
+<div class="btn-row">
+  <button class="btn-copy" onclick="downloadHtml(this)">⬇ Скачать файл статьи</button>
+  <button class="btn-copy alt" onclick="copyHtml(this)">Скопировать HTML</button>
+</div>
+<div class="code-block" id="htmlOutput"></div>
+
+<div class="section-title">Шаг 2 · <span>Вставить карточку в news-data.js</span></div>
+<p class="hint">Вставь этот код первым элементом массива <b>news</b> в файле news-data.js</p>
+<div class="code-block" id="jsOutput"></div>
+<button class="btn-copy" onclick="copyJs(this)">Скопировать JS-карточку</button>
+
+<div class="modal-bg" id="imgModal">
+  <div class="modal">
+    <h3>Вставить фото в текст</h3>
+    <input type="text" id="imgUrl" placeholder="Точный путь ( img/photo.webp )">
+    <input type="text" id="imgAlt" placeholder="Описание фото">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-ok" onclick="confirmImage()">Вставить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Все закрывающие теги внутри этого скрипта собираются конкатенацией,
+// чтобы браузер не оборвал админку на месте, где встретит их в тексте.
+var CL_SCRIPT = '<' + '/script>';
+var CL_STYLE = '<' + '/style>';
+
+const ARTICLE_CSS = `/* ===== Ракурс News — стиль статей ===== */
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #17191e;
+  --bg-row: #1d2027;
+  --text: #e6e7ea;
+  --text-dim: #8f929c;
+  --accent: #d63a2f;
+  --accent-soft: rgba(214, 58, 47, 0.12);
+  --line: #2c3038;
+  --serif: 'PT Sans Narrow', Arial, sans-serif;
+  --sans: 'PT Sans', Arial, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.header { position: sticky; top: 0; z-index: 200; height: 60px; width: 100%; background: var(--bg); border-bottom: 3px solid var(--accent); }
+.header-inner { max-width: 1160px; height: 100%; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.logo { display: flex; align-items: center; }
+.logo img { max-height: 36px; width: auto; }
+.brand { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: 0.02em; white-space: nowrap; }
+.brand em { font-style: normal; color: var(--accent); }
+.header-clock { font-family: var(--mono); font-size: 13px; color: var(--text-dim); letter-spacing: 0.04em; }
+
+.breadcrumbs { max-width: 1160px; margin: 0 auto; padding: 20px 16px 0; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+.breadcrumbs a { color: var(--accent); }
+.breadcrumbs a:hover { text-decoration: underline; }
+
+.article { max-width: 820px; margin: 0 auto; padding: 0 16px 48px; }
+.article-header { margin: 24px 0 28px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+
+.article-title { font-family: var(--serif); font-weight: 700; font-size: 40px; line-height: 1.15; color: #fff; margin: 0 0 18px; }
+.article-lead { font-size: 19px; line-height: 1.55; color: var(--text); margin: 0 0 22px; }
+.article-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+.article-meta .author { color: var(--text); }
+.views { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-size: 12px; }
+.article-dot { color: var(--accent); }
+
+.article-cover { margin-bottom: 32px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; overflow: hidden; }
+.article-cover img { width: 100%; height: auto; display: block; }
+
+.article-body { font-size: 17px; line-height: 1.75; color: var(--text); }
+.article-body h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.25; margin: 34px 0 14px; color: #fff; padding-left: 14px; border-left: 4px solid var(--accent); }
+.article-body h3 { font-family: var(--serif); font-weight: 700; font-size: 20px; margin: 26px 0 12px; color: #fff; }
+.article-body p { margin-bottom: 18px; }
+.article-body strong { color: #fff; font-weight: 700; }
+.article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.article-body img { max-width: 100%; margin: 18px 0; }
+.article-body figure { margin: 20px 0; }
+.article-body figcaption { font-family: var(--mono); text-align: center; color: var(--text-dim); font-size: 12px; margin-top: 10px; }
+.article-body ul { margin: 12px 0 18px 22px; }
+.article-body ol { margin: 12px 0 18px 22px; }
+.article-body li { margin-bottom: 8px; }
+.article-body s { color: var(--text-dim); }
+.article-body mark { background: rgba(214,58,47,.28); color: #fff; padding: 0 4px; }
+.article-body hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+.article-body code { background: var(--bg-row); border: 1px solid var(--line); padding: 2px 6px; font-family: var(--mono); font-size: 14px; }
+.article-body blockquote { position: relative; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; background: var(--bg-row); padding: 20px 22px 20px 58px; margin: 28px 0; font-family: var(--serif); font-size: 19px; font-style: italic; color: #c9cbd4; }
+.article-body blockquote::before { content: '\\201C'; position: absolute; left: 16px; top: 2px; font-family: Georgia, 'PT Serif', serif; font-style: normal; font-size: 54px; line-height: 1; color: var(--accent); opacity: .45; }
+
+.footer { border-top: 3px solid var(--accent); background: var(--bg-row); padding: 30px 16px; text-align: center; color: var(--text-dim); font-size: 13px; }
+
+/* ===== ЧИТАЙТЕ ТАКЖЕ ===== */
+.related { max-width: 820px; margin: 0 auto; padding: 0 16px 48px; }
+.related h2 {
+  font-family: var(--serif); font-size: 22px; color: #fff;
+  border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 8px;
+}
+.rel-item { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rel-time { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.rel-title { display: block; font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.35; color: #fff; margin-top: 5px; }
+.rel-item:hover .rel-title { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .article { padding: 0 16px 32px; }
+  .article-title { font-size: 26px; margin: 0 0 14px; }
+  .article-lead { font-size: 16px; margin: 0 0 16px; }
+  .article-body { font-size: 16px; }
+  .article-body h2 { font-size: 21px; }
+  .article-body h3 { font-size: 18px; }
+  .brand { font-size: 16px; }
+  .logo img { max-height: 28px; }
+  .header-clock { font-size: 11px; }
+}
+
+/* ===== РУБРИКИ ЦВЕТОМ ===== */
+.c-ru { color:#d63a2f !important; }
+.c-world { color:#2f86d6 !important; }
+.c-econ { color:#d9a12b !important; }
+.c-sport { color:#3aa35c !important; }
+.c-cult { color:#9b59d0 !important; }
+.c-army { color:#8a9444 !important; }
+
+.b-cat.c-ru    { background:#d63a2f !important; color:#fff !important; }
+.b-cat.c-world { background:#2f86d6 !important; color:#fff !important; }
+.b-cat.c-econ  { background:#d9a12b !important; color:#111 !important; }
+.b-cat.c-sport { background:#3aa35c !important; color:#fff !important; }
+.b-cat.c-cult  { background:#9b59d0 !important; color:#fff !important; }
+.b-cat.c-army  { background:#8a9444 !important; color:#fff !important; }
+.c-incident { color:#e07b1f !important; }
+.c-society  { color:#2aa8a0 !important; }
+.c-science  { color:#5a6fe0 !important; }
+.c-tech     { color:#29b6d8 !important; }
+.c-show     { color:#e05a8a !important; }
+.c-auto     { color:#7f8c99 !important; }
+.c-health   { color:#8bc34a !important; }
+.b-cat.c-incident { background:#e07b1f !important; color:#fff !important; }
+.b-cat.c-society  { background:#2aa8a0 !important; color:#fff !important; }
+.b-cat.c-science  { background:#5a6fe0 !important; color:#fff !important; }
+.b-cat.c-tech     { background:#29b6d8 !important; color:#fff !important; }
+.b-cat.c-show     { background:#e05a8a !important; color:#fff !important; }
+.b-cat.c-auto     { background:#7f8c99 !important; color:#fff !important; }
+.b-cat.c-health   { background:#8bc34a !important; color:#fff !important; }
+
+/* РЕГИОН: плашка области в статье */
+.region-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.region-badge:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ===== АВТОРЫ ===== */
+.author-photo { position:relative; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#d9dce1; overflow:hidden; flex-shrink:0; }
+.author-photo svg { position:absolute; }
+.author-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+/* ===== КОРОТКО О НОВОСТИ ===== */
+.article-summary {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg-row);
+  padding: 18px 20px 16px;
+  margin: 0 0 28px;
+}
+.article-summary__head {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.article-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-summary li {
+  position: relative;
+  padding: 0 0 10px 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.article-summary li:last-child {
+  padding-bottom: 0;
+}
+.article-summary li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+/* ===== ВИДЕО ИЗ ВК ===== */
+.article-video { position:relative; width:100%; aspect-ratio:16/9; background:#000; border:1px solid #2c3038; border-left:3px solid #d63a2f; border-radius:4px; margin:0 0 28px; overflow:hidden; }
+.article-video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* ===== РАЗМЕР ШРИФТА ===== */
+.font-controls { position: fixed; right: 16px; bottom: 80px; z-index: 300; display: flex; flex-direction: column; gap: 6px; }
+.font-controls button { width: 42px; height: 42px; border: 1px solid var(--accent); border-radius: 3px; background: var(--bg-row); color: var(--accent); font-family: var(--mono); font-size: 15px; font-weight: 700; cursor: pointer; transition: border-color .15s; }
+.font-controls button:hover { border-color: var(--accent); }
+body.fs-1 .article-body, body.fs-1 .article-lead { font-size: 15px; }
+body.fs-3 .article-body, body.fs-3 .article-lead { font-size: 19px; }
+body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
+
+/* ===== ПОДСКАЗКА О КНОПКАХ ШРИФТА ===== */
+.font-toast {
+  position: fixed; right: 74px; bottom: 84px; z-index: 300;
+  background: var(--bg-raised, #22262e); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 10px 34px 10px 14px; color: var(--text);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,.45);
+  transform: translateX(120%); opacity: 0;
+  transition: transform .4s ease, opacity .4s ease;
+}
+.font-toast.show { transform: translateX(0); opacity: 1; }
+.font-toast__close {
+  position: absolute; top: 2px; right: 4px; width: 24px; height: 24px;
+  border: none; background: none; color: var(--text-dim);
+  font-size: 17px; line-height: 22px; cursor: pointer; padding: 0;
+}
+.font-toast__close:hover { color: var(--accent); }`;
+
+// Скрипты статьи: «Читайте также» по региону + связка статей в тексте + размер шрифта
+const RELATED_JS = `
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof news === 'undefined') return;
+      var grid = document.getElementById('relatedGrid');
+      if (grid) {
+        var here = location.pathname.split('/').pop();
+        var rnRegion = '__RN_REGION__';
+        var pool = news.filter(function (n) {
+          return n.link && n.link.replace('news/', '') !== here;
+        });
+        var list = rnRegion
+          ? pool.filter(function (n) { return n.region === rnRegion; })
+          : [];
+        pool.forEach(function (n) {
+          if (list.length >= 4) return;
+          if (list.indexOf(n) === -1) list.push(n);
+        });
+        list = list.slice(0, 4);
+        grid.innerHTML = list.map(function (n) {
+          var meta = n.cat + (n.region ? ' · ' + n.region : '') + ' · ' + n.date;
+          return '<a class="rel-item" href="' + n.link.replace('news/', '') + '">' +
+            '<span class="rel-time">' + meta + '</span>' +
+            '<span class="rel-title">' + n.title + '</span></a>';
+        }).join('');
+      }
+    });
+
+    // ===== РАЗМЕР ШРИФТА =====
+    (function () {
+      var KEY = 'rnFontSize';
+      var CLS = ['fs-1', '', 'fs-3', 'fs-4'];
+      var i = 1;
+      try {
+        var saved = parseInt(localStorage.getItem(KEY), 10);
+        if (saved >= 0 && saved <= 3) i = saved;
+      } catch (e) {}
+      function apply() {
+        CLS.forEach(function (c) { if (c) document.body.classList.remove(c); });
+        if (CLS[i]) document.body.classList.add(CLS[i]);
+      }
+      var down = document.getElementById('fsDown');
+      var up = document.getElementById('fsUp');
+      if (down) down.addEventListener('click', function () {
+        if (i > 0) { i--; apply(); try { localStorage.setItem(KEY, String(i)); } catch (e) {} }
+      });
+      if (up) up.addEventListener('click', function () {
+        if (i < CLS.length - 1) { i++; apply(); try { localStorage.setItem(KEY, String(i)); } catch (e) {} }
+      });
+      apply();
+    })();
+  `;
+
+// Подсказка о кнопках шрифта: показывается один раз, прячется по крестику
+const FONT_TOAST_JS = `
+    (function () {
+      var KEY = 'rnFontToastSeen';
+      var seen = false;
+      try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (seen) return;
+      var toast = document.getElementById('fontToast');
+      if (!toast) return;
+      setTimeout(function () { toast.classList.add('show'); }, 600);
+      document.getElementById('fontToastClose').addEventListener('click', function () {
+        toast.classList.remove('show');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      });
+    })();
+  `;
+
+const translitMap = {
+  'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y',
+  'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+  'х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',
+  ' ':'-','_':'-','«':'','»':'','"':'',"'":'',':':'',',':'','.':'-','!':'','?':'','(':'',
+  ')':'','/':'-'
+};
+// Все виды дефисов, тире и похожих символов -> обычный дефис
+const DASHES = /[\u00AD\u2010\u2011\u2012\u2013\u2014\u2015\u2212\u2215\uFE58\uFE63\uFF0D]/g;
+
+function translit(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(DASHES, '-')
+    .split('').map(c => translitMap[c] !== undefined ? translitMap[c] : c).join('')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+function checkSlug(raw) {
+  const cleaned = translit(raw);
+  if (!cleaned) return 'Slug пустой: в имени файла нет букв или цифр';
+  if (cleaned.length > 80) return 'Slug длиннее 80 символов — URL будет обрезан в поиске и мессенджерах';
+  if (/^[-]|[-]$|[-]{2,}/.test(cleaned)) return 'Slug начинается/заканчивается дефисом или содержит двойные';
+  if (/[а-яё\u2010-\u2015\u00AD]/i.test(raw)) return 'В имени файла были кириллица или спецдефисы — slug приведён к транслиту';
+  return '';
+}
+
+// Ссылки на страницы категорий (для хлебных крошек)
+const CAT_LINKS = {
+  'В России':'v-rossii.html',
+  'В мире':'v-mire.html',
+  'Экономика':'ekonomika.html',
+  'Спорт':'sport.html',
+  'Культура':'kultura.html',
+  'Армия':'armiya.html',
+  'Происшествия':'proisshestviya.html',
+  'Общество':'obshestvo.html',
+  'Наука':'nauka.html',
+  'Технологии':'tehnologii.html',
+  'Шоу-бизнес':'shou-biznes.html',
+  'Авто':'avto.html',
+  'Здоровье':'zdorove.html'
+};
+// Классы цветов для плашек рубрик
+const CAT_CLASSES = {
+  'В России':'c-ru',
+  'В мире':'c-world',
+  'Экономика':'c-econ',
+  'Спорт':'c-sport',
+  'Культура':'c-cult',
+  'Армия':'c-army',
+  'Происшествия':'c-incident',
+  'Общество':'c-society',
+  'Наука':'c-science',
+  'Технологии':'c-tech',
+  'Шоу-бизнес':'c-show',
+  'Авто':'c-auto',
+  'Здоровье':'c-health'
+};
+// Автор по умолчанию для каждой рубрики
+const CAT_AUTHORS = {
+  'В России':'Дмитрий Мусиенко',
+  'В мире':'Алексей Резаев',
+  'Экономика':'Татьяна Сергеева',
+  'Спорт':'Андрей Грунский',
+  'Культура':'Елена Соколенко',
+  'Армия':'Юлия Семененкова',
+  'Происшествия':'Дмитрий Мусиенко',
+  'Общество':'Ирина Мусиенко',
+  'Наука':'Анна Стремоухова',
+  'Технологии':'Игорь Тангрибердиев',
+  'Шоу-бизнес':'Елена Куриная',
+  'Авто':'Илья Жолобов',
+  'Здоровье':'Виктория Мусиенко'
+};
+const AUTHOR_PHOTOS = {
+  'Дмитрий Мусиенко':'/img/authors/musienko.jpg',
+  'Юлия Семененкова':'/img/authors/semenenkova.jpg',
+  'Алексей Резаев':'/img/authors/rezaev.jpg',
+  'Татьяна Сергеева':'/img/authors/sergeeva.jpg',
+  'Андрей Грунский':'/img/authors/grunskiy.jpg',
+  'Елена Соколенко':'/img/authors/e-sokolenko.jpg',
+  'Ирина Мусиенко':'/img/authors/i-musienko.jpg',
+  'Анна Стремоухова':'/img/authors/stremouhova.jpg',
+  'Игорь Тангрибердиев':'/img/authors/tangriberdiev.jpg',
+  'Елена Куриная':'/img/authors/kurinaya.jpg',
+  'Илья Жолобов':'/img/authors/zholobov.jpg',
+  'Виктория Мусиенко':'/img/authors/v-musienko.jpg'
+};
+
+// РЕГИОН: список регионов России (отсортированный)
+const REGIONS = [
+  'Без области',
+  'Адыгея (Республика Адыгея)',
+  'Алтай (Республика Алтай)',
+  'Алтайский край',
+  'Амурская область',
+  'Архангельская область',
+  'Астраханская область',
+  'Башкортостан (Республика Башкортостан)',
+  'Белгородская область',
+  'Брянская область',
+  'Бурятия (Республика Бурятия)',
+  'Владимирская область',
+  'Волгоградская область',
+  'Вологодская область',
+  'Воронежская область',
+  'Дагестан (Республика Дагестан)',
+  'Донецкая Народная Республика',
+  'Еврейская автономная область',
+  'Забайкальский край',
+  'Запорожская область',
+  'Ивановская область',
+  'Ингушетия (Республика Ингушетия)',
+  'Иркутская область',
+  'Кабардино-Балкарская Республика',
+  'Калининградская область',
+  'Калмыкия (Республика Калмыкия)',
+  'Калужская область',
+  'Камчатский край',
+  'Карачаево-Черкесская Республика',
+  'Карелия (Республика Карелия)',
+  'Кемеровская область — Кузбасс',
+  'Кировская область',
+  'Коми (Республика Коми)',
+  'Костромская область',
+  'Крым (Республика Крым)',
+  'Краснодарский край',
+  'Красноярский край',
+  'Курганская область',
+  'Курская область',
+  'Ленинградская область',
+  'Липецкая область',
+  'Луганская Народная Республика',
+  'Магаданская область',
+  'Марий Эл (Республика Марий Эл)',
+  'Москва',
+  'Московская область',
+  'Мурманская область',
+  'Мордовия (Республика Мордовия)',
+  'Ненецкий автономный округ',
+  'Нижегородская область',
+  'Новгородская область',
+  'Новосибирская область',
+  'Омская область',
+  'Оренбургская область',
+  'Орловская область',
+  'Пензенская область',
+  'Пермский край',
+  'Приморский край',
+  'Псковская область',
+  'Ростовская область',
+  'Рязанская область',
+  'Саха (Якутия) (Республика Саха (Якутия))',
+  'Самарская область',
+  'Санкт-Петербург',
+  'Саратовская область',
+  'Сахалинская область',
+  'Свердловская область',
+  'Северная Осетия — Алания (Республика Северная Осетия — Алания)',
+  'Севастополь',
+  'Смоленская область',
+  'Ставропольский край',
+  'Тамбовская область',
+  'Татарстан (Республика Татарстан)',
+  'Тверская область',
+  'Томская область',
+  'Тульская область',
+  'Тыва (Республика Тыва)',
+  'Тюменская область',
+  'Удмуртская Республика',
+  'Ульяновская область',
+  'Хабаровский край',
+  'Хакасия (Республика Хакасия)',
+  'Ханты-Мансийский автономный округ — Югра',
+  'Херсонская область',
+  'Челябинская область',
+  'Чеченская Республика',
+  'Чувашская Республика',
+  'Чукотский автономный округ',
+  'Ямало-Ненецкий автономный округ',
+  'Ярославская область'
+];
+// РЕГИОН: заполнение скрытого списка при загрузке
+const regionSelect = document.getElementById('region');
+regionSelect.innerHTML = REGIONS.map(r => '<option>' + r + '</option>').join('');
+
+const regionSearch = document.getElementById('regionSearch');
+const regionList = document.getElementById('regionList');
+
+// Показ отфильтрованного списка под полем поиска
+function regionShowList(query) {
+  const q = (query || '').trim().toLowerCase();
+  const matches = REGIONS.filter(r => !q || r.toLowerCase().includes(q));
+  regionList.innerHTML = '';
+  if (!matches.length) {
+    regionList.innerHTML = '<div class="region-item none">Ничего не найдено</div>';
+  } else {
+    matches.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'region-item';
+      div.textContent = r;
+      div.onclick = () => regionPick(r);
+      regionList.appendChild(div);
+    });
+  }
+  regionList.classList.add('open');
+}
+
+// Выбор области: пишем в скрытый select и синхронизируем поле поиска
+function regionPick(r) {
+  regionSelect.value = r;
+  regionSearch.value = (r === 'Без области') ? '' : r;
+  regionList.classList.remove('open');
+  regionSearch.blur();
+  updateAll();
+}
+
+// Синхронизация поля поиска с черновиком
+function regionSyncInput() {
+  const v = regionSelect.value;
+  regionSearch.value = (v && v !== 'Без области') ? v : '';
+}
+
+regionSearch.addEventListener('input', () => regionShowList(regionSearch.value));
+regionSearch.addEventListener('focus', () => regionShowList(regionSearch.value));
+
+regionSearch.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const first = regionList.querySelector('.region-item:not(.none)');
+    if (first) regionPick(first.textContent);
+  }
+  if (e.key === 'Escape') { regionList.classList.remove('open'); regionSearch.blur(); }
+});
+
+// При уходе с поля: закрыть список; если текст стёрт — сбросить область
+regionSearch.addEventListener('blur', () => {
+  setTimeout(() => {
+    regionList.classList.remove('open');
+    if (!regionSearch.value.trim() && regionSelect.value !== 'Без области') {
+      regionPick('Без области');
+    }
+  }, 150);
+});
+
+function mdToHtml(md) {
+  if (!md) return '';
+  let lines = md.split('\n');
+  let html = '';
+  let inList = false;
+  let listTag = 'ul';
+  const closeList = () => { if (inList) { html += '</' + listTag + '>\n'; inList = false; } };
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    if (line.trim() === '') { closeList(); continue; }
+    // Разделительная линия: --- или ***
+    if (line.trim() === '---' || line.trim() === '***') { closeList(); html += '<hr>\n'; continue; }
+    if (line.startsWith('### ')) { closeList(); html += '<h3>' + inline(line.slice(4)) + '</h3>\n'; continue; }
+    if (line.startsWith('## ')) { closeList(); html += '<h2>' + inline(line.slice(3)) + '</h2>\n'; continue; }
+    if (line.startsWith('> ')) { closeList(); html += '<blockquote>' + inline(line.slice(2)) + '</blockquote>\n'; continue; }
+    let imgMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
+    if (imgMatch) { closeList(); html += '<figure><img src="' + imgMatch[2] + '" alt="' + imgMatch[1] + '" loading="lazy"><figcaption>' + imgMatch[1] + '</figcaption></figure>\n'; continue; }
+    // Маркированный список
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      if (!inList || listTag !== 'ul') { closeList(); html += '<ul>\n'; inList = true; listTag = 'ul'; }
+      html += '<li>' + inline(line.slice(2)) + '</li>\n'; continue;
+    }
+    // Нумерованный список: 1. 2. 3.
+    let numMatch = line.match(/^\d+\.\s+(.*)$/);
+    if (numMatch) {
+      if (!inList || listTag !== 'ol') { closeList(); html += '<ol>\n'; inList = true; listTag = 'ol'; }
+      html += '<li>' + inline(numMatch[1]) + '</li>\n'; continue;
+    }
+    closeList();
+    html += '<p>' + inline(line) + '</p>\n';
+  }
+  closeList();
+  return html;
+}
+
+function inline(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<u>$1</u>')
+    .replace(/~~(.+?)~~/g, '<s>$1</s>')
+    .replace(/==(.+?)==/g, '<mark>$1</mark>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
+    .replace(/`(.+?)`/g, '<code>$1</code>');
+}
+
+function esc(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function jsonEsc(s) {
+  if (!s) return '';
+  return s.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n');
+}
+
+function jsEsc(s) {
+  if (!s) return '';
+  return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
+}
+
+// Чистка текста: сжимает пробелы и переводы строк, обрезает края
+function clean(s) {
+  if (!s) return '';
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function readingTime(text) {
+  if (!text || !text.trim()) return 1;
+  const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+  return Math.max(1, Math.ceil(words / 250));
+}
+
+// УМНАЯ ДАТА: подставляется один раз при открытии формы и не меняется,
+// пока вы пишете. Статья, которую готовят 40 минут, получает время НАЧАЛА работы.
+function setDefaultDate() {
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const parts = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const get = t => parts.find(p => p.type === t).value;
+  document.getElementById('date').value = get('day') + ' ' + months[+get('month') - 1] + ' ' + get('year') + ', ' + get('hour') + ':' + get('minute');
+}
+
+// «31 октября 2026, 13:35» -> «2026-10-31T13:35:00+03:00»
+function toIsoDate(s) {
+  const months = { 'января':1,'февраля':2,'марта':3,'апреля':4,'мая':5,'июня':6,
+                   'июля':7,'августа':8,'сентября':9,'октября':10,'ноября':11,'декабря':12 };
+  const m = (s || '').match(/(\d{1,2})\s+([а-яё]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})/i);
+  if (!m) return '';
+  const mon = months[m[2].toLowerCase()];
+  if (!mon) return '';
+  const p2 = x => String(x).padStart(2, '0');
+  return m[3] + '-' + p2(mon) + '-' + p2(+m[1]) + 'T' + p2(+m[4]) + ':' + m[5] + ':00+03:00';
+}
+
+// Блок автора: круглое фото слева от имени, если фото нет — серая иконка человека
+function authorMeta(author) {
+  const ph = AUTHOR_PHOTOS[author];
+  const imgTag = ph ? '<img src="' + ph + '" alt="' + esc(author) + '" onerror="this.remove()">' : '';
+  const stub = '<span class="author-photo">'
+    + '<svg viewBox="0 0 24 24" width="15" height="15" fill="#6a6f78" aria-hidden="true">'
+    + '<circle cx="12" cy="8.2" r="4.2"/>'
+    + '<path d="M3.6 21c.4-4.2 4-6.6 8.4-6.6s8 2.4 8.4 6.6z"/>'
+    + '</svg>' + imgTag + '</span>';
+  return '        ' + stub + '\n';
+}
+function normalizeImg(img) {
+  if (!img) return '';
+  img = img.trim();
+  if (/^https?:\/\//i.test(img)) return img;   // полный адрес — не трогаем
+  if (img.startsWith('/')) return img;
+  if (img.includes('/')) return '/' + img;
+  return '/img/' + img;
+}
+
+// Абсолютный адрес для og:image и JSON-LD
+function absImg(img, baseUrl) {
+  if (!img) return '';
+  if (/^https?:\/\//i.test(img)) return img;
+  return baseUrl + img;
+}
+
+// Плеер для поля «ВИДЕО ИЗ ВКОНТАКТЕ»: принимает и ссылку, и готовый код встраивания
+function buildVideoBlock(v) {
+  if (!v) return '';
+  v = v.trim();
+  if (/<iframe/i.test(v)) {
+    return '<div class="article-video">' + v + '</div>\n';
+  }
+  const m = v.match(/(?:https?:\/\/)?(?:www\.)?(?:vk\.com|vk\.ru|vkvideo\.ru)\/(?:video|clip)(-?\d+)_(\d+)/);
+  if (!m) return '';
+  return '<div class="article-video">'
+    + '<iframe src="https://vk.com/video_ext.php?oid=' + m[1] + '&id=' + m[2] + '&hd=2"'
+    + ' loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"'
+    + ' allowfullscreen frameborder="0"></iframe>'
+    + '</div>\n';
+}
+
+// Фикс прокрутки: запоминаем позицию страницы до обновления блоков кода
+// и возвращаем её обратно — клик по кнопке больше не уводит вниз.
+function saveScroll() { return window.scrollY || 0; }
+function restoreScroll(y) { window.scrollTo(0, y); }
+
+// РЕГИОН: чтение выбранной области
+function regionValue() {
+  const v = document.getElementById('region').value;
+  return (v && v !== 'Без области') ? v : '';
+}
+// РЕГИОН: региональный автор. Если у области есть свой корреспондент — он главнее рубрики
+function authorFor(cat, regionName) {
+  if (regionName === 'Санкт-Петербург') return 'Юлия Семененкова';
+  if (regionName === 'Ленинградская область') return 'Юлия Семененкова';
+  return CAT_AUTHORS[cat] || 'Редакция Ракурс News';
+}
+// ================= ОБЩИЙ ОБРАБОТЧИК: генерация + счётчики + черновик + предпросмотр =================
+let previewTimer = null;
+
+function updateAll() {
+  updateOutput();
+  updateCounters();
+  updateFileLabel();
+  saveDraft();
+  schedulePreview();
+}
+
+// Счётчики SEO-полей
+function counterOf(id, max) {
+  const n = document.getElementById(id).value.length;
+  const el = document.getElementById('c_' + id);
+  if (!el) return;
+  el.textContent = n + ' / ' + max + ' символов' + (n > max ? ' — сократите' : '');
+  el.className = 'counter' + (n === 0 ? '' : (n <= max ? ' ok' : ' over'));
+}
+function updateCounters() {
+  counterOf('title', 90);
+  counterOf('excerpt', 160);
+}
+
+// Имя файла статьи — показывается у Шага 1, чтобы один раз скопировать на GitHub
+function updateFileLabel() {
+  const raw = document.getElementById('filename').value || 'article';
+  const slug = translit(raw);
+  document.getElementById('fileLabel').textContent = 'news/' + slug + '.html';
+  const warn = document.getElementById('slugWarning');
+  const msg = checkSlug(raw);
+  if (warn) {
+    warn.textContent = msg ? '⚠ ' + msg : '';
+    warn.style.display = msg ? 'block' : 'none';
+    warn.className = 'counter' + (msg ? ' over' : '');
+  }
+}
+function copyFilename(btn) {
+  copyText(document.getElementById('fileLabel').textContent,
+    () => showCopied(btn, true), () => showCopied(btn, false));
+}
+
+// ================= АВТОСОХРАНЕНИЕ ЧЕРНОВИКА =================
+function saveDraft() {
+  try {
+    sessionStorage.setItem('rn_slug', document.getElementById('filename').value);
+    localStorage.setItem('rn_draft', JSON.stringify({
+      title: document.getElementById('title').value,
+      cat: document.getElementById('cat').value,
+      region: document.getElementById('region').value,
+      img: document.getElementById('img').value,
+      video: document.getElementById('video').value,
+      excerpt: document.getElementById('excerpt').value,
+      content: document.getElementById('content').value,
+      liveFlag: document.getElementById('liveFlag').checked,
+      urgentFlag: document.getElementById('urgentFlag').checked,
+      heroFlag: document.getElementById('heroFlag').checked
+    }));
+  } catch (e) {}
+}
+function loadDraft() {
+  let d;
+  try { d = JSON.parse(localStorage.getItem('rn_draft')); } catch (e) { return; }
+  if (!d) return;
+  document.getElementById('filename').value = sessionStorage.getItem('rn_slug') || '';
+  document.getElementById('title').value = d.title || '';
+  if (d.cat) document.getElementById('cat').value = d.cat;
+  document.getElementById('img').value = d.img || '';
+  document.getElementById('video').value = d.video || '';
+  document.getElementById('excerpt').value = d.excerpt || '';
+  document.getElementById('content').value = d.content || '';
+  document.getElementById('liveFlag').checked = !!d.liveFlag;
+  document.getElementById('urgentFlag').checked = !!d.urgentFlag;
+  document.getElementById('heroFlag').checked = !!d.heroFlag;
+}
+function clearDraft() {
+  if (!confirm('Очистить форму и удалить черновик? Несохранённый текст пропадёт.')) return;
+  try { localStorage.removeItem('rn_draft'); sessionStorage.removeItem('rn_slug'); } catch (e) {}
+  location.reload();
+}
+
+// ================= ЖИВОЙ ПРЕДПРОСМОТР =================
+function togglePreview(btn) {
+  const f = document.getElementById('previewFrame');
+  const hiding = !f.hidden;
+  f.hidden = hiding;
+  btn.textContent = hiding ? 'Показать предпросмотр' : 'Скрыть предпросмотр';
+  if (!hiding) buildPreview();
+}
+function schedulePreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    if (!document.getElementById('previewFrame').hidden) buildPreview();
+  }, 350);
+}
+function buildPreview() {
+  const title = clean(document.getElementById('title').value) || 'Заголовок статьи';
+  const cat = document.getElementById('cat').value;
+  const regionName = regionValue();
+  const excerpt = clean(document.getElementById('excerpt').value);
+  const img = normalizeImg(document.getElementById('img').value || '') || '/img/no-photo.jpg';
+  const videoBlock = buildVideoBlock(document.getElementById('video').value || '');
+  const contentHtml = mdToHtml(document.getElementById('content').value || '');
+  const rt = readingTime(document.getElementById('content').value || '');
+  const date = document.getElementById('date').value;
+  const author = authorFor(cat, regionName);
+  const coverBlock = img
+    ? '<div class="article-cover"><img src="' + esc(img) + '" alt="' + esc(title) + '"></div>' : '';
+  const doc = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">'
+    + '<style>' + ARTICLE_CSS + '</style></head><body>'
+    + '<div class="font-controls"><button id="fsUp" type="button" aria-label="Увеличить шрифт">A+</button><button id="fsDown" type="button" aria-label="Уменьшить шрифт">A−</button></div>'
+    + '<div class="font-toast" id="fontToast"><button class="font-toast__close" id="fontToastClose" type="button" aria-label="Закрыть">×</button>Изменить размер шрифта</div>'
+    + '<div class="breadcrumbs"><a>Главная</a><span>/</span><span>' + esc(cat) + '</span>'
+    + (regionName ? '<span class="region-badge">' + esc(regionName) + '</span>' : '')
+    + '</div>'
+    + '<article class="article">'
+    + '<div class="article-header">'
+    + '<h1 class="article-title">' + esc(title) + '</h1>'
+    + (excerpt ? '<p class="article-lead">' + esc(excerpt) + '</p>' : '')
+    + '<div class="article-meta">' + esc(author) + '<span class="article-dot">·</span>'
+    + '⏱ ' + rt + ' мин чтения<span class="article-dot">·</span>' + esc(date) + '</div>'
+    + '</div>'
+    + coverBlock + videoBlock
+    + '<div class="article-body">' + contentHtml + '</div>'
+    + '</article>'
+    + '<footer class="footer">© 2026 Ракурс News</footer>'
+    + '<script>(function(){var KEY="rnFontSize";var CLS=["fs-1","","fs-3","fs-4"];var i=1;try{var s=parseInt(localStorage.getItem(KEY),10);if(s>=0&&s<=3)i=s;}catch(e){}function apply(){CLS.forEach(function(c){if(c)document.body.classList.remove(c);});if(CLS[i])document.body.classList.add(CLS[i]);}var d=document.getElementById("fsDown"),u=document.getElementById("fsUp");if(d)d.addEventListener("click",function(){if(i>0){i--;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});if(u)u.addEventListener("click",function(){if(i<CLS.length-1){i++;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});apply();})();' + FONT_TOAST_JS + CL_SCRIPT
+    + '</body></html>';
+  const f = document.getElementById('previewFrame');
+  f.onload = function () {
+    try {
+      f.style.height = (f.contentDocument.body.scrollHeight + 40) + 'px';
+    } catch (e) {}
+  };
+  f.srcdoc = doc;
+}
+
+function updateOutput() {
+  const filename = (document.getElementById('filename').value || 'article').trim();
+  const title = clean(document.getElementById('title').value);
+  const cat = document.getElementById('cat').value;
+  const regionName = regionValue();
+  const date = clean(document.getElementById('date').value);
+  const author = authorFor(cat, regionName);
+  const img = normalizeImg(document.getElementById('img').value || '') || '/img/no-photo.jpg';
+  const excerpt = clean(document.getElementById('excerpt').value);
+  const excerptBlock = excerpt
+    ? '      <p class="article-lead">' + esc(excerpt) + '</p>\n'
+    : '';
+  const content = document.getElementById('content').value || '';
+  const liveFlag = document.getElementById('liveFlag').checked;
+  const urgentFlag = document.getElementById('urgentFlag').checked;
+  const heroFlag = document.getElementById('heroFlag').checked;
+  const slug = translit(filename);
+
+  const rt = readingTime(content);
+  document.getElementById('readtime').textContent = '⏱ ' + rt + ' мин чтения';
+
+  const articleHtml = mdToHtml(content);
+  const videoBlock = buildVideoBlock(document.getElementById('video').value || '');
+  const baseUrl = 'https://rakurs-news.github.io';
+  const articleUrl = baseUrl + '/news/' + slug + '.html';
+  const isoDate = toIsoDate(date);
+  const catLink = CAT_LINKS[cat] || '';
+
+  // Обложка и мета-теги картинки — только если фото указано
+  const ogImg = absImg(img, baseUrl);
+  const coverBlock = img
+    ? '    <div class="article-cover">\n'
+      + '      <img src="' + img + '" alt="' + esc(title) + '">\n'
+      + '    </div>\n'
+    : '';
+
+  const htmlFile = '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
+    + '  <meta charset="UTF-8">\n'
+    + '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+    + '  <title>' + esc(title) + ' — Ракурс News</title>\n'
+    + '  <meta name="description" content="' + esc(excerpt) + '">\n'
+    + '  <meta name="author" content="' + esc(author) + '">\n'
+    + '  <meta property="og:type" content="article">\n'
+    + '  <meta property="og:site_name" content="Ракурс News">\n'
+    + '  <meta property="article:published_time" content="' + isoDate + '">\n'
+    + '  <meta property="og:title" content="' + esc(title) + '">\n'
+    + '  <meta property="og:description" content="' + esc(excerpt) + '">\n'
+    + (ogImg ? '  <meta property="og:image" content="' + esc(ogImg) + '">\n' : '')
+    + '  <meta property="og:url" content="' + articleUrl + '">\n'
+    + '  <meta name="twitter:card" content="summary_large_image">\n'
+    + '  <meta name="twitter:title" content="' + esc(title) + '">\n'
+    + '  <meta name="twitter:description" content="' + esc(excerpt) + '">\n'
+    + (ogImg ? '  <meta name="twitter:image" content="' + esc(ogImg) + '">\n' : '')
+    + '  <link rel="canonical" href="' + articleUrl + '">\n'
+    + '  <link rel="icon" href="/img/logo.png">\n'
+    + '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    + '  <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">\n'
+
+    + '  <script type="application/ld+json">\n'
+    + '  {\n'
+    + '    "@context": "https://schema.org",\n'
+    + '    "@type": "NewsArticle",\n'
+    + '    "headline": "' + jsonEsc(title) + '",\n'
+    + '    "description": "' + jsonEsc(excerpt) + '",\n'
+    + '    "image": ["' + (ogImg || baseUrl + '/img/og-cover.jpg') + '"],\n'
+    + '    "datePublished": "' + isoDate + '",\n'
+    + '    "dateModified": "' + isoDate + '",\n'
+    + '    "articleSection": "' + jsonEsc(cat) + '",\n'
+    + (regionName ? '    "contentLocation": { "@type": "Place", "name": "' + jsonEsc(regionName) + '" },\n' : '')
+    + '    "inLanguage": "ru",\n'
+    + '    "author": { "@type": "Person", "name": "' + jsonEsc(author) + '" },\n'
+    + '    "publisher": { "@type": "Organization", "name": "Ракурс News", "logo": { "@type": "ImageObject", "url": "' + baseUrl + '/img/logo.png" } },\n'
+    + '    "mainEntityOfPage": "' + articleUrl + '"\n'
+    + '  }\n'
+    + '  ' + CL_SCRIPT + '\n'
+    + '  <!-- Сайт как источник: имя, домен и поиск по сайту -->\n'
+    + '  <script type="application/ld+json">\n'
+    + '  {\n'
+    + '    "@context": "https://schema.org",\n'
+    + '    "@type": "WebSite",\n'
+    + '    "name": "Ракурс News",\n'
+    + '    "alternateName": "Ракурс News — происшествия в России и мире",\n'
+    + '    "url": "https://rakurs-news.github.io/",\n'
+    + '    "potentialAction": {\n'
+    + '      "@type": "SearchAction",\n'
+    + '      "target": "https://rakurs-news.github.io/?q={search_term_string}",\n'
+    + '      "query-input": "required name=search_term_string"\n'
+    + '    }\n'
+    + '  }\n'
+    + '  ' + CL_SCRIPT + '\n'
+    + '  <style>\n'
+    + ARTICLE_CSS + '\n'
+    + '  ' + CL_STYLE + '\n'
+    + '  <!-- Yandex.Metrika counter -->\n'
+    + '  <script type="text/javascript">\n'
+    + "    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114055466', 'ym');\n"
+    + "    ym(114055466, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:\"dataLayer\", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});\n"
+    + '  ' + CL_SCRIPT + '\n'
+    + '  <noscript><div><img src="https://mc.yandex.ru/watch/114055466" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
+    + '  <!-- /Yandex.Metrika counter -->\n'
+    + '</head>\n'
+    + '<body>\n'
+    + '  <header class="header">\n'
+    + '    <div class="header-inner">\n'
+    + '      <a href="' + baseUrl + '" class="logo" aria-label="Ракурс News — на главную">\n'
+    + '        <img src="/img/logo.png" alt="Ракурс News" width="100" height="30">\n'
+    + '      </a>\n'
+    + '      <div class="brand">РАКУРС <em>NEWS</em></div>\n'
+    + '      <div class="header-clock"></div>\n'
+    + '    </div>\n'
+    + '  </header>\n'
+    + '  <div class="font-controls">\n'
+    + '    <button id="fsUp" type="button" aria-label="Увеличить шрифт">A+</button>\n'
+    + '    <button id="fsDown" type="button" aria-label="Уменьшить шрифт">A−</button>\n'
+    + '  </div>\n'
+    + '  <div class="font-toast" id="fontToast"><button class="font-toast__close" id="fontToastClose" type="button" aria-label="Закрыть">×</button>Изменить размер шрифта</div>\n'
+    + '  <div class="breadcrumbs">\n'
+    + '    <a href="' + baseUrl + '">Главная</a>\n'
+    + '    <span>/</span>\n'
+    + (catLink
+        ? '    <a href="' + baseUrl + '/' + catLink + '">' + esc(cat) + '</a>\n'
+        : '    <span>' + esc(cat) + '</span>\n')
+    // РЕГИОН: плашка кликабельна — ведёт на карту новостей с фильтром по региону
+    + (regionName
+        ? '    <a class="region-badge" href="' + baseUrl + '/karta-novostey.html?region=' + encodeURIComponent(regionName) + '" title="Все новости региона: ' + esc(regionName) + '">' + esc(regionName) + '</a>\n'
+        : '')
+    + '  </div>\n'
+    + '  <article class="article">\n'
+    + '    <div class="article-header">\n'
+    + '      <h1 class="article-title">' + esc(title) + '</h1>\n'
+    + excerptBlock
+    + '      <div class="article-meta">\n'
+    + authorMeta(author)
+    + '        ' + esc(author) + '\n'
+    + '        <span class="article-dot">·</span>\n'
+    + '        ⏱ ' + rt + ' мин чтения\n'
+    + '        <span class="article-dot">·</span>\n'
+    + '        ' + esc(date) + '\n'
+    + '        <span class="article-dot">·</span>\n'
+    + '        <span class="views"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num"></span></span>\n'
+    + '      </div>\n'
+    + '    </div>\n'
+
+    + coverBlock
+    + videoBlock
+    + '    <div class="article-body">\n'
+    + articleHtml
+    + '    </div>\n'
+    + '    <p style="font-weight:700; font-size:18px; margin:0 0 28px; padding-top:4px;">Подпишитесь на Ракурс News в <a href="https://t.me/rakurs_news_russia" target="_blank" rel="noopener" style="color:#d63a2f;">Телеграм</a></p>\n'
+    + '<!-- Кнопки Поделиться -->\n'
+    + '<div class="rn-share">\n'
+    + '  <div class="rn-share__head"><span class="rn-share__label">Поделиться</span><span class="rn-share__line"></span></div>\n'
+    + '  <div class="rn-share__row">\n'
+    + '    <a class="rn-share__btn" data-net="tg" href="#" target="_blank" rel="noopener" aria-label="Поделиться в Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.4L2.7 10.1c-1 .4-1 1.8.1 2.1l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.5 3.3c.8.6 1.9.2 2.1-.8l1.9-14.6zM8.5 13.1l9.4-5.9c.2-.1.4.2.2.3l-7.6 7-.3 3-1.7-4.4z"/></svg><span>Telegram</span></a>\n'
+    + '    <a class="rn-share__btn" data-net="vk" href="#" target="_blank" rel="noopener" aria-label="Поделиться во ВКонтакте"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 18.3c-6.4 0-10-4.4-10.2-11.6h3.2c.1 5.2 2.4 7.4 4.2 7.9V6.7h3v4.5c1.8-.2 3.6-2.2 4.2-4.5h3c-.5 2.8-2.5 4.8-3.9 5.6 1.4.7 3.7 2.4 4.6 6h-3.3c-.7-2.2-2.5-3.9-4.6-4.1v4.1H13z"/></svg><span>ВКонтакте</span></a>\n'
+    + '    <a class="rn-share__btn" data-net="wa" href="#" target="_blank" rel="noopener" aria-label="Поделиться в WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.3 0 .5l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.1z"/></svg><span>WhatsApp</span></a>\n'
+    + '    <button class="rn-share__btn rn-share__btn--copy" id="rnShareCopy" type="button" aria-label="Скопировать ссылку"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg><span>Ссылка</span></button>\n'
+    + '  </div>\n'
+    + '</div>\n'
+    + '<!-- Прогресс-бар чтения -->\n'
+    + '<div id="rnProgressBar"></div>\n'
+    + '<style>\n'
+    + '  .rn-share { margin: 28px 0 8px; }\n'
+    + '  .rn-share__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }\n'
+    + '  .rn-share__label { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8f929c; }\n'
+    + '  .rn-share__line { flex: 1; height: 1px; background: #2c3038; }\n'
+    + '  .rn-share__row { display: flex; flex-wrap: wrap; gap: 10px; }\n'
+    + '  .rn-share__btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #2c3038; border-radius: 3px; background: #1d2027; color: #e6e7ea; font-family: "PT Sans", Arial, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }\n'
+    + '  .rn-share__btn:hover { background: #22252e; }\n'
+    + '  .rn-share__btn[data-net="tg"]:hover { color: #229ED9; border-color: #229ED9; }\n'
+    + '  .rn-share__btn[data-net="vk"]:hover { color: #0077FF; border-color: #0077FF; }\n'
+    + '  .rn-share__btn[data-net="wa"]:hover { color: #25D366; border-color: #25D366; }\n'
+    + '  .rn-share__btn--copy:hover { color: #d63a2f; border-color: #d63a2f; }\n'
+    + '  .rn-share__btn--copied { color: #4caf7d !important; border-color: #4caf7d !important; }\n'
+    + '  #rnProgressBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: #d63a2f; z-index: 99999; transition: width .1s linear; }\n'
+    + CL_STYLE + '\n'
+    + '<script>\n'
+    + '(function () {\n'
+    + '  var bar = document.getElementById("rnProgressBar");\n'
+    + '  if (!bar) return;\n'
+    + '  function rnUpdateBar() {\n'
+    + '    var doc = document.documentElement;\n'
+    + '    var total = (doc.scrollHeight - window.innerHeight);\n'
+    + '    var progress = total > 0 ? (window.pageYOffset / total) * 100 : 0;\n'
+    + '    bar.style.width = Math.min(progress, 100) + "%";\n'
+    + '  }\n'
+    + '  window.addEventListener("scroll", rnUpdateBar, { passive: true });\n'
+    + '  window.addEventListener("resize", rnUpdateBar);\n'
+    + '  rnUpdateBar();\n'
+    + '})();\n'
+    + '(function () {\n'
+    + '  var url = location.href.split("#")[0];\n'
+    + '  var title = document.title;\n'
+    + '  var links = {\n'
+    + '    tg: "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title),\n'
+    + '    vk: "https://vk.com/share.php?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title),\n'
+    + '    wa: "https://wa.me/?text=" + encodeURIComponent(title + " — " + url)\n'
+    + '  };\n'
+    + '  document.querySelectorAll(".rn-share__btn[data-net]").forEach(function (a) {\n'
+    + '    a.href = links[a.getAttribute("data-net")] || "#";\n'
+    + '  });\n'
+    + '  var copyBtn = document.getElementById("rnShareCopy");\n'
+    + '  if (copyBtn) {\n'
+    + '    copyBtn.addEventListener("click", function () {\n'
+    + '      var label = copyBtn.querySelector("span");\n'
+    + '      var done = function () {\n'
+    + '        label.textContent = "Скопировано";\n'
+    + '        copyBtn.classList.add("rn-share__btn--copied");\n'
+    + '        setTimeout(function () {\n'
+    + '          label.textContent = "Ссылка";\n'
+    + '          copyBtn.classList.remove("rn-share__btn--copied");\n'
+    + '        }, 2000);\n'
+    + '      };\n'
+    + '      if (navigator.clipboard && navigator.clipboard.writeText) {\n'
+    + '        navigator.clipboard.writeText(url).then(done);\n'
+    + '      } else {\n'
+    + '        var t = document.createElement("textarea");\n'
+    + '        t.value = url; document.body.appendChild(t); t.select();\n'
+    + '        try { document.execCommand("copy"); done(); } catch (e) {}\n'
+    + '        document.body.removeChild(t);\n'
+    + '      }\n'
+    + '    });\n'
+    + '  }\n'
+    + '})();\n'
+    + CL_SCRIPT + '\n'
+
+    + '  </article>\n'
+    + '  <div class="related">\n'
+    + '    <h2>Читайте также</h2>\n'
+    + '    <div id="relatedGrid"></div>\n'
+    + '  </div>\n'
+    + '  <footer class="footer">\n'
+    + '    © 2026 Ракурс News — Актуальные новости происшествий\n'
+    + '  </footer>\n'
+    + '  <script src="/news-data.js">' + CL_SCRIPT + '\n'
+    + '  <script>\n'
+    // Регион статьи вшивается в скрипт при генерации: «Читайте также»
+    // сначала подбирает новости того же региона, затем добирает остальными.
+    + RELATED_JS.split('__RN_REGION__').join(jsEsc(regionName)) + '\n'
+    + FONT_TOAST_JS + '\n'
+    + '  ' + CL_SCRIPT + '\n'
+    + '  <script>\n'
+    + '    (function(){function t(){var el=document.querySelector(".header-clock");\n'
+    + '    if(!el)return;\n'
+    + '    el.textContent=new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Europe/Moscow"}).format(new Date())+" МСК";}\n'
+    + '    t();setInterval(t,1000);})();\n'
+    + '  ' + CL_SCRIPT + '\n'
+    + '  <script>\n'
+    + '    (function () {\n'
+    + '      var k = location.pathname.split("/").pop().replace(/\\.html$/, "");\n'
+    + '      if (!k) return;\n'
+    + '      fetch("/views.json?ts=" + Date.now())\n'
+    + '        .then(function (r) { return r.json(); })\n'
+    + '        .then(function (v) {\n'
+    + '          var el = document.querySelector(".views-num");\n'
+    + '          var n = v["/news/" + k + ".html"];\n'
+    + '          if (el && n) el.textContent = n;\n'
+    + '        })\n'
+    + '        .catch(function () {});\n'
+    + '    })();\n'
+    + '  ' + CL_SCRIPT + '\n'
+    + '</body>\n'
+    + '</html>';
+
+  document.getElementById('htmlOutput').textContent = htmlFile;
+
+  const jsCard = '  {\n'
+    + "    cat:'" + jsEsc(cat) + "',\n"
+    + (heroFlag ? "    hero:true,\n" : '')
+    + "    region:'" + jsEsc(regionName) + "',\n"
+    + "    title:'" + jsEsc(title) + "',\n"
+    + "    excerpt:'" + jsEsc(excerpt) + "',\n"
+    + "    img:'" + img + "',\n"
+    + "    video:'" + jsEsc(document.getElementById('video').value || '') + "',\n"
+    + "    date:'" + date + "',\n"
+    + (liveFlag ? "    live:true,\n" : '')
+    + (urgentFlag ? "    urgent:true,\n" : '')
+    + "    author:'" + jsEsc(author) + "',\n"
+    + "    link:'news/" + slug + ".html'\n"
+    + '  },';
+
+  document.getElementById('jsOutput').textContent = jsCard;
+}
+
+// ================= СКАЧИВАНИЕ ФАЙЛА СТАТЬИ =================
+function downloadHtml(btn) {
+  const slug = translit(document.getElementById('filename').value || 'article');
+  const text = document.getElementById('htmlOutput').textContent;
+  const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = slug + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  showCopied(btn, true);
+}
+
+// Показать результат на кнопке
+function showCopied(btn, ok) {
+  const old = btn.textContent;
+  btn.textContent = ok ? '✓ Готово!' : 'Не удалось';
+  setTimeout(() => { btn.textContent = old; }, 2000);
+}
+
+// Копирование с запасным механизмом на случай запрета буфера
+function copyText(text, ok, fail) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok, fail);
+  } else {
+    // старый способ: невидимое поле, выделение, копирование
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done ? ok() : fail();
+  }
+}
+
+function copyHtml(btn) {
+  if (!document.getElementById('filename').value.trim()) {
+    alert('Сначала впишите имя файла (slug) — сейчас статья сгенерируется как article.html');
+    document.getElementById('filename').focus();
+    return;
+  }
+  const text = document.getElementById('htmlOutput').textContent;
+  copyText(text,
+    () => showCopied(btn, true),
+    () => showCopied(btn, false));
+}
+
+function copyJs(btn) {
+  if (!document.getElementById('filename').value.trim()) {
+    alert('Сначала впишите имя файла (slug) — ссылка в карточке сейчас будет news/article.html');
+    document.getElementById('filename').focus();
+    return;
+  }
+  const text = document.getElementById('jsOutput').textContent;
+  copyText(text,
+    () => showCopied(btn, true),
+    () => showCopied(btn, false));
+}
+
+// Генерация slug из заголовка одной кнопкой: без цифр, только по клику
+function genSlug() {
+  const title = document.getElementById('title').value
+    .replace(/\d+/g, ' ')   // вырезаем цифры
+    .replace(/\s+/g, ' ')   // схлопываем лишние пробелы
+    .trim();
+  document.getElementById('filename').value = translit(title);
+  updateAll();
+}
+
+function addLink() {
+  const ta = document.getElementById('content');
+  const sc = saveScroll();
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  const sel = ta.value.substring(start, end);
+  const url = prompt('Адрес ссылки (с https://):', 'https://');
+  if (!url) { restoreScroll(sc); return; }
+  const text = sel || prompt('Текст ссылки:') || url;
+  const md = '[' + text + '](' + url + ')';
+  ta.value = ta.value.substring(0, start) + md + ta.value.substring(end);
+  ta.focus();
+  ta.setSelectionRange(start + md.length, start + md.length);
+  updateAll();
+  restoreScroll(sc);
+}
+
+function wrapText(before, after) {
+  const ta = document.getElementById('content');
+  const sc = saveScroll();
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  const text = ta.value.substring(start, end);
+  ta.value = ta.value.substring(0, start) + before + text + after + ta.value.substring(end);
+  ta.focus();
+  ta.setSelectionRange(start + before.length, end + before.length);
+  updateAll();
+  restoreScroll(sc);
+}
+
+function addPrefix(prefix) {
+  const ta = document.getElementById('content');
+  const sc = saveScroll();
+  const start = ta.selectionStart;
+  const lineStart = ta.value.lastIndexOf('\n', start - 1) + 1;
+  ta.value = ta.value.substring(0, lineStart) + prefix + ta.value.substring(lineStart);
+  ta.focus();
+  ta.setSelectionRange(start + prefix.length, start + prefix.length);
+  updateAll();
+  restoreScroll(sc);
+}
+
+// Убирает разметку Markdown из выделенного фрагмента
+function clearFormat() {
+  const ta = document.getElementById('content');
+  const sc = saveScroll();
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  if (start === end) { restoreScroll(sc); return; }
+  const text = ta.value.substring(start, end);
+  const cleaned = text
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/~~(.+?)~~/g, '$1')
+    .replace(/==(.+?)==/g, '$1')
+    .replace(/\*(.+?)\*/g, '$1')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '$1')
+    .replace(/`(.+?)`/g, '$1');
+  ta.value = ta.value.substring(0, start) + cleaned + ta.value.substring(end);
+  ta.focus();
+  ta.setSelectionRange(start, start + cleaned.length);
+  updateAll();
+  restoreScroll(sc);
+}
+
+function insertImage() {
+  document.getElementById('imgModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('imgModal').style.display = 'none';
+}
+
+function confirmImage() {
+  const urlInput = document.getElementById('imgUrl');
+  const altInput = document.getElementById('imgAlt');
+  const ta = document.getElementById('content');
+  const sc = saveScroll();
+
+  let url = urlInput.value.trim();
+  const alt = altInput.value.trim();
+  if (!url) return;
+
+  if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) {
+    if (url.includes('/')) {
+      url = '/' + url;
+    } else {
+      url = '/img/' + url;
+    }
+  }
+
+  const pos = ta.selectionStart;
+  const imgMd = '![' + (alt || '') + '](' + url + ')';
+  ta.value = ta.value.substring(0, pos) + imgMd + ta.value.substring(pos);
+
+  urlInput.value = '';
+  altInput.value = '';
+  closeModal();
+  updateAll();
+  restoreScroll(sc);
+}
+
+// Запуск: восстанавливаем черновик, ставим дату один раз, генерируем всё
+if (!document.getElementById('date').value) setDefaultDate();
+loadDraft();
+document.getElementById('region').value = 'Без области';
+regionSearch.value = '';
+regionSyncInput();
+updateAll();
+</script>
+</body>
+</html>
