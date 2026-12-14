@@ -1,6 +1,31 @@
 const news = [  
     {
     cat:'Криминал',
+    region:'Москва',
+    title:'Лавленцев получил 14 лет колонии',
+    excerpt:'Экс-вице-губернатор Петербурга признан виновным в растрате и злоупотреблении полномочиями. Штраф — 150 млн рублей, вину он не признал.',
+    img:'/img/e1e66b43fbccb83dc5300a4e1c2d373913dc170ed91b6684da90757ec98889e72deb80.png',
+    video:'',
+    date:'14 декабря 2026, 17:26',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/lavlentsev-poluchil-let-kolonii.html'
+  },
+    {
+    cat:'Убийство',
+    region:'Тульская область',
+    title:'Тульский рецидивист зарезал знакомую и напал на свидетеля',
+    excerpt:'В Тульской области судимый мужчина убил 43-летнюю знакомую и покусал на жизнь очевидца расправы. Возбуждено уголовное дело.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'14 декабря 2026, 16:08',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/tulskiy-retsidivist-zarezal-znakomuyu-i-napal-na-svidetelya.html'
+  },
+    {
+    cat:'Криминал',
     hero:true,
     region:'Москва',
     title:'Мосгорсуд смягчил приговоры белгородским чиновникам',
