@@ -1330,6 +1330,55 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
   .search-panel { top: 63px; }
   .age-panel { top: 63px; }
 }
+
+/* ===== ПОЛОСА РУБРИК ПОД ШАПКОЙ ===== */
+.rn-cats { position: sticky; top: 120px; z-index: 190; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rn-cats-row { max-width: 1160px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.rn-cats-row::-webkit-scrollbar { display: none; }
+.rn-cats a {
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 7px 15px 7px 18px;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  background: #22262e;
+  color: #e6e7ea;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rn-cats a:hover { background: #2c3038; color: #fff; }
+.rn-cats a.active { background: #d63a2f; color: #fff; }
+.rates-bar { top: 164px; }
+@media (max-width: 640px) {
+  .rn-cats { top: 60px; }
+  .rates-bar { top: 104px; }
+}
+
+/* ===== КОСЫЕ ПЛАШКИ ТИПОВ ПРОИСШЕСТВИЙ ===== */
+.cat-badge { clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.cat-badge.t-dtp { background:#e07b1f !important; color:#fff !important; }
+.cat-badge.t-fire { background:#d63a2f !important; color:#fff !important; }
+.cat-badge.t-crime { background:#4a4f5a !important; color:#fff !important; }
+.cat-badge.t-murder { background:#8b1a12 !important; color:#fff !important; }
+.cat-badge.t-fraud { background:#d9a12b !important; color:#111 !important; }
+.cat-badge.t-missing { background:#2f86d6 !important; color:#fff !important; }
+.cat-badge.t-poison { background:#7cb342 !important; color:#111 !important; }
+.cat-badge.t-animal { background:#a1887f !important; color:#fff !important; }
+.cat-badge.t-army { background:#8a9444 !important; color:#fff !important; }
+.cat-badge.t-terror { background:#6d1a1a !important; color:#fff !important; }
+.cat-badge.t-gas { background:#ff7043 !important; color:#111 !important; }
+.cat-badge.t-collapse { background:#8d6e63 !important; color:#fff !important; }
+.cat-badge.t-industry { background:#78909c !important; color:#fff !important; }
+.cat-badge.t-air { background:#455a64 !important; color:#fff !important; }
+.cat-badge.t-train { background:#5c6bc0 !important; color:#fff !important; }
+.cat-badge.t-water { background:#039be5 !important; color:#fff !important; }
+.cat-badge.t-flood { background:#0288d1 !important; color:#fff !important; }
+.cat-badge.t-nature { background:#43a047 !important; color:#fff !important; }
+.cat-badge.t-household { background:#616161 !important; color:#fff !important; }
+.cat-badge.t-other { background:#9e9e9e !important; color:#111 !important; }
   </style>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1367,6 +1416,25 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
       </div>
     </div>
   </header>
+
+<nav class="rn-cats" aria-label="Рубрики происшествий">
+  <div class="rn-cats-row">
+    <a href="/">Все</a>
+    <a href="/?cat=Пожар">Пожары</a>
+    <a href="/?cat=ДТП">ДТП</a>
+    <a href="/?cat=Криминал">Криминал</a>
+    <a href="/?cat=Убийство">Убийства</a>
+    <a href="/?cat=Мошенничество">Мошенничество</a>
+    <a href="/?cat=Пропал человек">Пропал человек</a>
+    <a href="/?cat=Обстрел/дроны (БПЛА)">Обстрел/дроны</a>
+    <a href="/?cat=Взрыв газа">Взрыв газа</a>
+    <a href="/?cat=Крушение поезда">Железная дорога</a>
+    <a href="/?cat=Происшествие на воде">На воде</a>
+    <a href="/?cat=Наводнение/паводок">Наводнения</a>
+    <a href="/?cat=Природные ЧП">Природные ЧП</a>
+    <a href="/?cat=Бытовое ЧП">Бытовые ЧП</a>
+  </div>
+</nav>
 
   <!-- ПОИСК -->
   <div class="search-panel" id="searchPanel">
@@ -1457,6 +1525,7 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
     border-radius: 4px;
     background: var(--bg-row, #1d2027);
     padding: 28px;
+  }
 
   .banned-kicker {
     font-family: var(--mono, monospace);
@@ -1738,13 +1807,25 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
         if (!d) return true;
         return (Date.now() - d.getTime()) < HERO_HOURS * 60 * 60 * 1000;
       }
-
+// Категория -> класс косой плашки
+      const CAT_T = {
+        'ДТП':'t-dtp','Пожар':'t-fire','Криминал':'t-crime','Убийство':'t-murder',
+        'Мошенничество':'t-fraud','Пропал человек':'t-missing','Отравление':'t-poison',
+        'Животные':'t-animal','Обстрел/дроны (БПЛА)':'t-army','Теракт':'t-terror',
+        'Взрыв газа':'t-gas','Обрушение здания':'t-collapse','Авария на производстве':'t-industry',
+        'Авиакатастрофа':'t-air','Крушение поезда':'t-train','Происшествие на воде':'t-water',
+        'Наводнение/паводок':'t-flood','Природные ЧП':'t-nature','Бытовое ЧП':'t-household',
+        'Происшествия':'c-incident','Прочее':'t-other'
+      };
       // ===== СТРОКА ЛЕНТЫ =====
       function rowHTML(n) {
         const live = isLive(n)
           ? '<span class="live-badge"><span class="live-dot"></span>LIVE</span>'
           : '';
         const urgent = isUrgent(n) ? '<span class="rn-urgent">Срочно</span>' : '';
+        const catBadge = n.cat
+          ? '<span class="cat-badge cat-badge--text ' + (CAT_T[n.cat] || 't-other') + '" data-cat="' + esc(n.cat) + '">' + esc(n.cat) + '</span> '
+          : '';
         // плашка региона кликабельна: клик ведёт на карту новостей с фильтром
         const regionBadge = n.region
           ? '<span class="region-badge" data-region="' + esc(n.region) + '" title="Все новости региона: ' + esc(n.region) + '">' + esc(n.region) + '</span>'
@@ -1775,7 +1856,7 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
             ${media}
             <h3 class="row-title-plain">${title}</h3>
             ${excerpt}
-            <span class="row-date">${urgent}${live}${shortDate(n.date)}</span>
+            <span class="row-date">${catBadge}${urgent}${live}${shortDate(n.date)}</span>
             <span class="views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="views-num" data-id="${n.link}"></span></span>
           </a>`;
       }
@@ -1788,7 +1869,15 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
         e.stopPropagation();
         location.href = 'karta-novostey.html?region=' + encodeURIComponent(badge.dataset.region);
       });
-
+// ===== КЛИК ПО ПЛАШКЕ КАТЕГОРИИ: фильтр ленты =====
+      grid.addEventListener('click', e => {
+        const catB = e.target.closest('[data-cat]');
+        if (!catB || !catB.dataset.cat) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setCat(catB.dataset.cat);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
       // ===== ПОРЦИЯ НОВОСТЕЙ =====
       function loadMore() {
         if (shown >= pool.length) {
@@ -1828,6 +1917,9 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
         btnMore.classList.remove('hidden');
 
         gridTitle.textContent = (cat === 'all') ? 'Лента происшествий' : cat;
+        gridTitle.style.cursor = (cat === 'all') ? '' : 'pointer';
+        gridTitle.title = (cat === 'all') ? '' : 'Показать все новости';
+        gridTitle.onclick = (cat === 'all') ? null : () => setCat('all');
         loadMore();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1854,9 +1946,10 @@ html[data-theme="light"] .age-panel { box-shadow: 0 14px 34px rgba(0,0,0,.12); }
       tickClock();
       setInterval(tickClock, 1000);
 
+      const catParam = new URLSearchParams(location.search).get('cat');
       renderHero();
       renderTicker();
-      setCat('all');
+      setCat(catParam || 'all');
       showViews();
       renderMostRead();
       btnMore.addEventListener('click', loadMore);
@@ -2215,5 +2308,15 @@ showViews();
   });
 })();
 </script>
+<script>
+(function () {
+  var cat = new URLSearchParams(location.search).get('cat') || '';
+  document.querySelectorAll('.rn-cats a').forEach(function (a) {
+    var c = new URL(a.href, location.origin).searchParams.get('cat');
+    if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.add('active');
+  });
+})();
+</script>
+
 </body>
 </html>
