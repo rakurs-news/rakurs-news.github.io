@@ -438,7 +438,7 @@ img { display: block; max-width: 100%; height: auto; }
 body.fs-1 .article-body, body.fs-1 .article-lead { font-size: 15px; }
 body.fs-3 .article-body, body.fs-3 .article-lead { font-size: 19px; }
 body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
-
+body.fs-5 .article-body, body.fs-5 .article-lead { font-size: 24px; }
 /* ===== ПОДСКАЗКА О КНОПКАХ ШРИФТА ===== */
 .font-toast {
   position: fixed; right: 74px; bottom: 84px; z-index: 300;
@@ -555,11 +555,11 @@ const RELATED_JS = `
     // ===== РАЗМЕР ШРИФТА =====
     (function () {
       var KEY = 'rnFontSize';
-      var CLS = ['fs-1', '', 'fs-3', 'fs-4'];
+      var CLS = ['fs-1', '', 'fs-3', 'fs-4', 'fs-5'];
       var i = 1;
       try {
         var saved = parseInt(localStorage.getItem(KEY), 10);
-        if (saved >= 0 && saved <= 3) i = saved;
+        if (saved >= 0 && saved <= 4) i = saved;
       } catch (e) {}
       function apply() {
         CLS.forEach(function (c) { if (c) document.body.classList.remove(c); });
@@ -854,7 +854,7 @@ const CATS = [
   'Мошенничество',
   'Наводнения',
   'На воде',
-  'Обстрел/дроны (БПЛА)',
+  'Обстрел/дроны',
   'Пожар',
   'Пропал человек',
   'Природные ЧП',
@@ -1193,7 +1193,8 @@ function buildPreview() {
     + '<div class="article-body">' + contentHtml + '</div>'
     + '</article>'
     + '<footer class="footer">© 2026 Ракурс News</footer>'
-    + '<script>(function(){var KEY="rnFontSize";var CLS=["fs-1","","fs-3","fs-4"];var i=1;try{var s=parseInt(localStorage.getItem(KEY),10);if(s>=0&&s<=3)i=s;}catch(e){}function apply(){CLS.forEach(function(c){if(c)document.body.classList.remove(c);});if(CLS[i])document.body.classList.add(CLS[i]);}var d=document.getElementById("fsDown"),u=document.getElementById("fsUp");if(d)d.addEventListener("click",function(){if(i>0){i--;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});if(u)u.addEventListener("click",function(){if(i<CLS.length-1){i++;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});apply();})();' + FONT_TOAST_JS + '\n' + CL_SCRIPT
+    + '<script>(function(){var KEY="rnFontSize";var CLS=["fs-1","","fs-3","fs-4","fs-5"];var i=1;try{var s=parseInt(localStorage.getItem(KEY),10);if(s>=0&&s<=4)i=s;
+}catch(e){}function apply(){CLS.forEach(function(c){if(c)document.body.classList.remove(c);});if(CLS[i])document.body.classList.add(CLS[i]);}var d=document.getElementById("fsDown"),u=document.getElementById("fsUp");if(d)d.addEventListener("click",function(){if(i>0){i--;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});if(u)u.addEventListener("click",function(){if(i<CLS.length-1){i++;apply();try{localStorage.setItem(KEY,String(i));}catch(e){}}});apply();})();' + FONT_TOAST_JS + '\n' + CL_SCRIPT
     + '</body></html>';
   const f = document.getElementById('previewFrame');
   f.onload = function () {
