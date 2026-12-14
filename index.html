@@ -1490,7 +1490,6 @@ html, body { overflow-x: clip; }
 <!-- БЕГУЩАЯ СТРОКА -->
 <div class="ticker">
 <div class="ticker-track" id="tickerTrack">
-<span class="ticker-label">Главное</span>
 </div>
 </div>
 
@@ -1942,8 +1941,7 @@ if (typeof news === 'undefined' || !news.length) return;
 const items = news.slice(0, 6).map(n =>
 `<a class="ticker-item" href="${n.link}">${esc(n.title)}</a><span class="ticker-sep" aria-hidden="true"></span>`).join('');
 // дублируем блок для бесшовной прокрутки: обе половины должны быть одинаковыми
-const half = '<span class="ticker-label">Главное</span>' + items;
-tickerTrack.innerHTML = half + half;
+tickerTrack.innerHTML = items + items;
 }
 
 // ===== ЧАСЫ В ШАПКЕ =====
