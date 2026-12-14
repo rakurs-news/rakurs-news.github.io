@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'Убийство',
+    region:'Московская область',
+    title:'В Подмосковье мужчина убил пенсионерку ради мобильника',
+    excerpt:'Мужчина убил пенсионерку, чтобы продать ее мобильный телефон и купить себе спиртное.',
+    img:'/img/a4d49498dd603ba08fdcddaaeaee8b2a.jpg',
+    video:'',
+    date:'14 декабря 2026, 14:26',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-podmoskove-muzhchina-ubil-pensionerku-radi-mobilnika.html'
+  },
       {
     cat:'На воде',
     region:'Кемеровская область — Кузбасс',
