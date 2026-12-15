@@ -1,5 +1,19 @@
 const news = [  
     {
+    cat:'Криминал',
+    hero:true,
+    region:'Ленинградская область',
+    title:'Ленобласть: иностранца заочно приговорили к 21 году за насилие над двумя девочками',
+    excerpt:'В Ленобласти 35-летний иностранец признан виновным в насилии и истязании двух малолетних.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'15 декабря 2026, 18:08',
+    live:true,
+    urgent:true,
+    author:'Юлия Семененкова',
+    link:'news/lenoblast-inostrantsa-zaochno-prigovorili-k-dvadcati-odnomu-godu-za-nasilie-nad-dvumya-devochkami.html'
+  },
+    {
     cat:'Происшествия',
     region:'Московская область',
     title:'В Москве на 5‑й Парковой улице найдены тела двух пенсионеров',
