@@ -721,21 +721,6 @@ letter-spacing: 0.06em;
 }
 
 .weather-suggestions {
-    position: absolute;
-    top: 100%;                 /* Сразу под полем */
-    left: 0;
-    right: 0;
-    min-width: 240px;         /* Шире, чтобы влезали длинные названия */
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 6px;       /* Мягкие углы */
-    max-height: 320px;
-    overflow-y: auto;
-    z-index: 9999;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Тень, чтобы точно было видно */
-}
-
-.weather-suggestions {
     position: fixed;      /* плавающий список — ничем не обрезается */
     top: 0;
     left: 0;
@@ -764,6 +749,23 @@ letter-spacing: 0.06em;
     background-color: rgba(76, 175, 80, 0.1);
     color: #4caf50;
 }
+
+@media (max-width: 640px) {
+    .rates-inner { flex-wrap: wrap; }
+
+    .weather-search-wrap {
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    #weatherCityInput {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;   /* iOS не зумит страницу при фокусе */
+        padding: 10px 12px;
+    }
+}
+.weather-suggestions.hidden { display: none; }
 
 /* ===== Эффект появления курса при загрузке ===== */
 .rate-item {
@@ -1257,6 +1259,7 @@ font-size: 14px;
 color: var(--text);
 }
 .missed-bar b { color: var(--accent); font-family: var(--mono); }
+
 /* ===== КНОПКА ЕЩЁ НОВОСТИ ===== */
 .load-more-wrap {
 text-align: center;
@@ -1489,6 +1492,8 @@ html, body { overflow-x: clip; }
 </div>
 </header>
 
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 <nav class="rn-cats" aria-label="Рубрики происшествий">
 <div class="rn-cats-row">
 <a href="/">Все</a>
@@ -1562,7 +1567,7 @@ html, body { overflow-x: clip; }
         <div class="rates-items" id="weatherItems">загружаем…</div>
         
         <div class="weather-search-wrap">
-            <input type="text" id="weatherCityInput" placeholder="Начните вводить город…"
+            <input type="text" id="weatherCityInput" placeholder="Ваш город…"
                    autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-haspopup="true">
             <div id="weatherSuggestions" class="weather-suggestions hidden" role="listbox"></div>
         </div>
@@ -2014,14 +2019,15 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 
 // ===== БЕГУЩАЯ СТРОКА: заголовки 6 свежих новостей =====
 function renderTicker() {
+if (!tickerTrack) return;
 if (typeof news === 'undefined' || !news.length) return;
 const items = news.slice(0, 6).map(n =>
 `<a class="ticker-item" href="${n.link}">${esc(n.title)}</a><span class="ticker-sep" aria-hidden="true"></span>`).join('');
-// дублируем блок для бесшовной прокрутки: обе половины должны быть одинаковыми
 tickerTrack.innerHTML = items + items;
 }
 
 // ===== ЧАСЫ В ШАПКЕ =====
+
 function tickClock() {
 const t = new Intl.DateTimeFormat('ru-RU', {
 hour: '2-digit', minute: '2-digit', second: '2-digit',
