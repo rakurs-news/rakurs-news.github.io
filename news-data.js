@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'ДТП',
+    region:'Кемеровская область — Кузбасс',
+    title:'В Кузбассе столкнулись Honda Fit и Lada Vesta: 2 погибших и 5 пострадавших',
+    excerpt:'Вечером 15 декабря на 12-м км трассы Кемерово – Промышленная 24-летний водитель Honda выехал на встречную полосу.',
+    img:'/img/photo_2026-12-16_05-56-32.jpg',
+    video:'',
+    date:'16 декабря 2026, 15:37',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-kuzbasse-stolknulis-honda-fit-i-lada-vesta-dvoe-pogibshih-i-pyat-postradavshih.html'
+  },
+    {
     cat:'Криминал',
     hero:true,
     region:'Запорожская область',
