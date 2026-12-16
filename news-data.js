@@ -1,5 +1,19 @@
 const news = [  
     {
+    cat:'Обстрел/дроны (БПЛА)',
+    hero:true,
+    region:'Пермский край',
+    title:'В Пермском крае после атаки ВСУ погиб человек, семеро пострадали',
+    excerpt:'Повреждено здание промышленного объекта в Пермском крае. Пятеро пострадавших госпитализированы, один в тяжелом состоянии.',
+    img:'/img/93626be3fe9f6c4a868aac7507982ae0b9982dd96af48c7176fdbbc8b03152f5d2ac79.jpg',
+    video:'',
+    date:'16 декабря 2026, 11:12',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-permskom-krae-posle-ataki-vsu-pogib-chelovek-semero-postradali.html'
+  },
+    {
     cat:'Происшествия',
     region:'',
     title:'В Уганде мужчина убил 34-летнюю возлюбленную и спрятал тело в сумке',
