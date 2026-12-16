@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'Происшествия',
+    region:'',
+    title:'В Уганде мужчина убил 34-летнюю возлюбленную и спрятал тело в сумке',
+    excerpt:'Тело Лилиан Катусииме нашли в округе Вакисо: руки и ноги были связаны. Подозреваемого задержали спустя месяц после убийства.',
+    img:'/img/44564ce93b6eb202216d83be3dbca7568c3ec356650b2a28c0a029eebd6487db7e7f58.jpg',
+    video:'',
+    date:'16 декабря 2026, 09:49',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/v-ugande-muzhchina-ubil-vozlyublennuyu-i-spryatal-telo-v-sumke.html'
+  },
      {
     cat:'Убийство',
     region:'',
