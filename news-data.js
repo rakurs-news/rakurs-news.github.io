@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'Амурская область',
+    title:'«Ангарского маньяка» Попкова перевели в СИЗО из колонии: новое дело об убийстве',
+    excerpt:'СК установил причастность 62-летнего Попкова к убийству женщины в 2008 году у трассы Чита — Хабаровск. Суд отправил его в СИЗО Благовещенска на 2 месяца.',
+    img:'/img/wr-960.webp',
+    video:'',
+    date:'16 декабря 2026, 08:01',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/angarskogo-manyaka-popkova-pereveli-v-sizo-iz-kolonii-novoe-delo-ob-ubiystve.html'
+  },
+    {
         cat: 'Пожар',
         hero: true,
         region: 'Московская область',
