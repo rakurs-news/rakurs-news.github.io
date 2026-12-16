@@ -735,18 +735,21 @@ letter-spacing: 0.06em;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Тень, чтобы точно было видно */
 }
 
-.weather-suggestion {
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--text);
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.weather-suggestions {
+    position: fixed;      /* плавающий список — ничем не обрезается */
+    top: 0;
+    left: 0;
+    min-width: 240px;
+    max-width: 320px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 99999;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
+
 
 /* Регион справа, серым цветом */
 .weather-region {
@@ -2455,7 +2458,47 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
 
     const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов-на-Дону' };
     const MANUAL_KEY = 'rnWeatherManual';
-    const CACHE_KEY = 'rnWeatherV7';
+    const CACHE_KEY = 'rnWeatherV7';    // Встроенный список основных городов — находятся мгновенно и всегда видны,
+    // включая города, которых нет в базе Open-Meteo под RU
+    const BUILTINS = [
+        { name: 'Москва', region: 'Москва', lat: 55.7558, lon: 37.6173 },
+        { name: 'Санкт-Петербург', region: 'Санкт-Петербург', lat: 59.9391, lon: 30.3159 },
+        { name: 'Ростов-на-Дону', region: 'Ростовская обл.', lat: 47.2357, lon: 39.7015 },
+        { name: 'Донецк', region: 'ДНР', lat: 48.0159, lon: 37.8022 },
+        { name: 'Донецк', region: 'Ростовская обл.', lat: 47.8427, lon: 39.9301 },
+        { name: 'Луганск', region: 'ЛНР', lat: 48.5741, lon: 39.3078 },
+        { name: 'Мариуполь', region: 'ДНР', lat: 47.0971, lon: 37.5493 },
+        { name: 'Мелитополь', region: 'Запорожская обл.', lat: 46.8394, lon: 35.3657 },
+        { name: 'Севастополь', region: 'Севастополь', lat: 44.6166, lon: 33.5254 },
+        { name: 'Симферополь', region: 'Крым', lat: 44.9521, lon: 34.1024 },
+        { name: 'Таганрог', region: 'Ростовская обл.', lat: 47.2224, lon: 39.7187 },
+        { name: 'Азов', region: 'Ростовская обл.', lat: 47.1069, lon: 39.4150 },
+        { name: 'Волгоград', region: 'Волгоградская обл.', lat: 48.7080, lon: 44.5133 },
+        { name: 'Краснодар', region: 'Краснодарский край', lat: 45.0355, lon: 38.9753 },
+        { name: 'Воронеж', region: 'Воронежская обл.', lat: 51.6608, lon: 39.2003 },
+        { name: 'Белгород', region: 'Белгородская обл.', lat: 50.5954, lon: 36.5873 },
+        { name: 'Саратов', region: 'Саратовская обл.', lat: 51.5427, lon: 46.0262 },
+        { name: 'Казань', region: 'Татарстан', lat: 55.7963, lon: 49.1088 },
+        { name: 'Екатеринбург', region: 'Свердловская обл.', lat: 56.8389, lon: 60.6057 },
+        { name: 'Новосибирск', region: 'Новосибирская обл.', lat: 55.0302, lon: 82.9204 },
+        { name: 'Самара', region: 'Самарская обл.', lat: 53.1959, lon: 50.1002 },
+        { name: 'Уфа', region: 'Башкортостан', lat: 54.7388, lon: 55.9721 },
+        { name: 'Нижний Новгород', region: 'Нижегородская обл.', lat: 56.3269, lon: 44.0059 },
+        { name: 'Пермь', region: 'Пермский край', lat: 58.0103, lon: 56.2502 },
+        { name: 'Омск', region: 'Омская обл.', lat: 55.0084, lon: 82.9357 },
+        { name: 'Челябинск', region: 'Челябинская обл.', lat: 55.1604, lon: 61.4026 },
+        { name: 'Красноярск', region: 'Красноярский край', lat: 56.0104, lon: 92.8524 },
+        { name: 'Иркутск', region: 'Иркутская обл.', lat: 52.2871, lon: 104.3050 },
+        { name: 'Владивосток', region: 'Приморский край', lat: 43.1155, lon: 131.8855 },
+        { name: 'Махачкала', region: 'Дагестан', lat: 42.9831, lon: 47.5046 },
+        { name: 'Грозный', region: 'Чечня', lat: 43.3169, lon: 45.6981 },
+        { name: 'Якутск', region: 'Саха (Якутия)', lat: 62.0355, lon: 129.6755 }
+    ];
+
+    // Нормализация для поиска: нижний регистр, ё → е
+    function norm(s) {
+        return (s || '').toLowerCase().replace(/ё/g, 'е');
+    }
 
     // Функция для подсветки совпадений (жирным)
     function highlightMatch(text, query) {
@@ -2525,24 +2568,38 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         });
     }
 
-    function renderSuggestions() {
+            function renderSuggestions() {
         if (!suggestions.length) { hideSuggestions(); return; }
-        
+
         const html = suggestions.map((s, i) => {
             // Выделяем совпадение в названии города
             const highlightedName = highlightMatch(s.name, input.value);
             const regionPart = s.region ? `<span class="weather-region">${s.region}</span>` : '';
-            
+
             return `<div class="weather-suggestion ${i === activeIndex ? 'active' : ''}" data-i="${i}" role="option">
                 ${highlightedName} ${regionPart}
             </div>`;
         }).join('');
 
         suggestBox.innerHTML = html;
+
+        // Позиционируем плавающий список точно под полем ввода
+        const r = input.getBoundingClientRect();
+        suggestBox.style.top = (r.bottom + 4) + 'px';
+        const width = 320;
+        const left = Math.min(r.left, window.innerWidth - width - 8);
+        suggestBox.style.left = Math.max(8, left) + 'px';
+
         suggestBox.classList.remove('hidden');
     }
 
-    async function searchCity(q) {
+
+       async function searchCity(q) {
+        const nq = norm(q);
+
+        // Сначала — совпадения из встроенного списка (мгновенно)
+        const builtinHits = BUILTINS.filter(c => norm(c.name).indexOf(nq) !== -1);
+
         try {
             const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
                 encodeURIComponent(q) + '&count=10&language=ru&format=json';
@@ -2550,22 +2607,38 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             if (!r.ok) throw new Error('geocode api');
             const d = await r.json();
 
-            const list = (d.results || [])
-                .filter(c => c.country_code === 'RU') // Только Россия
+            const apiHits = (d.results || [])
+                .filter(c => c.country_code === 'RU')
                 .map(c => ({
                     name: c.name,
-                    region: c.admin1 || '', // Область/республика
+                    region: c.admin1 || '',
                     lat: c.latitude,
                     lon: c.longitude
                 }));
 
-            suggestions = list;
+            // Склеиваем: встроенные сверху, из базы — ниже,
+            // убираем дубли по названию и региону
+            const seen = new Set();
+            const merged = [];
+            for (const c of builtinHits.concat(apiHits)) {
+                const key = norm(c.name) + '|' + norm(c.region);
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    merged.push(c);
+                }
+            }
+
+            suggestions = merged.slice(0, 10);
             activeIndex = -1;
             renderSuggestions();
         } catch (e) {
-            hideSuggestions();
+            // API недоступен — показываем хотя бы встроенные города
+            suggestions = builtinHits.slice(0, 10);
+            activeIndex = -1;
+            renderSuggestions();
         }
     }
+
 
     if (input && suggestBox) {
         input.addEventListener('input', () => {
@@ -2611,6 +2684,9 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.weather-search-wrap')) hideSuggestions();
         });
+                window.addEventListener('scroll', hideSuggestions, { passive: true });
+        window.addEventListener('resize', hideSuggestions);
+
     }
 
     // === ЗАГРУЗКА ПОГОДЫ ===
