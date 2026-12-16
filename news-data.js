@@ -1,5 +1,18 @@
 const news = [  
-  
+    {
+    cat:'Криминал',
+    hero:true,
+    region:'Запорожская область',
+    title:'Жительницу Бердянска осудили на 13 лет за госизмену и переводы ВСУ',
+    excerpt:'Женщина перевела более 20 тыс. рублей на счета ВСУ и СБУ и оставила призывы в Telegram.',
+    img:'/img/Снимок экрана (19).png',
+    video:'',
+    date:'16 декабря 2026, 12:19',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/trinadcat-let-za-gosizmenu.html'
+  },
     {
     cat:'ДТП',
     region:'Омская область',
