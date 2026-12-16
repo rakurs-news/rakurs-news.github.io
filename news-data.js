@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'Москва',
+    title:'Сомелье из Красногорска получил 13 лет колонии за убийство жены',
+    excerpt:'Московский областной суд вынес приговор 16 декабря. С Глухова взыскали 3 млн рублей, вину он не признал.',
+    img:'/img/7832c99e7f1fe88b7d995d9382975508a303dced8400a1e9cd8b823229870a567eb370.png',
+    video:'',
+    date:'16 декабря 2026, 11:17',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/somele-iz-krasnogorska-ubiystvo-zheny.html'
+  },
+    {
     cat:'Обстрел/дроны (БПЛА)',
     hero:true,
     region:'Пермский край',
