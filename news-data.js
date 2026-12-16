@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'ДТП',
+    region:'Омская область',
+    title:'В Омской области в ДТП с микроавтобусом погибли 2 человека',
+    excerpt:'Авария случилась 7.30 в Тюкалинском районе. Столкнулись «Баргузин», автобус Yutong и фура FAW.',
+    img:'/img/572.png',
+    video:'',
+    date:'16 декабря 2026, 11:51',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-omskoy-oblasti-v-dtp-s-mikroavtobusom-pogibli-dva-cheloveka.html'
+  },
         {
     cat:'Криминал',
     region:'Самарская область',
