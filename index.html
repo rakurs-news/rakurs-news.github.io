@@ -696,20 +696,70 @@ letter-spacing: 0.06em;
 .rate-item .up { color: #4caf50; }
 .rate-item .down { color: #ef5350; }
 .rates-bar.hidden { display: none; }
-/* ===== ПОГОДА ===== */
-#weatherBlock .rates-label { color: #4caf50; }
-.weather-item {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--text);
-    white-space: nowrap;
+
+.weather-search-wrap {
+    position: relative;
+    flex-shrink: 0;
 }
-.weather-item .w-cur {
+
+#weatherCityInput {
+    font-family: var(--mono);
+    font-size: 14px;           /* Чуть крупнее для удобства */
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 10px;         /* Чуть больше отступы внутри поля */
+    width: 160px;
+    outline: none;
+    cursor: text;
+    transition: border-color 0.2s;
+}
+
+#weatherCityInput:focus {
+    border-color: #4caf50;     /* Зелёный цвет при фокусе */
+}
+
+.weather-suggestions {
+    position: absolute;
+    top: 100%;                 /* Сразу под полем */
+    left: 0;
+    right: 0;
+    min-width: 240px;         /* Шире, чтобы влезали длинные названия */
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;       /* Мягкие углы */
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 9999;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Тень, чтобы точно было видно */
+}
+
+.weather-suggestion {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Регион справа, серым цветом */
+.weather-region {
+    margin-left: 12px;
+    font-size: 11px;
     color: var(--text-dim);
-    margin-right: 8px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-weight: normal;
+}
+
+.weather-suggestion:hover,
+.weather-suggestion.active {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
 }
 
 /* ===== Эффект появления курса при загрузке ===== */
@@ -1501,17 +1551,19 @@ html, body { overflow-x: clip; }
 <div class="rates-items" id="ratesItems"></div>
 </div>
 </div>
-<!-- ПОГОДА ПО МЕСТУ ПОСЕТИТЕЛЯ -->
+
+<!-- ПОГОДА: АВТООПРЕДЕЛЕНИЕ + УМНЫЙ ПОИСК С ПОДСКАЗКАМИ -->
 <div class="rates-bar" id="weatherBlock">
-<div class="rates-inner">
-<span class="rates-label" id="weatherCity">Погода</span>
-<div class="rates-items" id="weatherItems">загружаем…</div>
-</div>
-</div>
-<!-- БЕГУЩАЯ СТРОКА -->
-<div class="ticker">
-<div class="ticker-track" id="tickerTrack">
-</div>
+    <div class="rates-inner">
+        <span class="rates-label" id="weatherCity">Погода</span>
+        <div class="rates-items" id="weatherItems">загружаем…</div>
+        
+        <div class="weather-search-wrap">
+            <input type="text" id="weatherCityInput" placeholder="Начните вводить город…"
+                   autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-haspopup="true">
+            <div id="weatherSuggestions" class="weather-suggestions hidden" role="listbox"></div>
+        </div>
+    </div>
 </div>
 
 <main class="main">
@@ -2380,12 +2432,16 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
 })();
 </script>
 
-<!-- ПОГОДА ПО IP (v3: русские названия городов) -->
+<!-- ПОГОДА: АВТООПРЕДЕЛЕНИЕ + УМНЫЙ ПОИСК ГОРОДА (v6) -->
+<!-- ПОГОДА: АВТООПРЕДЕЛЕНИЕ + ПОИСК С ВЫДЕЛЕНИЕМ СОВПАДЕНИЙ (v7) -->
 <script>
 (function () {
     const block = document.getElementById('weatherBlock');
     const cityEl = document.getElementById('weatherCity');
     const items = document.getElementById('weatherItems');
+    const input = document.getElementById('weatherCityInput');
+    const suggestBox = document.getElementById('weatherSuggestions');
+
     if (!block || !cityEl || !items) return;
 
     const codes = {
@@ -2397,44 +2453,16 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         85: 'Снегопад', 86: 'Снегопад', 95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
     };
 
-    const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов‑на‑Дону' };
+    const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов-на-Дону' };
+    const MANUAL_KEY = 'rnWeatherManual';
+    const CACHE_KEY = 'rnWeatherV7';
 
-    // Страховка: перевод латинских названий крупных городов
-    const CITY_RU = {
-        'Saint Petersburg': 'Санкт-Петербург',
-        'St Petersburg': 'Санкт-Петербург',
-        'Saint-Petersburg': 'Санкт-Петербург',
-        'Moscow': 'Москва',
-        'Rostov-on-Don': 'Ростов-на-Дону',
-        'Rostov-na-Donu': 'Ростов-на-Дону',
-        'Rostov': 'Ростов-на-Дону',
-        'Krasnodar': 'Краснодар',
-        'Novosibirsk': 'Новосибирск',
-        'Yekaterinburg': 'Екатеринбург',
-        'Nizhny Novgorod': 'Нижний Новгород',
-        'Kazan': 'Казань',
-        'Voronezh': 'Воронеж',
-        'Samara': 'Самара',
-        'Omsk': 'Омск',
-        'Chelyabinsk': 'Челябинск',
-        'Ufa': 'Уфа',
-        'Volgograd': 'Волгоград',
-        'Perm': 'Пермь',
-        'Krasnoyarsk': 'Красноярск',
-        'Saratov': 'Саратов',
-        'Tolyatti': 'Тольятти',
-        'Izhevsk': 'Ижевск',
-        'Ulyanovsk': 'Ульяновск',
-        'Yaroslavl': 'Ярославль',
-        'Barnaul': 'Барнаул',
-        'Irkutsk': 'Иркутск',
-        'Khabarovsk': 'Хабаровск',
-        'Vladivostok': 'Владивосток',
-        'Sochi': 'Сочи',
-        'Taganrog': 'Таганрог',
-        'Bataysk': 'Батайск',
-        'Azov': 'Азов'
-    };
+    // Функция для подсветки совпадений (жирным)
+    function highlightMatch(text, query) {
+        if (!query) return text;
+        const regex = new RegExp(`(${query})`, 'gi');
+        return text.replace(regex, '<b>$1</b>');
+    }
 
     function render(city, w) {
         const t = Math.round(w.current.temperature_2m);
@@ -2453,32 +2481,192 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         cityEl.style.color = '#4caf50';
     }
 
-    // Погода по координатам
-    async function loadByCoords(lat, lon) {
+    async function weatherAt(lat, lon) {
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
             '&longitude=' + lon +
             '&current=temperature_2m,weather_code,wind_speed_10m' +
             '&daily=temperature_2m_max,temperature_2m_min&timezone=auto';
         const r = await fetch(url);
-        if (!r.ok) throw new Error('API error');
+        if (!r.ok) throw new Error('weather api');
         return r.json();
     }
 
-    // Русское название города по координатам (OpenStreetMap)
     async function cityNameRu(lat, lon) {
         const url = 'https://nominatim.openstreetmap.org/reverse?format=json' +
             '&lat=' + lat + '&lon=' + lon + '&accept-language=ru&zoom=10';
-        const r = await fetch(url);
-        if (!r.ok) throw new Error('geo error');
-        const d = await r.json();
-        const a = d.address || {};
-        return a.city || a.town || a.village || a.municipality || a.county || null;
+        try {
+            const r = await fetch(url);
+            if (!r.ok) return null;
+            const d = await r.json();
+            const a = d.address || {};
+            return a.city || a.town || a.village || a.municipality || a.county || null;
+        } catch (e) { return null; }
+    }
+
+    // --- ЛОГИКА ПОИСКА И ПОДСКАЗОК ---
+    let searchTimer = null;
+    let suggestions = [];
+    let activeIndex = -1;
+
+    function hideSuggestions() {
+        suggestBox.classList.add('hidden');
+        suggestBox.innerHTML = '';
+        suggestions = [];
+        activeIndex = -1;
+    }
+
+    function chooseSuggestion(s) {
+        input.value = s.name;
+        hideSuggestions();
+        input.blur();
+        items.innerHTML = 'загружаем…';
+        showCity(s.lat, s.lon, s.name).catch(() => {
+            items.textContent = 'не удалось загрузить погоду';
+        });
+    }
+
+    function renderSuggestions() {
+        if (!suggestions.length) { hideSuggestions(); return; }
+        
+        const html = suggestions.map((s, i) => {
+            // Выделяем совпадение в названии города
+            const highlightedName = highlightMatch(s.name, input.value);
+            const regionPart = s.region ? `<span class="weather-region">${s.region}</span>` : '';
+            
+            return `<div class="weather-suggestion ${i === activeIndex ? 'active' : ''}" data-i="${i}" role="option">
+                ${highlightedName} ${regionPart}
+            </div>`;
+        }).join('');
+
+        suggestBox.innerHTML = html;
+        suggestBox.classList.remove('hidden');
+    }
+
+    async function searchCity(q) {
+        try {
+            const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+                encodeURIComponent(q) + '&count=10&language=ru&format=json';
+            const r = await fetch(url);
+            if (!r.ok) throw new Error('geocode api');
+            const d = await r.json();
+
+            const list = (d.results || [])
+                .filter(c => c.country_code === 'RU') // Только Россия
+                .map(c => ({
+                    name: c.name,
+                    region: c.admin1 || '', // Область/республика
+                    lat: c.latitude,
+                    lon: c.longitude
+                }));
+
+            suggestions = list;
+            activeIndex = -1;
+            renderSuggestions();
+        } catch (e) {
+            hideSuggestions();
+        }
+    }
+
+    if (input && suggestBox) {
+        input.addEventListener('input', () => {
+            const q = input.value.trim();
+            clearTimeout(searchTimer);
+            
+            if (q.length < 2) { 
+                hideSuggestions(); 
+                return; 
+            }
+            searchTimer = setTimeout(() => searchCity(q), 300);
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (!suggestions.length) return;
+            
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                activeIndex = (activeIndex + 1) % suggestions.length;
+                renderSuggestions();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                activeIndex = (activeIndex - 1 + suggestions.length) % suggestions.length;
+                renderSuggestions();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (activeIndex >= 0) chooseSuggestion(suggestions[activeIndex]);
+                else if (suggestions.length > 0) chooseSuggestion(suggestions[0]);
+            } else if (e.key === 'Escape') {
+                hideSuggestions();
+                input.blur();
+            }
+        });
+
+        suggestBox.addEventListener('click', (e) => {
+            const el = e.target.closest('.weather-suggestion');
+            if (el) {
+                const idx = parseInt(el.dataset.i, 10);
+                chooseSuggestion(suggestions[idx]);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.weather-search-wrap')) hideSuggestions();
+        });
+    }
+
+    // === ЗАГРУЗКА ПОГОДЫ ===
+    async function showCity(lat, lon, cityName) {
+        const w = await weatherAt(lat, lon);
+        render(cityName, w);
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+                ts: Date.now(), city: cityName, data: w
+            }));
+        } catch (e) {}
+    }
+
+    function browserGeo() {
+        return new Promise((resolve, reject) => {
+            if (!navigator.geolocation) { reject(); return; }
+            navigator.geolocation.getCurrentPosition(
+                p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
+                () => reject(),
+                { timeout: 8000, maximumAge: 600000 }
+            );
+        });
+    }
+
+    async function ipGeo() {
+        try {
+            const g = await fetch('https://ipwho.is/').then(r => r.json());
+            if (g && g.success !== false && g.latitude) {
+                return { lat: g.latitude, lon: g.longitude, city: g.city || '' };
+            }
+        } catch (e) {}
+        try {
+            const g = await fetch('https://ipapi.co/json/').then(r => r.json());
+            if (g && g.latitude) {
+                return { lat: g.latitude, lon: g.longitude, city: g.city || '' };
+            }
+        } catch (e) {}
+        return { lat: FALLBACK.lat, lon: FALLBACK.lon, city: FALLBACK.city };
     }
 
     async function loadWeather() {
-        // 1. Кэш на 30 минут (новый ключ — старый кэш с "Ростовом" не мешает)
+        // Приоритет: ручной выбор
         try {
-            const saved = localStorage.getItem('rnWeatherV3');
+            const manual = localStorage.getItem(MANUAL_KEY);
+            if (manual) {
+                const m = JSON.parse(manual);
+                if (input) input.value = m.city;
+                const w = await weatherAt(m.lat, m.lon);
+                render(m.city, w);
+                return;
+            }
+        } catch (e) {}
+
+        // Кэш автоопределения (30 минут)
+        try {
+            const saved = localStorage.getItem(CACHE_KEY);
             if (saved) {
                 const c = JSON.parse(saved);
                 if (Date.now() - c.ts < 30 * 60 * 1000) {
@@ -2488,49 +2676,22 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             }
         } catch (e) {}
 
-        // 2. Координаты по IP: ipwho.is → ipapi.co → запасной город
         let geo = null;
+        try { geo = await browserGeo(); } catch (e) { geo = await ipGeo(); }
+
         try {
-            const g = await fetch('https://ipwho.is/').then(r => r.json());
-            if (g && g.success !== false && g.latitude) {
-                geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region || '' };
-            }
-        } catch (e) {}
-
-        if (!geo) {
-            try {
-                const g = await fetch('https://ipapi.co/json/').then(r => r.json());
-                if (g && g.latitude) {
-                    geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region || '' };
-                }
-            } catch (e) {}
-        }
-
-        if (!geo) geo = { lat: FALLBACK.lat, lon: FALLBACK.lon, city: FALLBACK.city };
-
-        // 3. Погода + русское название города
-        try {
-            const w = await loadByCoords(geo.lat, geo.lon);
-
+            const w = await weatherAt(geo.lat, geo.lon);
             let city = FALLBACK.city;
             try {
-                // сначала OpenStreetMap с русским языком
                 const ruName = await cityNameRu(geo.lat, geo.lon);
-                if (ruName && /[а-яА-ЯёЁ]/.test(ruName)) {
-                    city = ruName;
-                } else if (ruName && CITY_RU[ruName]) {
-                    city = CITY_RU[ruName];
-                } else if (CITY_RU[geo.city]) {
-                    city = CITY_RU[geo.city];
-                }
+                if (ruName && /[а-яА-ЯёЁ]/.test(ruName)) city = ruName;
             } catch (e) {
-                // геокодер не ответил — словарь или запасной город
-                if (CITY_RU[geo.city]) city = CITY_RU[geo.city];
+                if (geo.city && /[а-яА-ЯёЁ]/.test(geo.city)) city = geo.city;
             }
 
             render(city, w);
             try {
-                localStorage.setItem('rnWeatherV3', JSON.stringify({
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
                     ts: Date.now(), city: city, data: w
                 }));
             } catch (e2) {}
