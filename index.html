@@ -2254,7 +2254,7 @@ showViews();
 <!-- Баннер согласия на куки -->
 <div id="rnCookieBar" style="display:none;">
 <div class="rn-cookie">
-<p class="rn-cookie__text">Мы используем куки: так сайт запоминает ваши настройки и считает посещения. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+<p class="rn-cookie__text">Мы используем куки: так сайт запоминает ваши настройки и считает посещения. Помимо этого, для точного прогноза погоды на сайте для Вас, автоматически определяет ваше местоположения. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
 <button id="rnCookieOk" type="button">Ок</button>
 </div>
 </div>
@@ -2379,7 +2379,7 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
 });
 })();
 </script>
-<!-- ПОГОДА ПО IP (ЗЕЛЁНЫЙ ЦВЕТ + ЗАЩИТА ОТ ЛАТИНИЦЫ) -->
+<!-- ПОГОДА ПО IP (ЗЕЛЁНЫЙ ЦВЕТ + ЗАЩИТА ОТ ЛАТИНИЦЫ, v2) -->
 <script>
 (function () {
     const block = document.getElementById('weatherBlock');
@@ -2397,6 +2397,9 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         85: 'Снегопад', 86: 'Снегопад', 95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
     };
 
+    // Запасной город, если сервисы геолокации не ответили
+    const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов‑на‑Дону' };
+
     function render(city, w) {
         const t = Math.round(w.current.temperature_2m);
         const wind = Math.round(w.current.wind_speed_10m);
@@ -2410,27 +2413,26 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             '<span class="weather-item"><span class="w-cur">Ночью</span>' + min + '°</span>' +
             '<span class="weather-item"><span class="w-cur">Ветер</span>' + wind + ' км/ч</span>';
 
-        // ГЛАВНОЕ: проверка на кириллицу + принудительный русский текст
+        // Кириллица есть — показываем как есть, нет — запасной город на русском
         const isRussian = /[а-яА-ЯёЁ]/.test(city);
-        const finalCity = isRussian ? city : 'Ростов‑на‑Дону';
-        cityEl.textContent = 'Погода · ' + finalCity;
+        cityEl.textContent = 'Погода · ' + (isRussian ? city : FALLBACK.city);
 
-        // ГАРАНТИЯ ЗЕЛЁНОГО ЦВЕТА (страховка поверх CSS)
+        // Зелёный цвет (страховка поверх CSS)
         cityEl.style.color = '#4caf50';
     }
 
-    async function loadByCoords(lat, lon, city) {
+    async function loadByCoords(lat, lon) {
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
             '&longitude=' + lon +
             '&current=temperature_2m,weather_code,wind_speed_10m' +
             '&daily=temperature_2m_max,temperature_2m_min&timezone=auto';
         const r = await fetch(url);
         if (!r.ok) throw new Error('API error');
-        render(city, await r.json());
+        return r.json();
     }
 
     async function loadWeather() {
-        // 1. Пробуем взять из кэша (30 минут)
+        // 1. Кэш на 30 минут
         try {
             const saved = localStorage.getItem('rnWeather');
             if (saved) {
@@ -2442,33 +2444,37 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             }
         } catch (e) {}
 
-        // 2. Получаем координаты по IP
-        let lat, lon, rawCity;
+        // 2. Сначала ipwho.is (работает из России), потом ipapi.co, потом запасной город
+        let geo = null;
         try {
-            const geo = await fetch('https://ipapi.co/json/').then(r => r.json());
-            lat = geo.latitude;
-            lon = geo.longitude;
-            rawCity = geo.city || geo.region;
-        } catch (e) {
-            // Если IP-сервис упал — сразу ставим Ростов-на-Дону
-            lat = 47.2357;
-            lon = 39.7015;
-            rawCity = 'Ростов-на-Дону';
+            const g = await fetch('https://ipwho.is/').then(r => r.json());
+            if (g && g.success !== false && g.latitude) {
+                geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region };
+            }
+        } catch (e) {}
+
+        if (!geo) {
+            try {
+                const g = await fetch('https://ipapi.co/json/').then(r => r.json());
+                if (g && g.latitude) {
+                    geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region };
+                }
+            } catch (e) {}
         }
 
-        // 3. Загружаем погоду
+        if (!geo) geo = { lat: FALLBACK.lat, lon: FALLBACK.lon, city: FALLBACK.city };
+
+        // 3. Загружаем погоду и сохраняем в кэш
         try {
-            await loadByCoords(lat, lon, rawCity);
-
-            // Сохраняем в кэш уже с исправленным названием
+            const w = await loadByCoords(geo.lat, geo.lon);
+            const isRussian = /[а-яА-ЯёЁ]/.test(geo.city);
+            const finalCity = isRussian ? geo.city : FALLBACK.city;
+            render(finalCity, w);
             try {
-                const cacheData = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto')).json();
-
-                const isRussian = /[а-яА-ЯёЁ]/.test(rawCity);
                 localStorage.setItem('rnWeather', JSON.stringify({
                     ts: Date.now(),
-                    city: isRussian ? rawCity : 'Ростов‑на‑Дону',
-                    data: cacheData
+                    city: finalCity,
+                    data: w
                 }));
             } catch (e2) {}
         } catch (e3) {
