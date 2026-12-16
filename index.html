@@ -2379,7 +2379,8 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
 });
 })();
 </script>
-<!-- ПОГОДА ПО IP (ЗЕЛЁНЫЙ ЦВЕТ + ЗАЩИТА ОТ ЛАТИНИЦЫ, v2) -->
+
+<!-- ПОГОДА ПО IP (v3: русские названия городов) -->
 <script>
 (function () {
     const block = document.getElementById('weatherBlock');
@@ -2387,7 +2388,6 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
     const items = document.getElementById('weatherItems');
     if (!block || !cityEl || !items) return;
 
-    // Словарь кодов погоды
     const codes = {
         0: 'Ясно', 1: 'Малооблачно', 2: 'Переменная облачность', 3: 'Пасмурно',
         45: 'Туман', 48: 'Изморозь', 51: 'Морось', 53: 'Морось', 55: 'Морось',
@@ -2397,8 +2397,44 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         85: 'Снегопад', 86: 'Снегопад', 95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
     };
 
-    // Запасной город, если сервисы геолокации не ответили
     const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов‑на‑Дону' };
+
+    // Страховка: перевод латинских названий крупных городов
+    const CITY_RU = {
+        'Saint Petersburg': 'Санкт-Петербург',
+        'St Petersburg': 'Санкт-Петербург',
+        'Saint-Petersburg': 'Санкт-Петербург',
+        'Moscow': 'Москва',
+        'Rostov-on-Don': 'Ростов-на-Дону',
+        'Rostov-na-Donu': 'Ростов-на-Дону',
+        'Rostov': 'Ростов-на-Дону',
+        'Krasnodar': 'Краснодар',
+        'Novosibirsk': 'Новосибирск',
+        'Yekaterinburg': 'Екатеринбург',
+        'Nizhny Novgorod': 'Нижний Новгород',
+        'Kazan': 'Казань',
+        'Voronezh': 'Воронеж',
+        'Samara': 'Самара',
+        'Omsk': 'Омск',
+        'Chelyabinsk': 'Челябинск',
+        'Ufa': 'Уфа',
+        'Volgograd': 'Волгоград',
+        'Perm': 'Пермь',
+        'Krasnoyarsk': 'Красноярск',
+        'Saratov': 'Саратов',
+        'Tolyatti': 'Тольятти',
+        'Izhevsk': 'Ижевск',
+        'Ulyanovsk': 'Ульяновск',
+        'Yaroslavl': 'Ярославль',
+        'Barnaul': 'Барнаул',
+        'Irkutsk': 'Иркутск',
+        'Khabarovsk': 'Хабаровск',
+        'Vladivostok': 'Владивосток',
+        'Sochi': 'Сочи',
+        'Taganrog': 'Таганрог',
+        'Bataysk': 'Батайск',
+        'Azov': 'Азов'
+    };
 
     function render(city, w) {
         const t = Math.round(w.current.temperature_2m);
@@ -2413,14 +2449,11 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             '<span class="weather-item"><span class="w-cur">Ночью</span>' + min + '°</span>' +
             '<span class="weather-item"><span class="w-cur">Ветер</span>' + wind + ' км/ч</span>';
 
-        // Кириллица есть — показываем как есть, нет — запасной город на русском
-        const isRussian = /[а-яА-ЯёЁ]/.test(city);
-        cityEl.textContent = 'Погода · ' + (isRussian ? city : FALLBACK.city);
-
-        // Зелёный цвет (страховка поверх CSS)
+        cityEl.textContent = 'Погода · ' + city;
         cityEl.style.color = '#4caf50';
     }
 
+    // Погода по координатам
     async function loadByCoords(lat, lon) {
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
             '&longitude=' + lon +
@@ -2431,10 +2464,21 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
         return r.json();
     }
 
+    // Русское название города по координатам (OpenStreetMap)
+    async function cityNameRu(lat, lon) {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=json' +
+            '&lat=' + lat + '&lon=' + lon + '&accept-language=ru&zoom=10';
+        const r = await fetch(url);
+        if (!r.ok) throw new Error('geo error');
+        const d = await r.json();
+        const a = d.address || {};
+        return a.city || a.town || a.village || a.municipality || a.county || null;
+    }
+
     async function loadWeather() {
-        // 1. Кэш на 30 минут
+        // 1. Кэш на 30 минут (новый ключ — старый кэш с "Ростовом" не мешает)
         try {
-            const saved = localStorage.getItem('rnWeather');
+            const saved = localStorage.getItem('rnWeatherV3');
             if (saved) {
                 const c = JSON.parse(saved);
                 if (Date.now() - c.ts < 30 * 60 * 1000) {
@@ -2444,12 +2488,12 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             }
         } catch (e) {}
 
-        // 2. Сначала ipwho.is (работает из России), потом ipapi.co, потом запасной город
+        // 2. Координаты по IP: ipwho.is → ipapi.co → запасной город
         let geo = null;
         try {
             const g = await fetch('https://ipwho.is/').then(r => r.json());
             if (g && g.success !== false && g.latitude) {
-                geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region };
+                geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region || '' };
             }
         } catch (e) {}
 
@@ -2457,24 +2501,37 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
             try {
                 const g = await fetch('https://ipapi.co/json/').then(r => r.json());
                 if (g && g.latitude) {
-                    geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region };
+                    geo = { lat: g.latitude, lon: g.longitude, city: g.city || g.region || '' };
                 }
             } catch (e) {}
         }
 
         if (!geo) geo = { lat: FALLBACK.lat, lon: FALLBACK.lon, city: FALLBACK.city };
 
-        // 3. Загружаем погоду и сохраняем в кэш
+        // 3. Погода + русское название города
         try {
             const w = await loadByCoords(geo.lat, geo.lon);
-            const isRussian = /[а-яА-ЯёЁ]/.test(geo.city);
-            const finalCity = isRussian ? geo.city : FALLBACK.city;
-            render(finalCity, w);
+
+            let city = FALLBACK.city;
             try {
-                localStorage.setItem('rnWeather', JSON.stringify({
-                    ts: Date.now(),
-                    city: finalCity,
-                    data: w
+                // сначала OpenStreetMap с русским языком
+                const ruName = await cityNameRu(geo.lat, geo.lon);
+                if (ruName && /[а-яА-ЯёЁ]/.test(ruName)) {
+                    city = ruName;
+                } else if (ruName && CITY_RU[ruName]) {
+                    city = CITY_RU[ruName];
+                } else if (CITY_RU[geo.city]) {
+                    city = CITY_RU[geo.city];
+                }
+            } catch (e) {
+                // геокодер не ответил — словарь или запасной город
+                if (CITY_RU[geo.city]) city = CITY_RU[geo.city];
+            }
+
+            render(city, w);
+            try {
+                localStorage.setItem('rnWeatherV3', JSON.stringify({
+                    ts: Date.now(), city: city, data: w
                 }));
             } catch (e2) {}
         } catch (e3) {
