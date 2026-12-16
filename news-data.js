@@ -1,12 +1,12 @@
 const news = [  
-      {
+        {
     cat:'Криминал',
     region:'Самарская область',
     title:'В Самаре юношу арестовали за оправдание атаки ВСУ на регион',
     excerpt:'Дело возбуждено по ч. 2 ст. 205.2 УК РФ, грозит до 7 лет. Склад Wildberries в Новосемейкино выгорел 2 августа.',
     img:'/img/istockphoto-1461272476-612x612.jpg',
     video:'',
-    date:'16 декабря 2026, 11:31',
+    date:'16 декабря 2026, 11:39',
     live:true,
     author:'Редакция Ракурс News',
     link:'news/v-samare-yunoshu-arestovali-za-opravdanie-ataki-vsu-na-region.html'
