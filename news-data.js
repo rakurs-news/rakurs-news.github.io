@@ -1,5 +1,19 @@
 const news = [  
     {
+    cat:'Обстрел/дроны (БПЛА)',
+    hero:true,
+    region:'',
+    title:'Бывший чиновник Херсонской области Стецун погиб при атаке БПЛА ВСУ',
+    excerpt:'Украинский дрон ударил по автомобилю, в котором ехали Владимир Стецун с супругой. Женщина в реанимации, сообщили 16 декабря.',
+    img:'/img/i_4.png.jpg',
+    video:'',
+    date:'16 декабря 2026, 17:49',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/byvshiy-chinovnik-hersonskoy-oblasti-stetsun-pogib-pri-atake-bpla-vsu.html'
+  },
+    {
     cat:'ДТП',
     region:'Кемеровская область — Кузбасс',
     title:'В Кузбассе столкнулись Honda Fit и Lada Vesta: 2 погибших и 5 пострадавших',
