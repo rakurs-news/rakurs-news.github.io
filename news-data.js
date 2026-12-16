@@ -1,4 +1,5 @@
 const news = [  
+  
     {
     cat:'ДТП',
     region:'Омская область',
