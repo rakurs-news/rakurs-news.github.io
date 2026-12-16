@@ -696,6 +696,21 @@ letter-spacing: 0.06em;
 .rate-item .up { color: #4caf50; }
 .rate-item .down { color: #ef5350; }
 .rates-bar.hidden { display: none; }
+/* ===== ПОГОДА ===== */
+#weatherBlock .rates-label { color: #4caf50; }
+.weather-item {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text);
+    white-space: nowrap;
+}
+.weather-item .w-cur {
+    color: var(--text-dim);
+    margin-right: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
 
 /* ===== Эффект появления курса при загрузке ===== */
 .rate-item {
@@ -1486,7 +1501,13 @@ html, body { overflow-x: clip; }
 <div class="rates-items" id="ratesItems"></div>
 </div>
 </div>
-
+<!-- ПОГОДА ПО МЕСТУ ПОСЕТИТЕЛЯ -->
+<div class="rates-bar" id="weatherBlock">
+<div class="rates-inner">
+<span class="rates-label" id="weatherCity">Погода</span>
+<div class="rates-items" id="weatherItems">загружаем…</div>
+</div>
+</div>
 <!-- БЕГУЩАЯ СТРОКА -->
 <div class="ticker">
 <div class="ticker-track" id="tickerTrack">
@@ -2356,6 +2377,106 @@ document.querySelectorAll('.rn-cats a').forEach(function (a) {
 var c = new URL(a.href, location.origin).searchParams.get('cat');
 if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.add('active');
 });
+})();
+</script>
+<!-- ПОГОДА ПО IP (ЗЕЛЁНЫЙ ЦВЕТ + ЗАЩИТА ОТ ЛАТИНИЦЫ) -->
+<script>
+(function () {
+    const block = document.getElementById('weatherBlock');
+    const cityEl = document.getElementById('weatherCity');
+    const items = document.getElementById('weatherItems');
+    if (!block || !cityEl || !items) return;
+
+    // Словарь кодов погоды
+    const codes = {
+        0: 'Ясно', 1: 'Малооблачно', 2: 'Переменная облачность', 3: 'Пасмурно',
+        45: 'Туман', 48: 'Изморозь', 51: 'Морось', 53: 'Морось', 55: 'Морось',
+        61: 'Дождь', 63: 'Дождь', 65: 'Ливень', 66: 'Ледяной дождь', 67: 'Ледяной дождь',
+        71: 'Снег', 73: 'Снег', 75: 'Снегопад', 77: 'Снежные зёрна',
+        80: 'Ливень', 81: 'Ливень', 82: 'Сильный ливень',
+        85: 'Снегопад', 86: 'Снегопад', 95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
+    };
+
+    function render(city, w) {
+        const t = Math.round(w.current.temperature_2m);
+        const wind = Math.round(w.current.wind_speed_10m);
+        const max = Math.round(w.daily.temperature_2m_max[0]);
+        const min = Math.round(w.daily.temperature_2m_min[0]);
+        const desc = codes[w.current.weather_code] || 'Погода';
+
+        items.innerHTML =
+            '<span class="weather-item"><span class="w-cur">Сейчас</span>' + t + '°C, ' + desc + '</span>' +
+            '<span class="weather-item"><span class="w-cur">Днём</span>' + max + '°</span>' +
+            '<span class="weather-item"><span class="w-cur">Ночью</span>' + min + '°</span>' +
+            '<span class="weather-item"><span class="w-cur">Ветер</span>' + wind + ' км/ч</span>';
+
+        // ГЛАВНОЕ: проверка на кириллицу + принудительный русский текст
+        const isRussian = /[а-яА-ЯёЁ]/.test(city);
+        const finalCity = isRussian ? city : 'Ростов‑на‑Дону';
+        cityEl.textContent = 'Погода · ' + finalCity;
+
+        // ГАРАНТИЯ ЗЕЛЁНОГО ЦВЕТА (страховка поверх CSS)
+        cityEl.style.color = '#4caf50';
+    }
+
+    async function loadByCoords(lat, lon, city) {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
+            '&longitude=' + lon +
+            '&current=temperature_2m,weather_code,wind_speed_10m' +
+            '&daily=temperature_2m_max,temperature_2m_min&timezone=auto';
+        const r = await fetch(url);
+        if (!r.ok) throw new Error('API error');
+        render(city, await r.json());
+    }
+
+    async function loadWeather() {
+        // 1. Пробуем взять из кэша (30 минут)
+        try {
+            const saved = localStorage.getItem('rnWeather');
+            if (saved) {
+                const c = JSON.parse(saved);
+                if (Date.now() - c.ts < 30 * 60 * 1000) {
+                    render(c.city, c.data);
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        // 2. Получаем координаты по IP
+        let lat, lon, rawCity;
+        try {
+            const geo = await fetch('https://ipapi.co/json/').then(r => r.json());
+            lat = geo.latitude;
+            lon = geo.longitude;
+            rawCity = geo.city || geo.region;
+        } catch (e) {
+            // Если IP-сервис упал — сразу ставим Ростов-на-Дону
+            lat = 47.2357;
+            lon = 39.7015;
+            rawCity = 'Ростов-на-Дону';
+        }
+
+        // 3. Загружаем погоду
+        try {
+            await loadByCoords(lat, lon, rawCity);
+
+            // Сохраняем в кэш уже с исправленным названием
+            try {
+                const cacheData = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto')).json();
+
+                const isRussian = /[а-яА-ЯёЁ]/.test(rawCity);
+                localStorage.setItem('rnWeather', JSON.stringify({
+                    ts: Date.now(),
+                    city: isRussian ? rawCity : 'Ростов‑на‑Дону',
+                    data: cacheData
+                }));
+            } catch (e2) {}
+        } catch (e3) {
+            block.classList.add('hidden');
+        }
+    }
+
+    loadWeather();
 })();
 </script>
 </body>
