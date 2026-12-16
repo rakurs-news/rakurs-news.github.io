@@ -441,19 +441,7 @@ img { display: block; max-width: 100%; height: auto; }
 body.fs-1 .article-body, body.fs-1 .article-lead { font-size: 15px; }
 body.fs-3 .article-body, body.fs-3 .article-lead { font-size: 19px; }
 body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
-
 /* ===== ПОДСКАЗКА О КНОПКАХ ШРИФТА ===== */
-.font-toast {
-  position: fixed; right: 74px; bottom: 84px; z-index: 300;
-  background: var(--bg-raised, #22262e); border: 1px solid var(--line);
-  border-left: 3px solid var(--accent); border-radius: 6px;
-  padding: 10px 34px 10px 14px; color: var(--text);
-  font-family: var(--mono); font-size: 11px; font-weight: 700;
-  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(0,0,0,.45);
-  transform: translateX(120%); opacity: 0;
-  transition: transform .4s ease, opacity .4s ease;
-}
 .font-toast {
   position: fixed; right: 74px; bottom: 84px; z-index: 300;
   background: var(--bg-raised, #22262e); border: 1px solid var(--line);
@@ -467,6 +455,12 @@ body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
   transition: transform .4s ease, opacity .4s ease, visibility .4s ease;
 }
 .font-toast.show { transform: translateX(0); opacity: 1; visibility: visible; pointer-events: auto; }
+.font-toast__close {
+  position: absolute; top: 2px; right: 4px; width: 24px; height: 24px;
+  border: none; background: none; color: var(--text-dim);
+  font-size: 17px; line-height: 22px; cursor: pointer; padding: 0;
+}
+.font-toast__close:hover { color: var(--accent); }
 
 // Скрипты статьи: «Читайте также» по региону + связка статей в тексте + размер шрифта
 const RELATED_JS = `
