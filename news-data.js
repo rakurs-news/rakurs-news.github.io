@@ -1,5 +1,19 @@
 const news = [  
     {
+    cat:'Убийство',
+    hero:true,
+    region:'Бурятия (Республика Бурятия)',
+    title:'Сын напал с ножом на отца в поликлинике Улан-Удэ, мужчина погиб',
+    excerpt:'Нападение произошло в отделении поликлиники № 2 на улице Загородной. Мужчину госпитализировали, но спасти не удалось.',
+    img:'/img/efir-ca9ed1d1fcdc6ba8399b54f73fc28052.webp',
+    video:'',
+    date:'17 декабря 2026, 10:28',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/syn-napal-s-nozhom-na-ottsa-v-poliklinike-ulan-ude-muzhchina-pogib.html'
+  },
+    {
     cat:'Криминал',
     region:'Москва',
     title:'Экс-замглавы Минтранса Чалик получил 4 года условно за растрату 4,2 млн',
