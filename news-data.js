@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'Пожар',
+    region:'Тверская область',
+    title:'Юноша погиб при пожаре из-за гирлянды в Тверской области',
+    excerpt:'Огонь повредил внутреннюю отделку одной из квартир на площади пять квадратных метров.',
+    img:'/img/35d00e1867ba9f9fb75b7aa32028f2ebb8934a13c84a27ff5b5b9aec84b0deb4d636b3.jpg',
+    video:'',
+    date:'17 декабря 2026, 12:32',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/yunosha-pogib-pri-pozhare-iz-za-girlyandy-v-tverskoy-oblasti.html'
+  },
       {
     cat:'Криминал',
     region:'Ленинградская область',
