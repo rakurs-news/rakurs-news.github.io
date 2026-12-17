@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'Мошенничество',
+    region:'Москва',
+    title:'Тверской суд Москвы продлил арест основателю Readovka до 25 февраля',
+    excerpt:'Костылев обвиняется в мошенничестве на 1 млрд рублей с поставками БПЛА для Минобороны. Следствие по делу завершено.',
+    img:'/img/1797510801368394_vGb4zVlY.jpg',
+    video:'',
+    date:'17 декабря 2026, 15:02',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/tverskoy-sud-moskvy-prodlil-arest-osnovatelyu-readovka.html'
+  },
+    {
     cat:'Пожар',
     hero:true,
     region:'Пензенская область',
