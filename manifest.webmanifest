@@ -1,0 +1,9 @@
+{
+  "name": "Ракурс News",
+  "short_name": "Ракурс",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17191e",
+  "theme_color": "#17191e",
+  "icons": [{ "src": "img/logo.png", "sizes": "any", "type": "image/png" }]
+}
