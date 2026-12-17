@@ -1539,7 +1539,7 @@ html, body { overflow-x: clip; }
 <section class="hero" id="hero"></section>
 
 <div class="feed-head">
-<h1 class="feed-title" id="gridTitle">Лента происшествий</h1>
+<h1 class="feed-title" id="gridTitle">ВСЕ НОВОСТИ</h1>
 <span class="feed-count" id="feedCount"></span>
 </div>
 
@@ -1967,7 +1967,7 @@ shown = 0;
 lastDay = null;
 btnMore.classList.remove('hidden');
 
-gridTitle.textContent = (cat === 'all') ? 'Лента происшествий' : cat;
+gridTitle.textContent = (cat === 'all') ? 'ВСЕ НОВОСТИ' : cat;
 gridTitle.style.cursor = (cat === 'all') ? '' : 'pointer';
 gridTitle.title = (cat === 'all') ? '' : 'Показать все новости';
 gridTitle.onclick = (cat === 'all') ? null : () => setCat('all');
