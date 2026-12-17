@@ -1,40 +1,81 @@
+// update-itemlist.js — заполняет блок ItemList в index.html первыми 5 статьями
+// Запускается при коммите news-data.js (GitHub Action / локально: node update-itemlist.js)
+
 const fs = require('fs');
+const vm = require('vm');
 
-// Читаем новости из news-data.js
-const src = fs.readFileSync('news-data.js', 'utf8');
-const m = src.match(/const\s+news\s*=\s*(\[[\s\S]*?\]);/);
-if (!m) { console.error('Массив news не найден'); process.exit(1); }
-const news = eval(m[1]); // массив литералов из файла
+const SITE = 'https://rakurs-news.github.io';
+const FILE = 'index.html';
+const DATA = 'news-data.js';
+const START = '<!-- ITEM-LIST-START -->';
+const END = '<!-- ITEM-LIST-END -->';
 
-// Hero ставим первым, остальное — по порядку
-const heroNews = news.find(n => n.hero);
-const rest = news.filter(n => !n.hero);
-const top = [heroNews, ...rest].filter(Boolean).slice(0, 5);
-
-const BASE = 'https://rakurs-news.github.io/';
-const items = top.map((n, i) => ({
-  '@type': 'ListItem',
-  position: i + 1,
-  url: n.link.startsWith('http') ? n.link : BASE + n.link.replace(/^\//, ''),
-  name: n.title
-}));
-
-const json = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Главные новости Ракурс News',
-  itemListElement: items
-}, null, 2);
-
-const block = '<!-- ITEM-LIST-START -->\n<script type="application/ld+json">\n'
-  + json + '\n</script>\n<!-- ITEM-LIST-END -->';
-
-let html = fs.readFileSync('index.html', 'utf8');
-const rx = /<!-- ITEM-LIST-START -->[\s\S]*?<!-- ITEM-LIST-END -->/;
-if (!rx.test(html)) {
-  console.error('Маркеры ITEM-LIST не найдены в index.html');
-  process.exit(1);
+// 1. Читаем news-data.js и достаём массив news
+let news = [];
+try {
+  const src = fs.readFileSync(DATA, 'utf8');
+  news = vm.runInNewContext(src + '\nnews', {});
+} catch (e) {
+  console.error('Не удалось прочитать news-data.js:', e.message);
+  process.exit(0); // не роняем сборку, просто не обновляем блок
 }
-html = html.replace(rx, block);
-fs.writeFileSync('index.html', html);
-console.log('ItemList обновлён: ' + items.length + ' новостей');
+
+if (!Array.isArray(news) || !news.length) {
+  console.log('news-data.js пуст или не содержит массив news — блок не обновлён');
+  process.exit(0);
+}
+
+// 2. Берём первые 5 статей (лента уже отсортирована: свежие сверху)
+const items = news.slice(0, 5).map((n, i) => {
+  let link = String(n.link || '');
+  if (!link) return null;
+  if (!/^https?:\/\//.test(link)) {
+    if (!link.startsWith('/')) link = '/' + link;
+    link = SITE + link;
+  }
+  return {
+    '@type': 'ListItem',
+    position: i + 1,
+    url: link,
+    name: String(n.title || 'Новость')
+  };
+}).filter(Boolean);
+
+if (!items.length) {
+  console.log('У статей нет поля link — блок не обновлён');
+  process.exit(0);
+}
+
+// 3. Собираем JSON-LD
+const jsonld = [
+  '<script type="application/ld+json">',
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Главные новости Ракурс News',
+    itemListElement: items
+  }, null, 2),
+  '</script>'
+].join('\n');
+
+// 4. Вставляем блок в index.html между маркерами
+let html = fs.readFileSync(FILE, 'utf8');
+
+if (!html.includes(START)) {
+  console.log('Маркер ' + START + ' не найден в index.html — блок не обновлён');
+  process.exit(0);
+}
+
+// Закрывающий маркер добавляем, если его ещё нет
+if (!html.includes(END)) {
+  html = html.replace(START, START + '\n' + END);
+}
+
+// Регэксп: всё между START и END заменяем свежим блоком
+const re = new RegExp(START + '[\\s\\S]*?' + END, 'g');
+html = html.replace(re, START + '\n' + jsonld + '\n' + END);
+
+fs.writeFileSync(FILE, html, 'utf8');
+
+console.log('ItemList обновлён: ' + items.length + ' статей');
+items.forEach(it => console.log('  ' + it.position + '. ' + it.url + ' — ' + it.name));
