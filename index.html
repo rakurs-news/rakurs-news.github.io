@@ -653,9 +653,9 @@ background: var(--bg-row);
 border-bottom: 1px solid var(--line);
 }
 .rates-inner {
-max-width: 1160px;
+max-width: none;
 margin: 0 auto;
-padding: 8px 16px;
+padding: 8px 24px;
 display: flex;
 align-items: center;
 gap: 22px;
@@ -1985,7 +1985,6 @@ tickerTrack.innerHTML = items + items;
 }
 
 // ===== ЧАСЫ В ШАПКЕ =====
-
 function tickClock() {
 const t = new Intl.DateTimeFormat('ru-RU', {
 hour: '2-digit', minute: '2-digit', second: '2-digit',
