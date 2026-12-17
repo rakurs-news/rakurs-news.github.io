@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'Обстрел/дроны (БПЛА)',
+    region:'Донецкая Народная Республика',
+    title:'6 человек погибли при атаках БПЛА в ДНР за сутки, 6 ранены',
+    excerpt:'За сутки в ДНР погибли шесть мирных жителей. Пострадавшие есть в Горловке и Мариуполе, среди раненых подросток 2012 года рождения.',
+    img:'/img/FLT00325_0.jpg',
+    video:'',
+    date:'17 декабря 2026, 08:11',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/schest-chelovek-pogibli-pri-atakah-bpla-v-dnr-za-sutki-i-schest-raneny.html'
+  },
+    {
     cat:'Происшествия',
     hero:true,
     region:'Ставропольский край',
