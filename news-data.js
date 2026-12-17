@@ -1,15 +1,15 @@
 const news = [  
-    {
-    cat:'Происшествия',
+      {
+    cat:'Криминал',
     region:'Ленинградская область',
-    title:'лаве администрации Свердловского поселения Ленобласти предъявили взятку в 30 млн рублей',
+    title:'Главе администрации Свердловского поселения Ленобласти предъявили взятку в 30 млн рублей',
     excerpt:'По версии СК, деньги передал посредник — архитектор Константин Щербин. Задержание состоялось вечером 15 декабря на Васильевском острове.',
     img:'/img/656x389_1_68ba6013cf6863ccd7fbdf8a82d16ab2@1584x938_0xXftzt0nj_6184337682744950299.jpg.webp',
     video:'',
-    date:'17 декабря 2026, 12:06',
+    date:'17 декабря 2026, 12:15',
     live:true,
     author:'Юлия Семененкова',
-    link:'news/lave-administratsii-sverdlovskogo-poseleniya-lenoblasti-predyavili-vzyatku-v-tridcat-milionov-rubley.html'
+    link:'news/glave-administratsii-sverdlovskogo-poseleniya-lenoblasti-predyavili-vzyatku-v-tridcat-milionov-rubley.html'
   },
     {
     cat:'Происшествия',
