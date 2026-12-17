@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'Москва',
+    title:'В Москве задержали подозреваемого в покушении на изнасилование 22-летней девушки',
+    excerpt:'Инцидент произошел на Херсонской улице на юго-западе столицы. Задержанным занялись сотрудники вневедомственной охраны Росгвардии.',
+    img:'/img/no-photo.jpg',
+    video:'',
+    date:'17 декабря 2026, 13:49',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-moskve-zaderzhali-podozrevaemogo-v-pokushenii-na-iznasilovanie-devushki.html'
+  },
+    {
     cat:'Пожар',
     region:'Тверская область',
     title:'Юноша погиб при пожаре из-за гирлянды в Тверской области',
