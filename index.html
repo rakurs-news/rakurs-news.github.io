@@ -3,20 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#17191e">
 <title>Ракурс News — происшествия и криминал России: ДТП, пожары, уголовные дела</title>
 <meta name="description" content="Ракурс News — происшествия и криминал в России: ДТП, пожары, ЧП, уголовные дела, суды. Последние новости дня и часа онлайн.">
-<meta name="keywords" content="происшествия, криминал, ДТП, пожары, ЧП, уголовные дела, суд, новости России, свежие новости, последние новости, новости часа, новости дня">
 <meta name="yandex-verification" content="8e3a5a0a7520b3b8" />
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rakurs-news.github.io/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:site_name" content="Ракурс News">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ракурс News — главные новости дня и часа">
 <meta property="og:description" content="Происшествия и криминал в России: ДТП, пожары, ЧП, уголовные дела и суды. Свежие новости дня онлайн.">
 <meta property="og:url" content="https://rakurs-news.github.io/">
 <meta property="og:image" content="https://rakurs-news.github.io/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Сайт как источник: имя, домен и поиск по сайту -->
@@ -41,8 +44,9 @@
 "@context": "https://schema.org",
 "@type": "NewsMediaOrganization",
 "name": "Ракурс News",
-"url": "https://rakurs-news.github.io/"
-}
+"url": "https://rakurs-news.github.io/",
+"logo": { "@type": "ImageObject", "url": "https://rakurs-news.github.io/img/logo.png" }
+
 
 </script>
 
@@ -694,52 +698,6 @@ letter-spacing: 0.06em;
 .rate-item .up { color: #4caf50; }
 .rate-item .down { color: #ef5350; }
 .rates-bar.hidden { display: none; }
-
-    position: fixed;      /* плавающий список — ничем не обрезается */
-    top: 0;
-    left: 0;
-    min-width: 240px;
-    max-width: 320px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    max-height: 320px;
-    overflow-y: auto;
-    z-index: 99999;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-
-/* Регион справа, серым цветом */
-.weather-region {
-    margin-left: 12px;
-    font-size: 11px;
-    color: var(--text-dim);
-    font-weight: normal;
-}
-
-.weather-suggestion:hover,
-.weather-suggestion.active {
-    background-color: rgba(76, 175, 80, 0.1);
-    color: #4caf50;
-}
-
-@media (max-width: 640px) {
-    #weatherBlock .rates-inner { flex-wrap: wrap; }
-
-    .weather-search-wrap {
-        width: 100%;
-        margin-top: 6px;
-    }
-
-    #weatherCityInput {
-        width: 100%;
-        box-sizing: border-box;
-        font-size: 16px;   /* iOS не зумит страницу при фокусе */
-        padding: 10px 12px;
-    }
-}
-.weather-suggestions.hidden { display: none; }
 
 /* ===== Эффект появления курса при загрузке ===== */
 .rate-item {
@@ -1539,7 +1497,7 @@ html, body { overflow-x: clip; }
 <section class="hero" id="hero"></section>
 
 <div class="feed-head">
-<h1 class="feed-title" id="gridTitle">ВСЕ НОВОСТИ</h1>
+<h1 class="feed-title" id="gridTitle">НОВОСТИ ДНЯ</h1>
 <span class="feed-count" id="feedCount"></span>
 </div>
 
@@ -1967,7 +1925,7 @@ shown = 0;
 lastDay = null;
 btnMore.classList.remove('hidden');
 
-gridTitle.textContent = (cat === 'all') ? 'ВСЕ НОВОСТИ' : cat;
+gridTitle.textContent = (cat === 'all') ? 'НОВОСТИ ДНЯ' : cat;
 gridTitle.style.cursor = (cat === 'all') ? '' : 'pointer';
 gridTitle.title = (cat === 'all') ? '' : 'Показать все новости';
 gridTitle.onclick = (cat === 'all') ? null : () => setCat('all');
@@ -2025,8 +1983,7 @@ const wrap = document.getElementById('mostRead');
 const list = document.getElementById('mostReadList');
 if (!wrap || !list || typeof news === 'undefined') return;
 try {
-const r = await fetch('/views.json?ts=' + Date.now());
-const v = await r.json();
+const v = await getViews();
 const scored = news.map(n => {
 const k = String(n.link || '').split('/').pop().replace(/\.html$/, '');
 const c = parseInt(v['/news/' + k + '.html'], 10) || 0;
@@ -2253,21 +2210,14 @@ applyBadges();
 })();
 </script>
 <script>
+let viewsPromise = null;
+function getViews() {
+if (!viewsPromise) viewsPromise = fetch('/views.json?ts=' + Date.now()).then(r => r.json()).catch(() => ({}));
+return viewsPromise;
+}
 async function showViews() {
 try {
-const r = await fetch('/views.json?ts=' + Date.now());
-const v = await r.json();
-document.querySelectorAll('.views-num').forEach(function (el) {
-if (el.textContent) return;
-const k = String(el.getAttribute('data-id') || '')
-.split('/').pop().replace(/\.html$/, '');
-if (!k) return;
-if (v['/news/' + k + '.html']) el.textContent = v['/news/' + k + '.html'];
-
-});
-} catch (e) {}
-}
-showViews();
+const v = await getViews();
 </script>
 <!-- Баннер согласия на куки -->
 <div id="rnCookieBar" style="display:none;">
@@ -2358,7 +2308,7 @@ function close() {
 overlay.style.display = 'none';
 }
 
-setTimeout(open, 1500);
+setTimeout(open, 20000);
 
 var hintShown = false;
 okBtn.addEventListener('click', function () {
@@ -2398,346 +2348,13 @@ if ((cat && c === cat) || (!cat && a.getAttribute('href') === '/')) a.classList.
 })();
 </script>
 <script>
-(function () {
-    const block = document.getElementById('weatherBlock');
-    const cityEl = document.getElementById('weatherCity');
-    const items = document.getElementById('weatherItems');
-    const input = document.getElementById('weatherCityInput');
-    const suggestBox = document.getElementById('weatherSuggestions');
-
-    if (!block || !cityEl || !items) return;
-
-    const codes = {
-        0: 'Ясно', 1: 'Малооблачно', 2: 'Переменная облачность', 3: 'Пасмурно',
-        45: 'Туман', 48: 'Изморозь', 51: 'Морось', 53: 'Морось', 55: 'Морось',
-        61: 'Дождь', 63: 'Дождь', 65: 'Ливень', 66: 'Ледяной дождь', 67: 'Ледяной дождь',
-        71: 'Снег', 73: 'Снег', 75: 'Снегопад', 77: 'Снежные зёрна',
-        80: 'Ливень', 81: 'Ливень', 82: 'Сильный ливень',
-        85: 'Снегопад', 86: 'Снегопад', 95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
-    };
-
-    const FALLBACK = { lat: 47.2357, lon: 39.7015, city: 'Ростов-на-Дону' };
-    const MANUAL_KEY = 'rnWeatherManual';
-    const CACHE_KEY = 'rnWeatherV7';    // Встроенный список основных городов — находятся мгновенно и всегда видны,
-    // включая города, которых нет в базе Open-Meteo под RU
-    const BUILTINS = [
-        { name: 'Москва', region: 'Москва', lat: 55.7558, lon: 37.6173 },
-        { name: 'Санкт-Петербург', region: 'Санкт-Петербург', lat: 59.9391, lon: 30.3159 },
-        { name: 'Ростов-на-Дону', region: 'Ростовская обл.', lat: 47.2357, lon: 39.7015 },
-        { name: 'Донецк', region: 'ДНР', lat: 48.0159, lon: 37.8022 },
-        { name: 'Донецк', region: 'Ростовская обл.', lat: 47.8427, lon: 39.9301 },
-        { name: 'Луганск', region: 'ЛНР', lat: 48.5741, lon: 39.3078 },
-        { name: 'Мариуполь', region: 'ДНР', lat: 47.0971, lon: 37.5493 },
-        { name: 'Мелитополь', region: 'Запорожская обл.', lat: 46.8394, lon: 35.3657 },
-        { name: 'Севастополь', region: 'Севастополь', lat: 44.6166, lon: 33.5254 },
-        { name: 'Симферополь', region: 'Крым', lat: 44.9521, lon: 34.1024 },
-        { name: 'Таганрог', region: 'Ростовская обл.', lat: 47.2224, lon: 39.7187 },
-        { name: 'Азов', region: 'Ростовская обл.', lat: 47.1069, lon: 39.4150 },
-        { name: 'Волгоград', region: 'Волгоградская обл.', lat: 48.7080, lon: 44.5133 },
-        { name: 'Краснодар', region: 'Краснодарский край', lat: 45.0355, lon: 38.9753 },
-        { name: 'Воронеж', region: 'Воронежская обл.', lat: 51.6608, lon: 39.2003 },
-        { name: 'Белгород', region: 'Белгородская обл.', lat: 50.5954, lon: 36.5873 },
-        { name: 'Саратов', region: 'Саратовская обл.', lat: 51.5427, lon: 46.0262 },
-        { name: 'Казань', region: 'Татарстан', lat: 55.7963, lon: 49.1088 },
-        { name: 'Екатеринбург', region: 'Свердловская обл.', lat: 56.8389, lon: 60.6057 },
-        { name: 'Новосибирск', region: 'Новосибирская обл.', lat: 55.0302, lon: 82.9204 },
-        { name: 'Самара', region: 'Самарская обл.', lat: 53.1959, lon: 50.1002 },
-        { name: 'Уфа', region: 'Башкортостан', lat: 54.7388, lon: 55.9721 },
-        { name: 'Нижний Новгород', region: 'Нижегородская обл.', lat: 56.3269, lon: 44.0059 },
-        { name: 'Пермь', region: 'Пермский край', lat: 58.0103, lon: 56.2502 },
-        { name: 'Омск', region: 'Омская обл.', lat: 55.0084, lon: 82.9357 },
-        { name: 'Челябинск', region: 'Челябинская обл.', lat: 55.1604, lon: 61.4026 },
-        { name: 'Красноярск', region: 'Красноярский край', lat: 56.0104, lon: 92.8524 },
-        { name: 'Иркутск', region: 'Иркутская обл.', lat: 52.2871, lon: 104.3050 },
-        { name: 'Владивосток', region: 'Приморский край', lat: 43.1155, lon: 131.8855 },
-        { name: 'Махачкала', region: 'Дагестан', lat: 42.9831, lon: 47.5046 },
-        { name: 'Грозный', region: 'Чечня', lat: 43.3169, lon: 45.6981 },
-        { name: 'Якутск', region: 'Саха (Якутия)', lat: 62.0355, lon: 129.6755 }
-    ];
-
-    // Нормализация для поиска: нижний регистр, ё → е
-    function norm(s) {
-        return (s || '').toLowerCase().replace(/ё/g, 'е');
-    }
-
-    // Функция для подсветки совпадений (жирным)
-    function highlightMatch(text, query) {
-        if (!query) return text;
-        const regex = new RegExp(`(${query})`, 'gi');
-        return text.replace(regex, '<b>$1</b>');
-    }
-
-    function render(city, w) {
-        const t = Math.round(w.current.temperature_2m);
-        const wind = Math.round(w.current.wind_speed_10m);
-        const max = Math.round(w.daily.temperature_2m_max[0]);
-        const min = Math.round(w.daily.temperature_2m_min[0]);
-        const desc = codes[w.current.weather_code] || 'Погода';
-
-        items.innerHTML =
-            '<span class="weather-item"><span class="w-cur">Сейчас</span>' + t + '°C, ' + desc + '</span>' +
-            '<span class="weather-item"><span class="w-cur">Днём</span>' + max + '°</span>' +
-            '<span class="weather-item"><span class="w-cur">Ночью</span>' + min + '°</span>' +
-            '<span class="weather-item"><span class="w-cur">Ветер</span>' + wind + ' км/ч</span>';
-
-        cityEl.textContent = 'Погода · ' + city;
-        cityEl.style.color = '#4caf50';
-    }
-
-    async function weatherAt(lat, lon) {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
-            '&longitude=' + lon +
-            '&current=temperature_2m,weather_code,wind_speed_10m' +
-            '&daily=temperature_2m_max,temperature_2m_min&timezone=auto';
-        const r = await fetch(url);
-        if (!r.ok) throw new Error('weather api');
-        return r.json();
-    }
-
-    async function cityNameRu(lat, lon) {
-        const url = 'https://nominatim.openstreetmap.org/reverse?format=json' +
-            '&lat=' + lat + '&lon=' + lon + '&accept-language=ru&zoom=10';
-        try {
-            const r = await fetch(url);
-            if (!r.ok) return null;
-            const d = await r.json();
-            const a = d.address || {};
-            return a.city || a.town || a.village || a.municipality || a.county || null;
-        } catch (e) { return null; }
-    }
-
-    // --- ЛОГИКА ПОИСКА И ПОДСКАЗОК ---
-    let searchTimer = null;
-    let suggestions = [];
-    let activeIndex = -1;
-
-        function hideSuggestions() {
-        suggestBox.classList.add('hidden');
-        suggestBox.innerHTML = '';
-        suggestions = [];
-        activeIndex = -1;
-    }
-
-    function chooseSuggestion(s) {
-        input.value = s.name;
-        hideSuggestions();
-        input.blur();
-        items.innerHTML = 'загружаем…';
-        showCity(s.lat, s.lon, s.name).catch(() => {
-            items.textContent = 'не удалось загрузить погоду';
-        });
-    }
-
-            function renderSuggestions() {
-        if (!suggestions.length) { hideSuggestions(); return; }
-
-        const html = suggestions.map((s, i) => {
-            // Выделяем совпадение в названии города
-            const highlightedName = highlightMatch(s.name, input.value);
-            const regionPart = s.region ? `<span class="weather-region">${s.region}</span>` : '';
-
-            return `<div class="weather-suggestion ${i === activeIndex ? 'active' : ''}" data-i="${i}" role="option">
-                ${highlightedName} ${regionPart}
-            </div>`;
-        }).join('');
-
-        suggestBox.innerHTML = html;
-
-        // Позиционируем плавающий список точно под полем ввода
-        const r = input.getBoundingClientRect();
-        suggestBox.style.top = (r.bottom + 4) + 'px';
-        const width = 320;
-        const left = Math.min(r.left, window.innerWidth - width - 8);
-        suggestBox.style.left = Math.max(8, left) + 'px';
-
-        suggestBox.classList.remove('hidden');
-    }
-
-
-       async function searchCity(q) {
-        const nq = norm(q);
-
-        // Сначала — совпадения из встроенного списка (мгновенно)
-        const builtinHits = BUILTINS.filter(c => norm(c.name).indexOf(nq) !== -1);
-
-        try {
-            const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
-                encodeURIComponent(q) + '&count=10&language=ru&format=json';
-            const r = await fetch(url);
-            if (!r.ok) throw new Error('geocode api');
-            const d = await r.json();
-
-            const apiHits = (d.results || [])
-                .filter(c => c.country_code === 'RU')
-                .map(c => ({
-                    name: c.name,
-                    region: c.admin1 || '',
-                    lat: c.latitude,
-                    lon: c.longitude
-                }));
-
-            // Склеиваем: встроенные сверху, из базы — ниже,
-            // убираем дубли по названию и региону
-            const seen = new Set();
-            const merged = [];
-            for (const c of builtinHits.concat(apiHits)) {
-                const key = norm(c.name) + '|' + norm(c.region);
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    merged.push(c);
-                }
-            }
-
-            suggestions = merged.slice(0, 10);
-            activeIndex = -1;
-            renderSuggestions();
-        } catch (e) {
-            // API недоступен — показываем хотя бы встроенные города
-            suggestions = builtinHits.slice(0, 10);
-            activeIndex = -1;
-            renderSuggestions();
-        }
-    }
-
-
-    if (input && suggestBox) {
-        input.addEventListener('input', () => {
-            const q = input.value.trim();
-            clearTimeout(searchTimer);
-            
-            if (q.length < 2) { 
-                hideSuggestions(); 
-                return; 
-            }
-            searchTimer = setTimeout(() => searchCity(q), 300);
-        });
-
-        input.addEventListener('keydown', (e) => {
-            if (!suggestions.length) return;
-            
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                activeIndex = (activeIndex + 1) % suggestions.length;
-                renderSuggestions();
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                activeIndex = (activeIndex - 1 + suggestions.length) % suggestions.length;
-                renderSuggestions();
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                if (activeIndex >= 0) chooseSuggestion(suggestions[activeIndex]);
-                else if (suggestions.length > 0) chooseSuggestion(suggestions[0]);
-            } else if (e.key === 'Escape') {
-                hideSuggestions();
-                input.blur();
-            }
-        });
-
-        suggestBox.addEventListener('click', (e) => {
-            const el = e.target.closest('.weather-suggestion');
-            if (el) {
-                const idx = parseInt(el.dataset.i, 10);
-                chooseSuggestion(suggestions[idx]);
-            }
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.weather-search-wrap')) hideSuggestions();
-        });
-                window.addEventListener('scroll', hideSuggestions, { passive: true });
-        window.addEventListener('resize', hideSuggestions);
-
-    }
-
-    // === ЗАГРУЗКА ПОГОДЫ ===
-    async function showCity(lat, lon, cityName) {
-        const w = await weatherAt(lat, lon);
-        render(cityName, w);
-        try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify({
-                ts: Date.now(), city: cityName, data: w
-            }));
-        } catch (e) {}
-    }
-
-    function browserGeo() {
-        return new Promise((resolve, reject) => {
-            if (!navigator.geolocation) { reject(); return; }
-            navigator.geolocation.getCurrentPosition(
-                p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
-                () => reject(),
-                { timeout: 8000, maximumAge: 600000 }
-            );
-        });
-    }
-
-    async function ipGeo() {
-        try {
-            const g = await fetch('https://ipwho.is/').then(r => r.json());
-            if (g && g.success !== false && g.latitude) {
-                return { lat: g.latitude, lon: g.longitude, city: g.city || '' };
-            }
-        } catch (e) {}
-        try {
-            const g = await fetch('https://ipapi.co/json/').then(r => r.json());
-            if (g && g.latitude) {
-                return { lat: g.latitude, lon: g.longitude, city: g.city || '' };
-            }
-        } catch (e) {}
-        return { lat: FALLBACK.lat, lon: FALLBACK.lon, city: FALLBACK.city };
-    }
-
-    async function loadWeather() {
-        // Приоритет: ручной выбор
-        try {
-            const manual = localStorage.getItem(MANUAL_KEY);
-            if (manual) {
-                const m = JSON.parse(manual);
-                if (input) input.value = m.city;
-                const w = await weatherAt(m.lat, m.lon);
-                render(m.city, w);
-                return;
-            }
-        } catch (e) {}
-
-        // Кэш автоопределения (30 минут)
-        try {
-            const saved = localStorage.getItem(CACHE_KEY);
-            if (saved) {
-                const c = JSON.parse(saved);
-                if (Date.now() - c.ts < 30 * 60 * 1000) {
-                    render(c.city, c.data);
-                    return;
-                }
-            }
-        } catch (e) {}
-
-        let geo = null;
-        try { geo = await browserGeo(); } catch (e) { geo = await ipGeo(); }
-
-        try {
-            const w = await weatherAt(geo.lat, geo.lon);
-            let city = FALLBACK.city;
-            try {
-                const ruName = await cityNameRu(geo.lat, geo.lon);
-                if (ruName && /[а-яА-ЯёЁ]/.test(ruName)) city = ruName;
-            } catch (e) {
-                if (geo.city && /[а-яА-ЯёЁ]/.test(geo.city)) city = geo.city;
-            }
-
-            render(city, w);
-            try {
-                localStorage.setItem(CACHE_KEY, JSON.stringify({
-                    ts: Date.now(), city: city, data: w
-                }));
-            } catch (e2) {}
-        } catch (e3) {
-            block.classList.add('hidden');
-        }
-    }
-
-    loadWeather();
-})();
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', function () {
+navigator.serviceWorker.register('sw.js').catch(function (e) {
+console.warn('Service worker не запустился', e);
+});
+});
+}
 </script>
 </body>
 </html>
