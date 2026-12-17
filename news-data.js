@@ -1,5 +1,19 @@
 const news = [  
     {
+    cat:'Пожар',
+    hero:true,
+    region:'Пензенская область',
+    title:'В Нижнем Ломове Пензенской области ночной пожар унес жизни 7 человек',
+    excerpt:'Возгорание произошло ночью 17 декабря. Погибли 3 детей и 4 взрослых. Огонь охватил всё строение дома.',
+    img:'/img/d49610f9c92dca8bc41cd9785304d7d7.jpg',
+    video:'',
+    date:'17 декабря 2026, 14:34',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-nizhnem-lomove-penzenskoy-oblasti-nochnoy-pozhar-unes-zhizni-sem-chelovek.html'
+  },
+    {
     cat:'Криминал',
     region:'Москва',
     title:'В Москве задержали подозреваемого в покушении на изнасилование 22-летней девушки',
