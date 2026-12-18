@@ -1381,27 +1381,21 @@ html[data-theme="light"] .feed .row .cat-badge {
 background: var(--accent) !important;
 color: #fff !important;
 }
-/* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: всё влезает без скролла ===== */
+/* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: одна строка ===== */
 @media (max-width: 640px) {
-  .rates-wrapper {
-    padding: 10px 8px;
-  }
-  .rates-header {
-    font-size: 12px;
-    margin-bottom: 6px;
-  }
-  .rates-items {
-    gap: 16px;
-    flex-wrap: wrap;
+  .rates-inner {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 5px 8px;
     justify-content: center;
-    font-size: 12px;
-    
-    /* Эта строка — страховка: запрещает блоку быть шире экрана */
-    max-width: 100%; 
-    box-sizing: border-box;
+    overflow-x: hidden;
   }
+  .rates-label { display: none; }
+  .rate-item { font-size: 12px; }
+  .rate-item .cur { font-size: 11px; margin-right: 4px; }
+  .rate-item .up,
+  .rate-item .down { display: none; }
 }
-
 
 </style>
 <!-- Yandex.Metrika counter -->
@@ -1660,16 +1654,6 @@ align-items: center;
 gap: 4px;
 color: #8a8f98;
 font-size: 12px;
-}
-@media (max-width: 640px) {
-  .rates-inner {
-    flex-wrap: wrap; /* Чтобы курсы переносились на новую строку, а не уезжали */
-    justify-content: center;
-    padding: 6px 0;
-  }
-  .rate-item {
-    margin: 4px 6px; /* Отступы между курсами */
-  }
 }
 
 </style>
