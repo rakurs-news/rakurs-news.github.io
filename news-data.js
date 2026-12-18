@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'Краснодарский край',
+    title:'Жителя Кубани приговорили к 15 годам за передачу данных о технике СБУ',
+    excerpt:'Мужчину задержали в мае 2025 года. Суд также назначил штраф 500 тыс. рублей и три года тюрьмы до колонии.',
+    img:'/img/Untitled-5_13.jpg',
+    video:'',
+    date:'18 декабря 2026, 08:09',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/zhitelya-kubani-prigovorili-k-pyatnadcati-godam-za-peredachu-dannyh-o-tehnike-sbu.html'
+  },
+    {
     cat:'ДТП',
     hero:true,
     region:'Тюменская область',
