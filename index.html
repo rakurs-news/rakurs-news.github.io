@@ -1384,19 +1384,24 @@ color: #fff !important;
 /* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: всё влезает без скролла ===== */
 @media (max-width: 640px) {
   .rates-wrapper {
-    padding: 10px 8px;   /* чуть меньше воздуха по бокам */
+    padding: 10px 8px;
   }
   .rates-header {
     font-size: 12px;
     margin-bottom: 6px;
   }
   .rates-items {
-    gap: 16px;           /* вместо 32px — валюты ближе друг к другу */
-    flex-wrap: wrap;     /* если всё-таки не влезут — аккуратно перенесутся на вторую строку */
+    gap: 16px;
+    flex-wrap: wrap;
     justify-content: center;
-    font-size: 12px;     /* чуть мельче цифры */
+    font-size: 12px;
+    
+    /* Эта строка — страховка: запрещает блоку быть шире экрана */
+    max-width: 100%; 
+    box-sizing: border-box;
   }
 }
+
 
 </style>
 <!-- Yandex.Metrika counter -->
