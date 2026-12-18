@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'ДТП',
+    hero:true,
+    region:'Тюменская область',
+    title:'В Тюменской области 4 человека пострадали в ДТП с автобусом на мосту',
+    excerpt:'Вечером 17 декабря ВАЗ-2115 врезался в Renault Duster, выехал на встречную полосу и столкнулся с рейсовым ПАЗом в селе Вагай.',
+    img:'/img/5785c8446d2f80f1d96a772e5e6a88fc6eb8a451207aaddbc16aff1c2df28eb1c4e5b4.jpg',
+    video:'',
+    date:'18 декабря 2026, 08:04',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-tyumenskoy-oblasti-cheloveka-postradali-v-dtp-s-avtobusom-na-mostu.html'
+  },
+    {
     cat:'Криминал',
     region:'Забайкальский край',
     title:'Осуждённая на 24 года за подрыв путей под Читой обжаловала приговор',
