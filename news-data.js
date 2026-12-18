@@ -1,5 +1,18 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'Бурятия (Республика Бурятия)',
+    title:'В Бурятии задержали банду, вымогавшую деньги у участников СВО',
+    excerpt:'Группировка требовала миллионы рублей у военнослужащих. Возбуждено дело о разбое, похищении и вымогательстве.',
+    img:'/img/72f87309232a0a19a9c1b77ffe03a8a765f0ca00d652d9abe08118720b97a62079bdea.jpg',
+    video:'',
+    date:'18 декабря 2026, 09:58',
+    live:true,
+    urgent:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-buryatii-zaderzhali-bandu-vymogavshuyu-dengi-u-uchastnikov-svo.html'
+  },
+    {
     cat:'Обстрел/дроны (БПЛА)',
     hero:true,
     region:'Луганская Народная Республика',
