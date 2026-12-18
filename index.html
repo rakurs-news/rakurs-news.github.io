@@ -1639,6 +1639,17 @@ gap: 4px;
 color: #8a8f98;
 font-size: 12px;
 }
+@media (max-width: 640px) {
+  .rates-inner {
+    flex-wrap: wrap; /* Чтобы курсы переносились на новую строку, а не уезжали */
+    justify-content: center;
+    padding: 6px 0;
+  }
+  .rate-item {
+    margin: 4px 6px; /* Отступы между курсами */
+  }
+}
+
 </style>
 <script src="news-data.js"></script>
 <script>
