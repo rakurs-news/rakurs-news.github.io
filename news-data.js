@@ -1,12 +1,12 @@
 const news = [  
-    {
+      {
     cat:'Криминал',
-    region:'Калужская область',
+    region:'',
     title:'В Калуге женщина украла телефон отца в детской поликлинике',
     excerpt:'Пока калужанин сидел с ребёнком в кабинете, 41-летняя женщина забрала с скамейки телефон за 30 тысяч рублей.',
     img:'/img/police45661931280114121111(3).jpg',
     video:'',
-    date:'18 декабря 2026, 12:33',
+    date:'18 декабря 2026, 12:55',
     live:true,
     author:'Редакция Ракурс News',
     link:'news/v-kaluge-zhenschina-ukrala-telefon-ottsa-v-detskoy-poliklinike.html'
