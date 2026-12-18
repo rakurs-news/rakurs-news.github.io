@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'Криминал',
+    region:'Калининградская область',
+    title:'В Калининградской области 10 янтарных нелегалов отправили в колонию',
+    excerpt:'Группа почти 3 года добывала янтарь со дна Балтики. Ущерб превысил 9,1 млн рублей, штрафы до 1 млн рублей.',
+    img:'/img/694834777555.2992.webp',
+    video:'',
+    date:'18 декабря 2026, 19:29',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-kaliningradskoy-oblasti-desyat-yantarnyh-nelegalov-otpravili-v-koloniyu.html'
+  },
   {
     cat:'Происшествия',
     region:'Тверская область',
