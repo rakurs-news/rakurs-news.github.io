@@ -1381,6 +1381,23 @@ html[data-theme="light"] .feed .row .cat-badge {
 background: var(--accent) !important;
 color: #fff !important;
 }
+/* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: всё влезает без скролла ===== */
+@media (max-width: 640px) {
+  .rates-wrapper {
+    padding: 10px 8px;   /* чуть меньше воздуха по бокам */
+  }
+  .rates-header {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .rates-items {
+    gap: 16px;           /* вместо 32px — валюты ближе друг к другу */
+    flex-wrap: wrap;     /* если всё-таки не влезут — аккуратно перенесутся на вторую строку */
+    justify-content: center;
+    font-size: 12px;     /* чуть мельче цифры */
+  }
+}
+
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -2200,7 +2217,13 @@ media.appendChild(b);
 });
 var heroCard = document.querySelector('.hero-card');
 if (heroCard && !heroCard.querySelector('.hero-plaque--new')) {
-var hn = (typeof news !== 'undefined') && news.find(function (x) { return isHero(x); });
+function isHeroLocal(n) {
+    if (!n || !n.hero) return false;
+    var d = parseRuDate(n.date);
+    if (!d) return true;
+    return (Date.now() - d.getTime()) < 6 * 60 * 60 * 1000;
+}
+var hn = (typeof news !== 'undefined') && news.find(isHeroLocal);
 if (hn && isFresh(hn)) {
 var ht = heroCard.querySelector('.hero-top');
 if (ht) {
