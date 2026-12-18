@@ -1,4 +1,3 @@
-const OFFLINE_URL = 'offline.html';
 const SHELL_CACHE = 'rn-shell-v2';   // версия поднята, чтобы воркер точно обновился
 const PAGE_CACHE = 'rn-pages-v1';    // здесь живут сохранённые страницы (главная, статьи)
 const DATA_CACHE = 'rn-data-v1';     // здесь — js, стили, картинки
