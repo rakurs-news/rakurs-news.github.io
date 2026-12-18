@@ -35,6 +35,7 @@
     "datePublished": "2026-12-18T18:37:00+03:00",
     "dateModified": "2026-12-18T18:37:00+03:00",
     "articleSection": "Происшествия",
+    "contentLocation": { "@type": "Place", "name": "Тверская область" },
     "inLanguage": "ru",
     "author": { "@type": "Person", "name": "Дмитрий Мусиенко" },
     "publisher": { "@type": "Organization", "name": "Ракурс News", "logo": { "@type": "ImageObject", "url": "https://rakurs-news.github.io/img/logo.png" } },
@@ -316,6 +317,7 @@ body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
     <a href="https://rakurs-news.github.io">Главная</a>
     <span>/</span>
     <a href="https://rakurs-news.github.io/proisshestviya.html">Происшествия</a>
+    <a class="region-badge" href="https://rakurs-news.github.io/karta-novostey.html?region=%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C" title="Все новости региона: Тверская область">Тверская область</a>
   </div>
   <article class="article">
     <div class="article-header">
@@ -439,7 +441,7 @@ body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
       var grid = document.getElementById('relatedGrid');
       if (grid) {
         var here = location.pathname.split('/').pop();
-        var rnRegion = '';
+        var rnRegion = 'Тверская область';
         var pool = news.filter(function (n) {
           return n.link && n.link.replace('news/', '') !== here;
         });
