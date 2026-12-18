@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'Пожар',
+    region:'',
+    title:'В ЮАР при поджоге дома погиб 9-летний мальчик',
+    excerpt:'Мужчина после ссоры с возлюбленной спалил дом в Катлехонге, не зная, что внутри спит ребенок. Тело нашли в завалах.',
+    img:'/img/12fba32b99bdc91785ca2aa3eb998fcce9eb8fd3bd2ca8b7fd975f44a45b64e645f8bd.png',
+    video:'',
+    date:'18 декабря 2026, 12:07',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-yuar-pri-podzhoge-doma-pogib-malchik.html'
+  },
+    {
     cat:'Происшествия',
     hero:true,
     region:'Ростовская область',
