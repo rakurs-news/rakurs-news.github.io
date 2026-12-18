@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'Происшествия',
+    region:'Самарская область',
+    title:'Два снегохода провалились под лед Волги в Самарской области, погиб мужчина',
+    excerpt:'Спасатели Тольятти и Сенгилея три часа поднимали тело погибшего со дна Куйбышевского водохранилища у острова Дальняя Дубрава.',
+    img:'/img/EMDEkdXivWwqUsVQk55cDsYB3KKQAFhNiKeY8xnxgUPlehdcygDBzHhvmoFTyg0vkb2ZgkVAvNUSlJ2YudFylgAT9-p-KQ copy.jpg',
+    video:'',
+    date:'18 декабря 2026, 06:59',
+    live:true,
+    author:'Дмитрий Мусиенко',
+    link:'news/dva-snegohoda-provalilis-pod-led-volgi-v-samarskoy-oblasti-pogib-muzhchina.html'
+  },
+    {
     cat:'Криминал',
     region:'Москва',
     title:'Экс-ректору РХТУ имени Менделеева грозит арест из-за хищения',
