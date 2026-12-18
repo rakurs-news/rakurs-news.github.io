@@ -1,4 +1,16 @@
 const news = [  
+    {
+    cat:'Пожар',
+    region:'Челябинская область',
+    title:'Под Челябинском на нефтебазе взорвались резервуары: обошлось без пострадавших',
+    excerpt:'В селе Травники при чистке пустых резервуаров загорелись отложения мазута на 120 кв. м. Жертв нет, МЧС ведет проверку.',
+    img:'/img/656x438_1_87f0f1193876e14bef609d919b063814@5000x3333_0x8tUJWXP4_4534567716883508062.jpg.webp',
+    video:'',
+    date:'18 декабря 2026, 13:40',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/pod-chelyabinskom-na-neftebaze-vzorvalis-rezervuary-oboshlos-bez-postradavshih.html'
+  },
       {
     cat:'Криминал',
     region:'',
