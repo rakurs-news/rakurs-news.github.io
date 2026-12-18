@@ -1211,6 +1211,7 @@ transition: background .15s, border-color .15s;
 }
 .load-more:hover { background: #b52f26; border-color: #b52f26; }
 .load-more.hidden { display: none; }
+
 @media (max-width: 640px) {
 .load-more { padding: 13px 34px; font-size: 12px; width: 100%; }
 }
@@ -1381,7 +1382,7 @@ html[data-theme="light"] .feed .row .cat-badge {
 background: var(--accent) !important;
 color: #fff !important;
 }
-/* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: одна строка ===== */
+/* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: одна строка, со стрелками ===== */
 @media (max-width: 640px) {
   .rates-inner {
     flex-wrap: nowrap;
@@ -1393,8 +1394,9 @@ color: #fff !important;
   .rates-label { display: none; }
   .rate-item { font-size: 12px; }
   .rate-item .cur { font-size: 11px; margin-right: 4px; }
+  /* цифры изменения прячем, стрелку оставляем */
   .rate-item .up,
-  .rate-item .down { display: none; }
+  .rate-item .down { font-size: 0; letter-spacing: 0; }
 }
 
 </style>
@@ -1627,6 +1629,7 @@ text-align: center;
 </svg>
 </button>
 <style>
+
 .rn-urgent {
 display: inline-block;
 background: #d63a2f;
