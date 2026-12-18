@@ -2023,36 +2023,39 @@ console.warn('Читают сейчас: ошибка', e);
 
 // ===== КУРСЫ ВАЛЮТ ЦБ РФ (cbr-xml-daily.ru) =====
 (function () {
-const block = document.getElementById('ratesBlock');
-const items = document.getElementById('ratesItems');
-if (!block || !items) return;
+  const block = document.getElementById('ratesBlock');
+  const items = document.getElementById('ratesItems');
+  if (!block || !items) return;
 
-fetch('https://www.cbr-xml-daily.ru/daily_json.js')
-.then(r => r.json())
-.then(data => {
-const format = v => v.toFixed(2).replace('.', ',');
-const trend = (cur, prev) => {
-const diff = cur - prev;
-const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : '';
-const arrow = diff > 0 ? ' &#9650;' : diff < 0 ? ' &#9660;' : '';
-return '<span class="' + cls + '">' + (diff > 0 ? '+' : '') + format(diff) + arrow + '</span>';
-};
-const mk = (code, name) => {
-const v = data.Valute[code];
-if (!v) return '';
-return '<span class="rate-item"><span class="cur">' + name + '</span>' +
-format(v.Value / v.Nominal) + ' ' + trend(v.Value, v.Previous) + '</span>';
-};
-items.innerHTML =
-mk('USD', 'Доллар') +
-mk('EUR', 'Евро') +
-mk('CNY', 'Юань');
-const d = new Date(data.Date);
-document.querySelector('.rates-label').textContent =
-'Курсы ЦБ РФ · ' + d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
-})
-.catch(() => block.classList.add('hidden'));
+  fetch('https://www.cbr-xml-daily.ru/daily_json.js')
+    .then(r => r.json())
+    .then(data => {
+      const format = v => v.toFixed(2).replace('.', ',');
+      const trend = (cur, prev) => {
+        const diff = cur - prev;
+        if (diff === 0) return '';
+        return diff > 0
+          ? '<span class="up">&#9650;</span>'
+          : '<span class="down">&#9660;</span>';
+      };
+      const mk = (code, name) => {
+        const v = data.Valute[code];
+        if (!v) return '';
+        return '<span class="rate-item">' +
+          '<span class="cur">' + trend(v.Value, v.Previous) + ' ' + name + '</span>' +
+          format(v.Value / v.Nominal) + '</span>';
+      };
+      items.innerHTML =
+        mk('USD', 'Доллар') +
+        mk('EUR', 'Евро') +
+        mk('CNY', 'Юань');
+      const d = new Date(data.Date);
+      document.querySelector('.rates-label').textContent =
+        'Курсы ЦБ РФ · ' + d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
+    })
+    .catch(() => block.classList.add('hidden'));
 })();
+
 // ===== КНОПКА НАВЕРХ =====
 (function () {
 const btn = document.getElementById('toTop');
