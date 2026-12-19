@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Минусинск ДТП пьяный водитель погибшая девушка — Ракурс News</title>
   <meta name="description" content="В Минусинске из‑за пьяного водителя погибла 19‑летняя девушка, второго пассажира и водителя госпитализировали.">
-  <meta name="author" content="Дмитрий Мусиенко">
+  <meta name="author" content="Редакция Ракурс News">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ракурс News">
   <meta property="article:published_time" content="2026-12-19T10:28:00+03:00">
@@ -34,9 +34,10 @@
     "image": ["https://rakurs-news.github.io/img/b761d16bb0c1db1a45557aaf60cfb69f26ea5b31c47d8738e3a0b1b40622d99b3abb6a.jpg"],
     "datePublished": "2026-12-19T10:28:00+03:00",
     "dateModified": "2026-12-19T10:28:00+03:00",
-    "articleSection": "Происшествия",
+    "articleSection": "ДТП",
+    "contentLocation": { "@type": "Place", "name": "Красноярский край" },
     "inLanguage": "ru",
-    "author": { "@type": "Person", "name": "Дмитрий Мусиенко" },
+    "author": { "@type": "Organization", "name": "Ракурс News", "url": "https://rakurs-news.github.io/" },
     "publisher": { "@type": "Organization", "name": "Ракурс News", "logo": { "@type": "ImageObject", "url": "https://rakurs-news.github.io/img/logo.png" } },
     "mainEntityOfPage": "https://rakurs-news.github.io/news/minusinsk-dtp-pyanyy-voditel-pogibshaya-devushka.html"
   }
@@ -63,7 +64,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://rakurs-news.github.io/" },
-      { "@type": "ListItem", "position": 2, "name": "Происшествия", "item": "https://rakurs-news.github.io/proisshestviya.html" },
+      { "@type": "ListItem", "position": 2, "name": "ДТП" },
       { "@type": "ListItem", "position": 3, "name": "Минусинск ДТП пьяный водитель погибшая девушка" }
     ]
   }
@@ -315,15 +316,16 @@ body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
   <div class="breadcrumbs">
     <a href="https://rakurs-news.github.io">Главная</a>
     <span>/</span>
-    <a href="https://rakurs-news.github.io/proisshestviya.html">Происшествия</a>
+    <span>ДТП</span>
+    <a class="region-badge" href="https://rakurs-news.github.io/karta-novostey.html?region=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D1%80%D0%B0%D0%B9" title="Все новости региона: Красноярский край">Красноярский край</a>
   </div>
   <article class="article">
     <div class="article-header">
       <h1 class="article-title">Минусинск ДТП пьяный водитель погибшая девушка</h1>
       <p class="article-lead">В Минусинске из‑за пьяного водителя погибла 19‑летняя девушка, второго пассажира и водителя госпитализировали.</p>
       <div class="article-meta">
-        <span class="author-photo"><svg viewBox="0 0 24 24" width="15" height="15" fill="#6a6f78" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.6 21c.4-4.2 4-6.6 8.4-6.6s8 2.4 8.4 6.6z"/></svg><img src="/img/authors/musienko.jpg" alt="Дмитрий Мусиенко" onerror="this.remove()"></span>
-        Дмитрий Мусиенко
+        <span class="author-photo"><svg viewBox="0 0 24 24" width="15" height="15" fill="#6a6f78" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.6 21c.4-4.2 4-6.6 8.4-6.6s8 2.4 8.4 6.6z"/></svg></span>
+        Редакция Ракурс News
         <span class="article-dot">·</span>
         ⏱ 1 мин чтения
         <span class="article-dot">·</span>
@@ -437,7 +439,7 @@ body.fs-4 .article-body, body.fs-4 .article-lead { font-size: 21px; }
       var grid = document.getElementById('relatedGrid');
       if (grid) {
         var here = location.pathname.split('/').pop();
-        var rnRegion = '';
+        var rnRegion = 'Красноярский край';
         var pool = news.filter(function (n) {
           return n.link && n.link.replace('news/', '') !== here;
         });
