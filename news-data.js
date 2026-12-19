@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'ДТП',
+    region:'Тюменская область',
+    title:'Тюменская область: ДТП на трассе — 2 погибших, 2 пострадавших',
+    excerpt:'Утром 19 декабря на 111‑м км трассы Тюмень–Омск столкнулись Toyota и Lada.',
+    img:'/img/8c9b8296ba44d1f8ac2c50f5ee8b79a03d6711315520e5c670dcca9d8fe4cb776e9029.jpg',
+    video:'',
+    date:'19 декабря 2026, 10:16',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/tyumenskaya-oblast-dtp-na-trasse.html'
+  },
+    {
     cat:'Бытовые ЧП',
     hero:true,
     region:'Донецкая Народная Республика',
