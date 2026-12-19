@@ -1,5 +1,17 @@
 const news = [  
     {
+    cat:'Криминал',
+    region:'',
+    title:'В США мать обвинили в убийстве семимесячной дочери в Миссисипи',
+    excerpt:'Младенца нашли мертвой в автокресле в квартире города Готье. Экспертиза назвала причиной смерти травмы и удушье.',
+    img:'/img/2d20394881567a82280491365bad019f25afbee1ceafd8e53b7c1703a88c71f4ff360b.jpg',
+    video:'',
+    date:'19 декабря 2026, 06:12',
+    live:true,
+    author:'Редакция Ракурс News',
+    link:'news/v-ssha-mat-obvinili-v-ubiystve-semimesyachnoy-docheri-v-missisipi.html'
+  },
+    {
     cat:'ДТП',
     region:'Республика Саха (Якутия)',
     title:'В Якутии столкнулись две Toyota на трассе Колыма, погибли 2 человека',
