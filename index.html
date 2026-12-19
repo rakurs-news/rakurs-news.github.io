@@ -6,8 +6,10 @@
 <title>Ракурс News: свежие новости происшествий, криминала и ЧП в России | Онлайн 24/7</title>
 <meta name="description" content="Актуальные новости происшествий и криминал в России: ДТП, пожары, суды, уголовные дела. Только проверенные факты, оперативные сводки и аналитика от Ракурс News.">
 <meta name="yandex-verification" content="8e3a5a0a7520b3b8" />
+<meta name="theme-color" content="#17191e">
 <link rel="canonical" href="https://rakurs-news.github.io/">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/img/logo.png">
 <meta property="og:site_name" content="Ракурс News">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ракурс News — главные новости дня и часа">
@@ -1382,6 +1384,10 @@ html[data-theme="light"] .feed .row .cat-badge {
 background: var(--accent) !important;
 color: #fff !important;
 }
+@media (prefers-reduced-motion: reduce) {
+.ticker-track { animation: none; }
+.live-dot, .sentinel::after, .rate-item { animation: none; }
+}
 /* ===== КУРСЫ ВАЛЮТ НА МОБИЛЬНЫХ: одна строка, со стрелками ===== */
 @media (max-width: 640px) {
   .rates-inner {
@@ -1426,8 +1432,7 @@ html, body { overflow-x: clip; }
 </a>
 <a class="brand" href="/">РАКУРС <em>NEWS</em></a>
 <div class="header-right">
-<div class="search-btn age-badge" id="ageBadge"><span>16+</span></div>
-
+<button type="button" class="search-btn age-badge" id="ageBadge" aria-label="Возрастное ограничение 16+"><span>16+</span></button>
 <button class="search-btn" id="searchBtn" aria-label="Поиск по сайту">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <circle cx="11" cy="11" r="7"></circle>
