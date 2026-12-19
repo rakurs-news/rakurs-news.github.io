@@ -1,5 +1,16 @@
 const news = [  
     {
+    cat:'ДТП',
+    region:'Республика Саха (Якутия)',
+    title:'В Якутии столкнулись две Toyota на трассе Колыма, погибли 2 человека',
+    excerpt:'Авария на 159-м км дороги унесла жизни 37-летней женщины и 25-летнего мужчины. Ещё трое госпитализированы.',
+    img:'/img/40aafae01fca43aa51630efeadaa456c508d6d8eb0d3e10cc8ea14b74f048f133134dd.jpg',
+    video:'',
+    date:'19 декабря 2026, 06:10',
+    author:'Редакция Ракурс News',
+    link:'news/v-yakutii-stolknulis-dve-toyota-na-trasse-kolyma-pogibli-dva-cheloveka.html'
+  },
+    {
     cat:'Происшествия',
     region:'Москва',
     title:'Водитель автобуса №967 в Москве оскорбил пассажиров и получил 15 суток ареста',
